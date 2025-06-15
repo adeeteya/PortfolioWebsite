@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -37,29 +38,8 @@ export function HeroSection() {
     <section id="hero" ref={ref} className={cn("min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Side: Image and Tech Stack */}
-          <div className="relative flex justify-center items-center order-2 md:order-1 mt-12 md:mt-0">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              <Image
-                src="https://placehold.co/400x400.png"
-                alt="Developer's Photo"
-                width={400}
-                height={400}
-                priority
-                className="rounded-full object-cover shadow-xl border-4 border-primary/50"
-                data-ai-hint="developer portrait"
-              />
-              {/* Animated Tech Stack Logos */}
-              <div className="absolute inset-0 animate-rotate-logos">
-                {techStack.slice(0, 6).map((item, index) => ( // Limit to 6 for visual clarity
-                  <TechIcon key={item.name} item={item} index={index} total={techStack.slice(0, 6).length} />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side: Intro and Links */}
-          <div className="text-center md:text-left order-1 md:order-2">
+          {/* Left Side: Intro and Links */}
+          <div className="text-center md:text-left order-1 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
               Hello, I&apos;m <span className="text-primary">Your Name</span>
             </h1>
@@ -82,6 +62,27 @@ export function HeroSection() {
                   <Download className="mr-2 h-5 w-5" /> Resume
                 </Link>
               </Button>
+            </div>
+          </div>
+
+          {/* Right Side: Image and Tech Stack */}
+          <div className="relative flex justify-center items-center order-2 md:order-2 mt-12 md:mt-0">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+              <Image
+                src="https://placehold.co/400x400.png"
+                alt="Developer's Photo"
+                width={400}
+                height={400}
+                priority
+                className="rounded-full object-cover shadow-xl border-4 border-primary/50"
+                data-ai-hint="developer portrait"
+              />
+              {/* Animated Tech Stack Logos */}
+              <div className="absolute inset-0 animate-rotate-logos">
+                {techStack.slice(0, 6).map((item, index) => ( // Limit to 6 for visual clarity
+                  <TechIcon key={item.name} item={item} index={index} total={techStack.slice(0, 6).length} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { socialLinks } from "@/lib/data";
@@ -9,17 +10,17 @@ export function Footer() {
       <div className="container mx-auto px-4 text-center">
         <div className="flex justify-center space-x-6 mb-6">
           <Link href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary">
+            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary active:text-primary">
               <Github className="h-6 w-6" />
             </Button>
           </Link>
           <Link href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary">
+            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary active:text-primary">
               <Linkedin className="h-6 w-6" />
             </Button>
           </Link>
           <Link href={socialLinks.email} aria-label="Email Me">
-            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary">
+            <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary active:text-primary">
               <Mail className="h-6 w-6" />
             </Button>
           </Link>

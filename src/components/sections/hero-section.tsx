@@ -46,20 +46,20 @@ export function HeroSection() {
             <p className="text-lg sm:text-xl text-muted-foreground mb-8">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <div className="flex flex-row gap-4 justify-center md:justify-start">
               <Button asChild size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
                   <Linkedin className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/10 shadow-lg transition-transform hover:scale-105">
+              <Button asChild variant="outline" size="icon" className="border-primary text-primary hover:bg-primary/10 shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                  <Github className="mr-2 h-5 w-5" /> GitHub
+                  <Github className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild variant="secondary" size="lg" className="shadow-lg transition-transform hover:scale-105">
+              <Button asChild variant="secondary" size="icon" className="shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.resume} target="_blank" download aria-label="Download Resume">
-                  <Download className="mr-2 h-5 w-5" /> Resume
+                  <Download className="h-5 w-5" />
                 </Link>
               </Button>
             </div>
@@ -90,3 +90,4 @@ export function HeroSection() {
     </section>
   );
 }
+

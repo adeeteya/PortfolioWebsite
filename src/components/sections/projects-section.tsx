@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -19,9 +20,16 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
-          My <span className="text-primary">Projects</span>
-        </h2>
+        <div className="flex justify-between items-center mb-12">
+          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-left">
+            My <span className="text-primary">Projects</span>
+          </h2>
+          <Button asChild variant="outline" size="sm">
+            <Link href="#"> 
+              View All
+            </Link>
+          </Button>
+        </div>
         <div className="grid md:grid-cols-12 gap-8 items-start">
           {/* Left Side: Mobile Phone Frame */}
           <div className="md:col-span-5 lg:col-span-4 flex justify-center items-start sticky top-24">
@@ -97,3 +105,4 @@ export function ProjectsSection() {
     </section>
   );
 }
+

@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow pt-16"> {/* pt-16 for fixed navbar height */}
+      <main className="flex-grow"> {/* Removed pt-16 */}
         <HeroSection />
         <ProjectsSection />
         <ExperienceSection />

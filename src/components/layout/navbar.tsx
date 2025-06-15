@@ -1,90 +1,108 @@
+
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, CodeXml } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { navLinks } from "@/lib/data";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { navLinks as originalNavLinks, socialLinks } from "@/lib/data";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDesktopNavExpanded, setIsDesktopNavExpanded] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isExpandedManually, setIsExpandedManually] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isLogoFocused, setIsLogoFocused] = useState(false);
+  const navbarRef = useRef<HTMLDivElement>(null);
+
+  const isEffectivelyExpanded = isExpandedManually || isHovered || isLogoFocused;
+
+  const toggleManualExpansion = () => {
+    setIsExpandedManually(!isExpandedManually);
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
+        setIsExpandedManually(false);
+        setIsLogoFocused(false); // Also reset focus state if click is outside
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-
-  const linkClasses = "px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary hover:bg-primary/10";
-  const expandedLinkClasses = "px-4 py-2 text-base";
+  const displayNavLinks = [
+    ...originalNavLinks.filter(link => ["Projects", "Experience", "Education"].includes(link.label)),
+    { href: socialLinks.email, label: "Contact" }
+  ];
 
   return (
-    <header 
+    <div
+      ref={navbarRef}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
-        isScrolled ? "bg-background/80 backdrop-blur-lg shadow-md" : "bg-transparent",
-        "md:py-2" 
+        "fixed top-5 left-1/2 -translate-x-1/2 z-50",
+        "flex items-center",
+        "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass", // Using theme background with opacity + custom shadow
+        "border border-white/20 dark:border-white/10",
+        "rounded-full transition-all duration-300 ease-in-out",
+        isEffectivelyExpanded ? "w-auto sm:w-[630px] px-4" : "w-[72px] px-2", 
+        "h-[60px]"
       )}
-      onMouseEnter={() => setIsDesktopNavExpanded(true)}
-      onMouseLeave={() => setIsDesktopNavExpanded(false)}
     >
-      <div className={cn(
-        "container mx-auto px-4 transition-all duration-300 ease-in-out",
-        isDesktopNavExpanded && !isMobileMenuOpen ? "max-w-4xl" : "max-w-3xl md:max-w-5xl lg:max-w-6xl",
-      )}>
-        <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-headline text-primary" aria-label="FolioForge Home">
-            <CodeXml className="h-7 w-7" />
-            <span>FolioForge</span>
+      <button
+        onClick={toggleManualExpansion}
+        onFocus={() => setIsLogoFocused(true)}
+        onBlur={() => {
+          // Delay blur slightly to allow click on navbar items
+          setTimeout(() => {
+            if (!navbarRef.current?.contains(document.activeElement)) {
+                setIsLogoFocused(false);
+            }
+          }, 100);
+        }}
+        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors"
+        aria-label={isExpandedManually || isLogoFocused ? "Collapse navigation" : "Expand navigation"}
+        aria-expanded={isEffectivelyExpanded}
+      >
+        <Image
+          src="/placeholder.svg"
+          alt="FolioForge Logo"
+          width={40}
+          height={40}
+          className="rounded-full"
+          priority
+        />
+      </button>
+
+      <nav
+        className={cn(
+          "flex items-center justify-center flex-grow overflow-hidden transition-all duration-300 ease-in-out",
+          isEffectivelyExpanded ? "opacity-100 max-w-full mx-2 sm:mx-4" : "opacity-0 max-w-0 mx-0 pointer-events-none"
+        )}
+        aria-hidden={!isEffectivelyExpanded}
+      >
+        {displayNavLinks.map((link) => (
+          <Link
+            key={link.label} 
+            href={link.href}
+            className="px-2 sm:px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap"
+            tabIndex={isEffectivelyExpanded ? 0 : -1}
+            aria-label={link.label}
+            onClick={() => setIsExpandedManually(false)} // Close on nav link click
+          >
+            {link.label}
           </Link>
+        ))}
+      </nav>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 transition-all duration-300 ease-in-out">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className={cn(linkClasses, isDesktopNavExpanded && expandedLinkClasses)}>
-                {link.label}
-              </Link>
-            ))}
-            <div className={cn("transition-transform duration-300 ease-in-out", isDesktopNavExpanded ? "scale-110 ml-2" : "scale-100")}>
-              <ThemeToggle />
-            </div>
-          </nav>
-
-          {/* Mobile Navigation Trigger */}
-          <div className="md:hidden flex items-center">
-            <ThemeToggle />
-            <Button variant="ghost" size="icon" onClick={toggleMobileMenu} className="ml-2" aria-label="Toggle mobile menu">
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
+      <div className={cn(
+        "flex-shrink-0 transition-opacity duration-300 ease-in-out",
+        isEffectivelyExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
+      )}>
+        <ThemeToggle />
       </div>
-
-      {/* Mobile Navigation Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-md shadow-lg absolute w-full left-0 top-16">
-          <nav className="flex flex-col items-center space-y-2 px-2 pt-2 pb-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block w-full text-center px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-primary/10"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
-    </header>
+    </div>
   );
 }

@@ -12,19 +12,36 @@ export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isLogoFocused, setIsLogoFocused] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
   const navbarRef = useRef<HTMLDivElement>(null);
 
-  const isEffectivelyExpanded = isExpandedManually || isHovered || isLogoFocused;
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsAtTop(window.scrollY < 10); // Using a small threshold
+    };
+
+    // Initial check
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
 
   const toggleManualExpansion = () => {
     setIsExpandedManually(!isExpandedManually);
+     if (isAtTop && !isExpandedManually) { // If at top and we are trying to collapse manually
+      // Prevent manual collapse if we want it to stay open at the top
+      // Or, allow manual collapse to override isAtTop if desired by changing this logic
+    }
   };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
         setIsExpandedManually(false);
-        setIsLogoFocused(false); // Also reset focus state if click is outside
+        setIsLogoFocused(false); 
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -44,10 +61,10 @@ export function Navbar() {
       className={cn(
         "fixed top-5 left-1/2 -translate-x-1/2 z-50",
         "flex items-center",
-        "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass", // Using theme background with opacity + custom shadow
+        "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass", 
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
-        isEffectivelyExpanded ? "w-auto sm:w-[630px] px-4" : "w-[72px] px-2", 
+        isEffectivelyExpanded ? "w-auto sm:w-[630px] px-4" : "w-[72px] px-2",
         "h-[60px]"
       )}
     >
@@ -55,7 +72,6 @@ export function Navbar() {
         onClick={toggleManualExpansion}
         onFocus={() => setIsLogoFocused(true)}
         onBlur={() => {
-          // Delay blur slightly to allow click on navbar items
           setTimeout(() => {
             if (!navbarRef.current?.contains(document.activeElement)) {
                 setIsLogoFocused(false);
@@ -63,7 +79,7 @@ export function Navbar() {
           }, 100);
         }}
         className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors"
-        aria-label={isExpandedManually || isLogoFocused ? "Collapse navigation" : "Expand navigation"}
+        aria-label={isEffectivelyExpanded && !isAtTop ? "Collapse navigation" : "Expand navigation"}
         aria-expanded={isEffectivelyExpanded}
       >
         <Image
@@ -85,12 +101,14 @@ export function Navbar() {
       >
         {displayNavLinks.map((link) => (
           <Link
-            key={link.label} 
+            key={link.label}
             href={link.href}
             className="px-2 sm:px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap"
             tabIndex={isEffectivelyExpanded ? 0 : -1}
             aria-label={link.label}
-            onClick={() => setIsExpandedManually(false)} // Close on nav link click
+            onClick={() => {
+              if (!isAtTop) setIsExpandedManually(false); // Close on nav link click if not at top
+            }}
           >
             {link.label}
           </Link>

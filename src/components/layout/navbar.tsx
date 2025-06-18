@@ -5,8 +5,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { navLinks as originalNavLinks, socialLinks } from "@/lib/data";
+import { socialLinks } from "@/lib/data"; // originalNavLinks removed as we define nav items locally
 import { ThemeToggle } from "@/components/theme-toggle";
+import { FolderKanban, Briefcase, GraduationCap, Mail } from 'lucide-react'; // Icons for nav links
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -48,9 +49,11 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const displayNavLinks = [
-    ...originalNavLinks.filter(link => ["Projects", "Experience", "Education"].includes(link.label)),
-    { href: socialLinks.email, label: "Contact" }
+  const navItems = [
+    { href: "#projects", label: "Projects", Icon: FolderKanban },
+    { href: "#experience", label: "Experience", Icon: Briefcase },
+    { href: "#education", label: "Education", Icon: GraduationCap },
+    { href: socialLinks.email, label: "Contact", Icon: Mail }
   ];
 
   return (
@@ -99,20 +102,24 @@ export function Navbar() {
         )}
         aria-hidden={!isEffectivelyExpanded}
       >
-        {displayNavLinks.map((link) => (
-          <Link
-            key={link.label}
-            href={link.href}
-            className="px-2 sm:px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap"
-            tabIndex={isEffectivelyExpanded ? 0 : -1}
-            aria-label={link.label}
-            onClick={() => {
-              if (!isAtTop) setIsExpandedManually(false); // Close on nav link click if not at top
-            }}
-          >
-            {link.label}
-          </Link>
-        ))}
+        {navItems.map((link) => {
+          const IconComponent = link.Icon;
+          return (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="px-2 sm:px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap flex items-center justify-center"
+              tabIndex={isEffectivelyExpanded ? 0 : -1}
+              aria-label={link.label}
+              onClick={() => {
+                if (!isAtTop) setIsExpandedManually(false); // Close on nav link click if not at top
+              }}
+            >
+              <IconComponent className="h-5 w-5 block sm:hidden" />
+              <span className="hidden sm:inline">{link.label}</span>
+            </Link>
+          );
+        })}
       </nav>
 
       <div className={cn(
@@ -124,3 +131,4 @@ export function Navbar() {
     </div>
   );
 }
+

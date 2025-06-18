@@ -20,7 +20,7 @@ export function Navbar() {
     const handleScroll = () => {
       setIsAtTop(window.scrollY < 10);
     };
-    handleScroll();
+    handleScroll(); // Check initial position
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,7 +35,10 @@ export function Navbar() {
     const handleClickOutside = (event: MouseEvent) => {
       if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
         setIsExpandedManually(false);
-        setIsLogoFocused(false);
+        // Check if the active element is still within the navbar before collapsing due to blur
+        if (document.activeElement && navbarRef.current && !navbarRef.current.contains(document.activeElement)) {
+            setIsLogoFocused(false);
+        }
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -61,7 +64,7 @@ export function Navbar() {
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
         isEffectivelyExpanded
-          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none"
+          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none" // Adjusted for small screens
           : "w-[72px] px-2",
         "h-[60px]"
       )}
@@ -70,13 +73,14 @@ export function Navbar() {
         onClick={toggleManualExpansion}
         onFocus={() => setIsLogoFocused(true)}
         onBlur={() => {
+          // Delay blur handling to allow click on other navbar elements
           setTimeout(() => {
-            if (!navbarRef.current?.contains(document.activeElement)) {
+            if (navbarRef.current && document.activeElement && !navbarRef.current.contains(document.activeElement)) {
                 setIsLogoFocused(false);
             }
-          }, 100);
+          }, 100); // Small delay to allow other focus events to register
         }}
-        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors"
+        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-colors"
         aria-label={isEffectivelyExpanded && !isAtTop ? "Collapse navigation" : "Expand navigation"}
         aria-expanded={isEffectivelyExpanded}
       >
@@ -94,7 +98,7 @@ export function Navbar() {
         className={cn(
           "flex items-center justify-center flex-grow overflow-hidden transition-all duration-300 ease-in-out",
           isEffectivelyExpanded
-            ? "opacity-100 max-w-full mx-1 sm:mx-4"
+            ? "opacity-100 max-w-full mx-1 sm:mx-4" // Adjusted for small screens
             : "opacity-0 max-w-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
@@ -106,8 +110,8 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               className={cn(
-                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3" 
+                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary dark:hover:text-accent dark:focus:text-accent focus:outline-none rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
+                "px-1 sm:px-3" // Adjusted for small screens
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
@@ -117,7 +121,7 @@ export function Navbar() {
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5" 
+                "h-4 w-4 sm:h-5 sm:w-5" // Adjusted for small screens
               )} />
               <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>

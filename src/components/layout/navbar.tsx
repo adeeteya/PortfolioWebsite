@@ -106,7 +106,7 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               className={cn(
-                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
+                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
                 "px-1 sm:px-3" 
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}

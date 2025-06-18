@@ -48,11 +48,11 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 0 0% 0%; /* Pitch Black */
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 0 0% 0%; /* Pitch Black */
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 0 0% 0%; /* Pitch Black */
     --popover-foreground: 210 40% 98%;
     --primary: 210 40% 98%;
     --primary-foreground: 222.2 47.4% 11.2%;
@@ -67,19 +67,19 @@ body {
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%; /* Keeping existing chart colors for now */
+    --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 222.2 84% 4.9%; /* Aligned with main background */
-    --sidebar-foreground: 210 40% 98%;   /* Aligned with main foreground */
-    --sidebar-primary: 210 40% 98%;        /* Aligned with main primary */
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%; /* Aligned with main primary-foreground */
-    --sidebar-accent: 217.2 32.6% 17.5%;    /* Aligned with main accent */
-    --sidebar-accent-foreground: 210 40% 98%; /* Aligned with main accent-foreground */
-    --sidebar-border: 217.2 32.6% 17.5%;    /* Aligned with main border */
-    --sidebar-ring: 212.7 26.8% 83.9%;      /* Aligned with main ring */
+    --sidebar-background: 0 0% 0%; /* Pitch Black */
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 212.7 26.8% 83.9%;
   }
 }
 
@@ -129,3 +129,4 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+

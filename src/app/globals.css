@@ -48,38 +48,48 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 0 0% 0%; /* Pitch Black */
-    --foreground: 210 40% 98%;
-    --card: 0 0% 0%; /* Pitch Black */
+    --background: 0 0% 4%; /* #0A0A0A */
+    --foreground: 210 40% 98%; /* Light text */
+
+    --card: 0 0% 9%; /* #171717, slightly lighter than background */
     --card-foreground: 210 40% 98%;
-    --popover: 0 0% 0%; /* Pitch Black */
+
+    --popover: 0 0% 9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+
+    --primary: 249 100% 98%; /* #F5F3FF - very light */
+    --primary-foreground: 0 0% 10%; /* Dark text for on-primary */
+
+    --secondary: 0 0% 14%; /* Slightly lighter than card for secondary UI */
+    --secondary-foreground: 210 40% 90%; /* Light text for on-secondary */
+
+    --muted: 0 0% 9%; /* Same as card */
+    --muted-foreground: 210 20% 75%; /* Muted text color */
+
+    --accent: 271 60% 65%; /* Violet from PRD, good for charts etc. */
+    --accent-foreground: 0 0% 98%; /* Light text on accent */
+
+    --destructive: 0 62.8% 30.6%; /* shadcn's dark destructive red */
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+
+    --border: 0 0% 14%; /* Subtle border, e.g. #242424 */
+    --input: 0 0% 14%;  /* Input background, same as border */
+    --ring: 249 100% 98%; /* New primary for focus rings */
+
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 0 0% 0%; /* Pitch Black */
+
+    --sidebar-background: 0 0% 4%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 210 40% 98%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-primary: 249 100% 98%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 9%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 212.7 26.8% 83.9%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 249 100% 98%;
   }
 }
 
@@ -129,4 +139,3 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
-

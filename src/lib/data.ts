@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Github, Linkedin, Mail, GraduationCap } from 'lucide-react';
+import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Github, Linkedin, Mail, Briefcase } from 'lucide-react'; // Added Briefcase, removed GraduationCap
 
 export interface NavLink {
   href: string;
@@ -9,13 +9,13 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { href: "#hero", label: "Home" },
   { href: "#projects", label: "Projects" },
-  { href: "#education", label: "Education" },
+  { href: "#experience", label: "Experience" }, // Changed from Education
 ];
 
 export interface TechStackItem {
   name: string;
-  Icon?: LucideIcon | string; // string for text based icons like 'C++'
-  color?: string; // Optional color for the icon/text
+  Icon?: LucideIcon | string; 
+  color?: string; 
 }
 
 export const techStack: TechStackItem[] = [
@@ -37,7 +37,7 @@ export interface Project {
   imageUrl: string;
   liveUrl?: string;
   repoUrl?: string;
-  videoUrl?: string; // For screen recordings, placeholder for now
+  videoUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -71,31 +71,39 @@ export const projects: Project[] = [
   },
 ];
 
-export interface Education {
+export interface Experience { // Renamed from Education
   id: string;
-  institution: string;
-  degree: string;
+  company: string; // Renamed from institution
+  role: string;    // Renamed from degree
   duration: string;
   description?: string;
   Icon?: LucideIcon;
 }
 
-export const educationTimeline: Education[] = [
+export const experienceTimeline: Experience[] = [ // Renamed from educationTimeline
   {
-    id: "edu1",
-    institution: "University of Technology",
-    degree: "M.S. in Computer Science",
-    duration: "2018 - 2020",
-    description: "Specialized in Machine Learning and Artificial Intelligence.",
-    Icon: GraduationCap,
+    id: "exp1",
+    company: "Tech Solutions Inc.",
+    role: "Senior Software Engineer",
+    duration: "Jan 2022 - Present",
+    description: "Led development of a new microservices architecture, improving scalability by 40%. Mentored junior engineers and conducted code reviews. Collaborated with product teams to define new features.",
+    Icon: Briefcase,
   },
   {
-    id: "edu2",
-    institution: "State College",
-    degree: "B.S. in Software Engineering",
-    duration: "2014 - 2018",
-    description: "Graduated with honors, focusing on software development principles.",
-    Icon: GraduationCap,
+    id: "exp2",
+    company: "Innovatech Ltd.",
+    role: "Software Engineer",
+    duration: "Jun 2020 - Dec 2021",
+    description: "Developed and maintained web applications using React and Node.js. Contributed to UI/UX design and implementation. Participated in agile development cycles and sprint planning.",
+    Icon: Briefcase,
+  },
+  {
+    id: "exp3",
+    company: "StartupX",
+    role: "Junior Developer",
+    duration: "May 2019 - May 2020",
+    description: "Assisted in the development of a SaaS product, focusing on frontend tasks using Vue.js. Gained experience in version control and agile methodologies.",
+    Icon: Briefcase,
   },
 ];
 
@@ -103,5 +111,5 @@ export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/yourprofile",
   github: "https://github.com/yourprofile",
   email: "mailto:youremail@example.com",
-  resume: "/path-to-your-resume.pdf", // Replace with actual path or link
+  resume: "/path-to-your-resume.pdf", 
 };

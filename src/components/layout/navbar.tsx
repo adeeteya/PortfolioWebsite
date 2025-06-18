@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, GraduationCap, Home } from 'lucide-react';
+import { FolderKanban, Home, Briefcase } from 'lucide-react'; // Added Briefcase, removed GraduationCap
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -19,7 +19,7 @@ export function Navbar() {
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#education", label: "Education", Icon: GraduationCap, isExternal: false },
+    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false }, // Changed from Education
   ], []);
 
   useEffect(() => {
@@ -68,7 +68,9 @@ export function Navbar() {
     sectionsToObserve.forEach(section => observer.observe(section));
 
     return () => {
-      sectionsToObserve.forEach(section => observer.unobserve(section));
+      sectionsToObserve.forEach(section => {
+        if (section) observer.unobserve(section);
+      });
       observer.disconnect();
     };
   }, [navItems]); 
@@ -91,7 +93,7 @@ export function Navbar() {
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
         isEffectivelyExpanded
-          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-auto sm:max-w-none" // Adjusted for fewer items
+          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-auto sm:max-w-none"
           : "w-[72px] px-2",
         "h-[60px]"
       )}

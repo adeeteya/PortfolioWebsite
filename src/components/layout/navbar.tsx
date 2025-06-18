@@ -5,9 +5,8 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { socialLinks } from "@/lib/data";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, GraduationCap, Mail, Home } from 'lucide-react';
+import { FolderKanban, GraduationCap, Home } from 'lucide-react';
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -21,7 +20,6 @@ export function Navbar() {
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
     { href: "#education", label: "Education", Icon: GraduationCap, isExternal: false },
-    { href: socialLinks.email, label: "Contact", Icon: Mail, isExternal: true }
   ], []);
 
   useEffect(() => {
@@ -93,7 +91,7 @@ export function Navbar() {
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
         isEffectivelyExpanded
-          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none" 
+          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-auto sm:max-w-none" // Adjusted for fewer items
           : "w-[72px] px-2",
         "h-[60px]"
       )}

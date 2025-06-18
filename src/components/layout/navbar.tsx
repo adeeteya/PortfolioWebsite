@@ -5,9 +5,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { socialLinks } from "@/lib/data"; // originalNavLinks removed as we define nav items locally
+import { socialLinks } from "@/lib/data";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Briefcase, GraduationCap, Mail } from 'lucide-react'; // Icons for nav links
+import { FolderKanban, Briefcase, GraduationCap, Mail } from 'lucide-react';
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -18,12 +18,9 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsAtTop(window.scrollY < 10); // Using a small threshold
+      setIsAtTop(window.scrollY < 10);
     };
-
-    // Initial check
     handleScroll();
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -32,17 +29,13 @@ export function Navbar() {
 
   const toggleManualExpansion = () => {
     setIsExpandedManually(!isExpandedManually);
-     if (isAtTop && !isExpandedManually) { // If at top and we are trying to collapse manually
-      // Prevent manual collapse if we want it to stay open at the top
-      // Or, allow manual collapse to override isAtTop if desired by changing this logic
-    }
   };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
         setIsExpandedManually(false);
-        setIsLogoFocused(false); 
+        setIsLogoFocused(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -64,10 +57,12 @@ export function Navbar() {
       className={cn(
         "fixed top-5 left-1/2 -translate-x-1/2 z-50",
         "flex items-center",
-        "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass", 
+        "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass",
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
-        isEffectivelyExpanded ? "w-auto sm:w-[630px] px-4" : "w-[72px] px-2",
+        isEffectivelyExpanded
+          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none"
+          : "w-[72px] px-2",
         "h-[60px]"
       )}
     >
@@ -98,7 +93,9 @@ export function Navbar() {
       <nav
         className={cn(
           "flex items-center justify-center flex-grow overflow-hidden transition-all duration-300 ease-in-out",
-          isEffectivelyExpanded ? "opacity-100 max-w-full mx-2 sm:mx-4" : "opacity-0 max-w-0 mx-0 pointer-events-none"
+          isEffectivelyExpanded
+            ? "opacity-100 max-w-full mx-1 sm:mx-4"
+            : "opacity-0 max-w-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
       >
@@ -108,15 +105,21 @@ export function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="px-2 sm:px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap flex items-center justify-center"
+              className={cn(
+                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary focus:outline-none focus:ring-1 focus:ring-primary/50 rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
+                "px-1 sm:px-3" 
+              )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
               onClick={() => {
-                if (!isAtTop) setIsExpandedManually(false); // Close on nav link click if not at top
+                if (!isAtTop) setIsExpandedManually(false);
               }}
             >
-              <IconComponent className="h-5 w-5 block sm:hidden" />
-              <span className="hidden sm:inline">{link.label}</span>
+              <IconComponent className={cn(
+                "block",
+                "h-4 w-4 sm:h-5 sm:w-5" 
+              )} />
+              <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>
           );
         })}
@@ -131,4 +134,3 @@ export function Navbar() {
     </div>
   );
 }
-

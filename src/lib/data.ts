@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Github, Linkedin, Mail, Briefcase, GraduationCap, Lightbulb } from 'lucide-react';
+import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Github, Linkedin, Mail, GraduationCap } from 'lucide-react';
 
 export interface NavLink {
   href: string;
@@ -9,7 +9,6 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { href: "#hero", label: "Home" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
 ];
 
@@ -69,45 +68,6 @@ export const projects: Project[] = [
     imageUrl: "https://placehold.co/1080x1920.png",
     videoUrl: "https://placehold.co/270x480.png?text=Project3+Recording",
     repoUrl: "#",
-  },
-];
-
-export interface Experience {
-  id: string;
-  company: string;
-  title: string;
-  duration: string;
-  description: string[];
-  logoUrl: string;
-  Icon?: LucideIcon;
-}
-
-export const experiences: Experience[] = [
-  {
-    id: "exp1",
-    company: "Tech Solutions Inc.",
-    title: "Senior Software Engineer",
-    duration: "Jan 2022 - Present",
-    description: [
-      "Led development of a new microservices architecture, improving scalability by 40%.",
-      "Mentored junior engineers and conducted code reviews.",
-      "Collaborated with product teams to define new features.",
-    ],
-    logoUrl: "https://placehold.co/100x100.png",
-    Icon: Briefcase,
-  },
-  {
-    id: "exp2",
-    company: "Innovatech Ltd.",
-    title: "Software Engineer",
-    duration: "Jun 2020 - Dec 2021",
-    description: [
-      "Developed and maintained web applications using React and Node.js.",
-      "Contributed to UI/UX design and implementation.",
-      "Participated in agile development cycles and sprint planning.",
-    ],
-    logoUrl: "https://placehold.co/100x100.png",
-    Icon: Lightbulb,
   },
 ];
 

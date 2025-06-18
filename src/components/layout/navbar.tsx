@@ -7,7 +7,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { socialLinks } from "@/lib/data";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Briefcase, GraduationCap, Mail, Home } from 'lucide-react';
+import { FolderKanban, GraduationCap, Mail, Home } from 'lucide-react';
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -20,7 +20,6 @@ export function Navbar() {
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
     { href: "#education", label: "Education", Icon: GraduationCap, isExternal: false },
     { href: socialLinks.email, label: "Contact", Icon: Mail, isExternal: true }
   ], []);
@@ -49,9 +48,9 @@ export function Navbar() {
 
   useEffect(() => {
     const observerOptions = {
-      root: null, // Observing intersections with the viewport
-      rootMargin: "-80px 0px -50% 0px", // Top offset for navbar, bottom offset to make detection zone in upper part of viewport
-      threshold: 0, // Trigger if any part of the section enters/leaves the zone
+      root: null, 
+      rootMargin: "-80px 0px -50% 0px", 
+      threshold: 0, 
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -74,7 +73,7 @@ export function Navbar() {
       sectionsToObserve.forEach(section => observer.unobserve(section));
       observer.disconnect();
     };
-  }, [navItems]); // Depend on navItems (which is memoized and stable)
+  }, [navItems]); 
 
   const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
 
@@ -94,7 +93,7 @@ export function Navbar() {
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-300 ease-in-out",
         isEffectivelyExpanded
-          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none" // Adjusted for small screens
+          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none" 
           : "w-[72px] px-2",
         "h-[60px]"
       )}
@@ -146,7 +145,7 @@ export function Navbar() {
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
                 "px-1 sm:px-3", 
                 isActive && !link.isExternal
-                  ? "text-primary dark:text-accent font-semibold" // Active state for internal links
+                  ? "text-primary dark:text-accent font-semibold" 
                   : "text-foreground/80 hover:text-primary focus:text-primary dark:hover:text-accent dark:focus:text-accent focus:outline-none"
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
@@ -155,7 +154,7 @@ export function Navbar() {
               onClick={() => {
                 if (!isAtTop) setIsExpandedManually(false);
                 if (!link.isExternal && link.href.startsWith("#")) {
-                  setActiveSection(link.href); // Set active section immediately on click for internal links
+                  setActiveSection(link.href); 
                 }
               }}
             >
@@ -178,4 +177,3 @@ export function Navbar() {
     </div>
   );
 }
-

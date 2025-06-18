@@ -1,41 +1,43 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { socialLinks } from "@/lib/data";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Briefcase, GraduationCap, Mail } from 'lucide-react';
+import { FolderKanban, Briefcase, GraduationCap, Mail, Home } from 'lucide-react';
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isLogoFocused, setIsLogoFocused] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
+  const [activeSection, setActiveSection] = useState("#hero");
   const navbarRef = useRef<HTMLDivElement>(null);
+
+  const navItems = useMemo(() => [
+    { href: "#hero", label: "Home", Icon: Home, isExternal: false },
+    { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
+    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
+    { href: "#education", label: "Education", Icon: GraduationCap, isExternal: false },
+    { href: socialLinks.email, label: "Contact", Icon: Mail, isExternal: true }
+  ], []);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsAtTop(window.scrollY < 10);
     };
-    handleScroll(); // Check initial position
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
-
-  const toggleManualExpansion = () => {
-    setIsExpandedManually(!isExpandedManually);
-  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
         setIsExpandedManually(false);
-        // Check if the active element is still within the navbar before collapsing due to blur
         if (document.activeElement && navbarRef.current && !navbarRef.current.contains(document.activeElement)) {
             setIsLogoFocused(false);
         }
@@ -45,12 +47,40 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const navItems = [
-    { href: "#projects", label: "Projects", Icon: FolderKanban },
-    { href: "#experience", label: "Experience", Icon: Briefcase },
-    { href: "#education", label: "Education", Icon: GraduationCap },
-    { href: socialLinks.email, label: "Contact", Icon: Mail }
-  ];
+  useEffect(() => {
+    const observerOptions = {
+      root: null, // Observing intersections with the viewport
+      rootMargin: "-80px 0px -50% 0px", // Top offset for navbar, bottom offset to make detection zone in upper part of viewport
+      threshold: 0, // Trigger if any part of the section enters/leaves the zone
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveSection(`#${entry.target.id}`);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const sectionsToObserve = navItems
+      .filter(item => !item.isExternal && item.href.startsWith("#"))
+      .map(item => document.getElementById(item.href.substring(1)))
+      .filter(el => el !== null) as HTMLElement[];
+
+    sectionsToObserve.forEach(section => observer.observe(section));
+
+    return () => {
+      sectionsToObserve.forEach(section => observer.unobserve(section));
+      observer.disconnect();
+    };
+  }, [navItems]); // Depend on navItems (which is memoized and stable)
+
+  const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
+
+  const toggleManualExpansion = () => {
+    setIsExpandedManually(!isExpandedManually);
+  };
 
   return (
     <div
@@ -73,14 +103,13 @@ export function Navbar() {
         onClick={toggleManualExpansion}
         onFocus={() => setIsLogoFocused(true)}
         onBlur={() => {
-          // Delay blur handling to allow click on other navbar elements
           setTimeout(() => {
             if (navbarRef.current && document.activeElement && !navbarRef.current.contains(document.activeElement)) {
                 setIsLogoFocused(false);
             }
-          }, 100); // Small delay to allow other focus events to register
+          }, 100); 
         }}
-        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-colors"
+        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none transition-colors"
         aria-label={isEffectivelyExpanded && !isAtTop ? "Collapse navigation" : "Expand navigation"}
         aria-expanded={isEffectivelyExpanded}
       >
@@ -98,30 +127,41 @@ export function Navbar() {
         className={cn(
           "flex items-center justify-center flex-grow overflow-hidden transition-all duration-300 ease-in-out",
           isEffectivelyExpanded
-            ? "opacity-100 max-w-full mx-1 sm:mx-4" // Adjusted for small screens
+            ? "opacity-100 max-w-full mx-1 sm:mx-4" 
             : "opacity-0 max-w-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
       >
         {navItems.map((link) => {
           const IconComponent = link.Icon;
+          const isActive = activeSection === link.href;
+          
           return (
             <Link
               key={link.label}
               href={link.href}
+              target={link.isExternal ? "_blank" : undefined}
+              rel={link.isExternal ? "noopener noreferrer" : undefined}
               className={cn(
-                "py-2 text-sm font-medium text-foreground/80 hover:text-primary focus:text-primary dark:hover:text-accent dark:focus:text-accent focus:outline-none rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3" // Adjusted for small screens
+                "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
+                "px-1 sm:px-3", 
+                isActive && !link.isExternal
+                  ? "text-primary dark:text-accent font-semibold" // Active state for internal links
+                  : "text-foreground/80 hover:text-primary focus:text-primary dark:hover:text-accent dark:focus:text-accent focus:outline-none"
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
+              aria-current={isActive && !link.isExternal ? "page" : undefined}
               onClick={() => {
                 if (!isAtTop) setIsExpandedManually(false);
+                if (!link.isExternal && link.href.startsWith("#")) {
+                  setActiveSection(link.href); // Set active section immediately on click for internal links
+                }
               }}
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5" // Adjusted for small screens
+                "h-4 w-4 sm:h-5 sm:w-5" 
               )} />
               <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>
@@ -138,3 +178,4 @@ export function Navbar() {
     </div>
   );
 }
+

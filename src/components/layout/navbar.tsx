@@ -114,7 +114,7 @@ export function Navbar() {
         aria-expanded={isEffectivelyExpanded}
       >
         <Image
-          src="/favicon.webp"
+          src="/aditya_logo.webp"
           alt="Aditya Logo"
           width={40}
           height={40}

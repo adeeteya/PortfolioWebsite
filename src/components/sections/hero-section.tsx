@@ -69,7 +69,7 @@ export function HeroSection() {
           <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0">
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <Image
-                src="/aditya_meditation.webp"
+                src="/aditya_meditation_illustration.webp"
                 alt="Developer's Photo"
                 width={400}
                 height={400}

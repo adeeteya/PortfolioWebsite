@@ -108,8 +108,8 @@ export const experienceTimeline: Experience[] = [ // Renamed from educationTimel
 ];
 
 export const socialLinks = {
-  linkedin: "https://www.linkedin.com/in/yourprofile",
-  github: "https://github.com/yourprofile",
-  email: "mailto:youremail@example.com",
-  resume: "/path-to-your-resume.pdf", 
+  linkedin: "https://www.linkedin.com/in/adeeteya",
+  github: "https://github.com/adeeteya",
+  email: "mailto:adeeteya@gmail.com",
+  resume: "/Aditya-Resume.pdf", 
 };

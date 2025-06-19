@@ -24,33 +24,6 @@ const simpleIconMap: Record<string, { title: string; path: string; hex: string; 
   github: siGithub,
 };
 
-const TechIcon = ({ item, index, total }: { item: TechStackItem, index: number, total: number }) => {
-  const angle = (index / total) * 360;
-  const IconToRender = item.Icon;
-
-  return (
-    <div
-      className="absolute w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-card shadow-md animate-float"
-      style={{
-        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`, // Increased from 100px
-        animationDelay: `${index * 0.2}s`,
-      }}
-      title={item.name}
-    >
-      {typeof IconToRender === 'function' ? ( 
-        <IconToRender className={cn("w-5 h-5 md:w-6 md:h-6", item.color)} />
-      ) : typeof IconToRender === 'string' && IconToRender === "C++" ? ( 
-        <span className={cn("text-xs font-bold", item.color)}>{IconToRender}</span>
-      ) : typeof IconToRender === 'string' && simpleIconMap[IconToRender] ? ( 
-        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("w-5 h-5 md:w-6 md:h-6", item.color)} fill="currentColor">
-          <title>{simpleIconMap[IconToRender].title}</title>
-          <path d={simpleIconMap[IconToRender].path} />
-        </svg>
-      ) : null}
-    </div>
-  );
-};
-
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -116,12 +89,6 @@ export function HeroSection() {
                 className="relative rounded-full object-scale-down z-10" 
                 data-ai-hint="developer portrait"
               />
-              {/* Animated Tech Stack Logos */}
-              <div className="absolute inset-0 animate-rotate-logos">
-                {techStack.slice(0, 6).map((item, index) => ( 
-                  <TechIcon key={item.name} item={item} index={index} total={techStack.slice(0, 6).length} />
-                ))}
-              </div>
             </div>
           </div>
         </div>

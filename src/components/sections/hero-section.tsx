@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { siGithub, siLinkedin } from 'simple-icons/icons';
-import { Button } from "@/components/ui/button";
 import { techStack, socialLinks, type TechStackItem } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
@@ -68,27 +67,39 @@ export function HeroSection() {
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
             </p>
             <div className="flex flex-row gap-4 justify-center md:justify-start">
-              <Button asChild size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
-                <Link href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
-                    <title>{siLinkedin.title}</title>
-                    <path d={siLinkedin.path} />
-                  </svg>
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="icon" className="border-primary text-primary hover:bg-primary/10 shadow-lg transition-transform hover:scale-105">
-                <Link href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
-                    <title>{siGithub.title}</title>
-                    <path d={siGithub.path} />
-                  </svg>
-                </Link>
-              </Button>
-              <Button asChild variant="secondary" size="icon" className="shadow-lg transition-transform hover:scale-105">
-                <Link href={socialLinks.resume} target="_blank" download aria-label="Download Resume">
-                  <FileText className="h-5 w-5" />
-                </Link>
-              </Button>
+              <Link 
+                href={socialLinks.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="LinkedIn Profile"
+                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+              >
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                  <title>{siLinkedin.title}</title>
+                  <path d={siLinkedin.path} />
+                </svg>
+              </Link>
+              <Link 
+                href={socialLinks.github} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="GitHub Profile"
+                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+              >
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                  <title>{siGithub.title}</title>
+                  <path d={siGithub.path} />
+                </svg>
+              </Link>
+              <Link 
+                href={socialLinks.resume} 
+                target="_blank" 
+                download 
+                aria-label="Download Resume"
+                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+              >
+                <FileText className="h-6 w-6" />
+              </Link>
             </div>
           </div>
 
@@ -117,4 +128,3 @@ export function HeroSection() {
     </section>
   );
 }
-

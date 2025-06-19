@@ -1,6 +1,7 @@
 
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { siGithub, siLinkedin } from 'simple-icons/icons';
 import { socialLinks } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 
@@ -11,12 +12,18 @@ export function Footer() {
         <div className="flex justify-center space-x-6 mb-6">
           <Link href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
             <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary active:text-primary">
-              <Github className="h-6 w-6" />
+              <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                <title>{siGithub.title}</title>
+                <path d={siGithub.path} />
+              </svg>
             </Button>
           </Link>
           <Link href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
             <Button variant="ghost" size="icon" className="text-foreground/70 hover:text-primary active:text-primary">
-              <Linkedin className="h-6 w-6" />
+              <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                <title>{siLinkedin.title}</title>
+                <path d={siLinkedin.path} />
+              </svg>
             </Button>
           </Link>
           <Link href={socialLinks.email} aria-label="Email Me">

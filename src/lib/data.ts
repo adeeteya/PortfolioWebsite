@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Github, Linkedin, Mail, Briefcase } from 'lucide-react'; // Added Briefcase, removed GraduationCap
+import { Smartphone, DatabaseZap, FileCode, Database, Coffee, Code2, Briefcase, FileText, Mail } from 'lucide-react';
 
 export interface NavLink {
   href: string;
@@ -9,7 +9,7 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { href: "#hero", label: "Home" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" }, // Changed from Education
+  { href: "#experience", label: "Experience" },
 ];
 
 export interface TechStackItem {
@@ -19,14 +19,14 @@ export interface TechStackItem {
 }
 
 export const techStack: TechStackItem[] = [
-  { name: "Flutter", Icon: Smartphone, color: "text-sky-500" },
-  { name: "Firebase", Icon: DatabaseZap, color: "text-amber-500" },
-  { name: "Next.js", Icon: FileCode, color: "text-neutral-500 dark:text-neutral-300" },
-  { name: "Supabase", Icon: Database, color: "text-green-500" },
-  { name: "Java", Icon: Coffee, color: "text-orange-600" },
-  { name: "Python", Icon: Code2, color: "text-blue-500" },
+  { name: "Flutter", Icon: "flutter", color: "text-sky-500" },
+  { name: "Firebase", Icon: "firebase", color: "text-amber-500" },
+  { name: "Next.js", Icon: "nextdotjs", color: "text-neutral-500 dark:text-neutral-300" },
+  { name: "Supabase", Icon: "supabase", color: "text-green-500" },
+  { name: "Java", Icon: "java", color: "text-orange-600" },
+  { name: "Python", Icon: "python", color: "text-blue-500" },
   { name: "C++", Icon: "C++", color: "text-indigo-500" },
-  { name: "Git", Icon: Github, color: "text-red-500" },
+  { name: "Git", Icon: "git", color: "text-red-500" },
 ];
 
 export interface Project {
@@ -71,16 +71,16 @@ export const projects: Project[] = [
   },
 ];
 
-export interface Experience { // Renamed from Education
+export interface Experience { 
   id: string;
-  company: string; // Renamed from institution
-  role: string;    // Renamed from degree
+  company: string; 
+  role: string;    
   duration: string;
   description?: string;
   Icon?: LucideIcon;
 }
 
-export const experienceTimeline: Experience[] = [ // Renamed from educationTimeline
+export const experienceTimeline: Experience[] = [ 
   {
     id: "exp1",
     company: "Tech Solutions Inc.",

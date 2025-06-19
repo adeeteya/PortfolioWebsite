@@ -5,9 +5,11 @@ import { experienceTimeline, type Experience } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import type { LucideIcon } from 'lucide-react';
+import { MapPin } from "lucide-react";
 
 interface TimelineItemProps {
   item: Experience;
@@ -45,25 +47,63 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
             </CardHeader>
             <CardContent className="p-0">
               <h3 className="font-semibold text-md mb-1">{item.role}</h3>
-              <p className="text-sm text-muted-foreground mb-2">{item.duration}</p>
-              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
+              <p className="text-sm text-muted-foreground mb-1">{item.duration}</p>
+              {item.location && (
+                <div className="flex items-center text-xs text-muted-foreground mb-2">
+                  <MapPin className="mr-1 h-3 w-3" />
+                  {item.location}
+                </div>
+              )}
+              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap mb-3">{displayDescriptionOnCard}</CardDescription>}
+              {item.skills && item.skills.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {item.skills.slice(0, 5).map((skill) => ( // Display up to 5 skills on card
+                    <Badge key={skill} variant="secondary" className="text-xs">{skill}</Badge>
+                  ))}
+                  {item.skills.length > 5 && <Badge variant="outline" className="text-xs">...</Badge>}
+                </div>
+              )}
             </CardContent>
           </Card>
         </DialogTrigger>
     </div>
-      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
-        <DialogHeader className="flex-shrink-0 p-6 pb-4">
+      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
+        <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary">{item.company}</DialogTitle>
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.role}</p>
             <p className="text-sm text-muted-foreground">{item.duration}</p>
+            {item.location && (
+                <div className="flex items-center text-xs text-muted-foreground mt-1">
+                  <MapPin className="mr-1 h-3 w-3" />
+                  {item.location}
+                </div>
+              )}
           </div>
         </DialogHeader>
-        <div className="flex-grow overflow-y-auto px-6 pb-6">
-          <ScrollArea className="h-full pr-2">
-            <p className="text-sm whitespace-pre-wrap text-foreground">
-                {item.description || ""}
-            </p>
+        
+        <div className="flex-grow min-h-0 overflow-y-auto">
+          <ScrollArea className="h-full w-full">
+            <div className="p-6">
+              {item.skills && item.skills.length > 0 && (
+                <div className="mb-4">
+                  <h4 className="font-semibold text-md mb-2 text-foreground">Skills</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {item.skills.map((skill) => (
+                      <Badge key={skill} variant="secondary">{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {item.description && (
+                <div>
+                  <h4 className="font-semibold text-md mb-2 text-foreground">Description</h4>
+                   <p className="text-sm whitespace-pre-wrap text-foreground/90">
+                    {item.description}
+                  </p>
+                </div>
+              )}
+            </div>
           </ScrollArea>
         </div>
       </DialogContent>

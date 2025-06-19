@@ -1,6 +1,7 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, FileText } from 'lucide-react'; // Added GenericLinkIcon
+import { Briefcase, FileText, MapPin } from 'lucide-react'; 
+import { Badge } from '@/components/ui/badge';
 
 export interface NavLink {
   href: string;
@@ -15,7 +16,7 @@ export const navLinks: NavLink[] = [
 
 export interface TechStackItem {
   name: string;
-  Icon?: LucideIcon | string;
+  Icon?: LucideIcon | string; 
   color?: string;
 }
 
@@ -77,6 +78,8 @@ export interface Experience {
   company: string;
   role: string;
   duration: string;
+  location?: string;
+  skills?: string[];
   description?: string;
   Icon?: LucideIcon;
 }
@@ -87,6 +90,8 @@ export const experienceTimeline: Experience[] = [
     company: "Epic Plays",
     role: "Software Engineer",
     duration: "Jul 2024 - Present",
+    location: "Remote (USA)",
+    skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
 
 🔧 Technical Leadership & Architecture
@@ -118,6 +123,8 @@ export const experienceTimeline: Experience[] = [
     company: "Kurero",
     role: "Flutter Developer",
     duration: "Aug 2022 - Sep 2022",
+    location: "Remote",
+    skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
 
 🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
@@ -133,6 +140,8 @@ export const experienceTimeline: Experience[] = [
     company: "Axai",
     role: "Software Developer Intern",
     duration: "June 2022 - Aug 2022",
+    location: "Remote (India)",
+    skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
 
 🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
@@ -165,7 +174,7 @@ export interface ExternalLinkInfo {
   name: string;
   url: string;
   iconSlug?: string;
-  IconComponent?: LucideIcon; // For Lucide icons as fallback
+  IconComponent?: LucideIcon; 
 }
 
 export const externalLinks: ExternalLinkInfo[] = [

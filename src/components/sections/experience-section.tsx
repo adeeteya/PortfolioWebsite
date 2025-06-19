@@ -12,9 +12,17 @@ interface TimelineItemProps {
   isLeft: boolean;
 }
 
+const MAX_DESCRIPTION_LENGTH = 400;
+
 const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
   const Icon = item.Icon as LucideIcon | undefined;
+
+  const displayDescription = item.description 
+    ? item.description.length > MAX_DESCRIPTION_LENGTH 
+      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}...`
+      : item.description
+    : undefined;
 
   return (
     <div ref={itemRef} className={cn("mb-8 flex justify-between items-center w-full", isLeft ? "flex-row-reverse" : "")}>
@@ -33,7 +41,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
         <CardContent className="p-0">
           <h3 className="font-semibold text-md mb-1">{item.role}</h3>
           <p className="text-sm text-muted-foreground mb-2">{item.duration}</p>
-          {item.description && <CardDescription className="text-sm whitespace-pre-wrap">{item.description}</CardDescription>}
+          {displayDescription && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescription}</CardDescription>}
         </CardContent>
       </Card>
     </div>
@@ -59,4 +67,3 @@ export function ExperienceSection() {
     </section>
   );
 }
-

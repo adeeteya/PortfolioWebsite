@@ -15,12 +15,41 @@ export function Navbar() {
   const [isAtTop, setIsAtTop] = useState(true);
   const [activeSection, setActiveSection] = useState("#hero");
   const navbarRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
     { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
   ], []);
+
+  const circumference = 2 * Math.PI * 20; // Radius of 20 for progress circle
+
+  useEffect(() => {
+    const handleScrollProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+      const scrollableHeight = docHeight - clientHeight;
+
+      if (scrollableHeight > 0) {
+        const progress = (scrollTop / scrollableHeight) * 100;
+        setScrollProgress(Math.min(100, Math.max(0, progress)));
+      } else {
+        setScrollProgress(scrollTop > 0 ? 100 : 0); // If not scrollable, 0 if at top, 100 otherwise
+      }
+    };
+
+    window.addEventListener("scroll", handleScrollProgress, { passive: true });
+    handleScrollProgress(); // Initial calculation
+
+    return () => {
+      window.removeEventListener("scroll", handleScrollProgress);
+    };
+  }, []);
+
+  const dashOffset = circumference - (scrollProgress / 100) * circumference;
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,7 +76,7 @@ export function Navbar() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "-80px 0px -50% 0px", 
+      rootMargin: "-80px 0px -50% 0px",
       threshold: 0,
     };
 
@@ -74,7 +103,7 @@ export function Navbar() {
       });
       observer.disconnect();
     };
-  }, [navItems]); 
+  }, [navItems]);
 
   const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
 
@@ -107,18 +136,50 @@ export function Navbar() {
             if (navbarRef.current && document.activeElement && !navbarRef.current.contains(document.activeElement)) {
                 setIsLogoFocused(false);
             }
-          }, 100); 
+          }, 100);
         }}
-        className="flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none transition-colors"
+        className="relative flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none transition-colors"
         aria-label={isEffectivelyExpanded && !isAtTop ? "Collapse navigation" : "Expand navigation"}
         aria-expanded={isEffectivelyExpanded}
       >
+        <svg
+          width="44"
+          height="44"
+          viewBox="0 0 44 44"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        >
+          <circle
+            cx="22"
+            cy="22"
+            r="20"
+            strokeWidth="2.5"
+            fill="transparent"
+            className="stroke-muted opacity-30 dark:opacity-20" 
+          />
+          <circle
+            cx="22"
+            cy="22"
+            r="20"
+            strokeWidth="2.5"
+            fill="transparent"
+            className="stroke-primary dark:stroke-accent"
+            strokeLinecap="round"
+            transform="rotate(-90 22 22)"
+            style={{
+              strokeDasharray: circumference,
+              strokeDashoffset: dashOffset,
+              transitionProperty: 'stroke-dashoffset, stroke',
+              transitionDuration: '0.1s',
+              transitionTimingFunction: 'linear',
+            }}
+          />
+        </svg>
         <Image
           src="/aditya_logo.webp"
           alt="Aditya Logo"
           width={40}
           height={40}
-          className="rounded-full"
+          className="rounded-full relative z-10" 
           priority
         />
       </button>
@@ -127,7 +188,7 @@ export function Navbar() {
         className={cn(
           "flex items-center justify-center flex-grow overflow-hidden transition-all duration-500 ease-in-out",
           isEffectivelyExpanded
-            ? "opacity-100 max-w-full mx-1 sm:mx-4" 
+            ? "opacity-100 max-w-full mx-1 sm:mx-4"
             : "opacity-0 max-w-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
@@ -135,7 +196,7 @@ export function Navbar() {
         {navItems.map((link) => {
           const IconComponent = link.Icon;
           const isActive = activeSection === link.href;
-          
+
           return (
             <Link
               key={link.label}
@@ -144,9 +205,9 @@ export function Navbar() {
               rel={link.isExternal ? "noopener noreferrer" : undefined}
               className={cn(
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3", 
+                "px-1 sm:px-3",
                 isActive && !link.isExternal
-                  ? "text-primary dark:text-accent font-semibold" 
+                  ? "text-primary dark:text-accent font-semibold"
                   : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none"
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
@@ -155,13 +216,13 @@ export function Navbar() {
               onClick={() => {
                 if (!isAtTop) setIsExpandedManually(false);
                 if (!link.isExternal && link.href.startsWith("#")) {
-                  setActiveSection(link.href); 
+                  setActiveSection(link.href);
                 }
               }}
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5" 
+                "h-4 w-4 sm:h-5 sm:w-5"
               )} />
               <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>
@@ -170,7 +231,7 @@ export function Navbar() {
       </nav>
 
       <div className={cn(
-        "flex-shrink-0 transition-opacity duration-500 ease-in-out", 
+        "flex-shrink-0 transition-opacity duration-500 ease-in-out",
         isEffectivelyExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
       )}>
         <ThemeToggle />
@@ -178,4 +239,3 @@ export function Navbar() {
     </div>
   );
 }
-

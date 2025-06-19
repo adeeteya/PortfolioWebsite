@@ -132,10 +132,10 @@ export function HeroSection() {
                 width={300}
                 height={300}
                 priority
-                className="relative object-cover z-10" 
+                className="relative object-scale-down z-10 w-full h-full" 
                 data-ai-hint="developer portrait"
               />
-              <div className="absolute inset-0 mt-10 pointer-events-none flex items-end justify-center">
+              <div className="absolute inset-0 pointer-events-none">
                 <div className="w-full h-full animate-rotate-logos-clockwise relative">
                   {techStack.map((item, index) => (
                     <TechIcon
@@ -155,3 +155,4 @@ export function HeroSection() {
     </section>
   );
 }
+

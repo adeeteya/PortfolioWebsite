@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -94,13 +95,17 @@ export default {
             height: '0',
           },
         },
-        'rotate-logos': {
+        'rotate-logos': { // Kept if used elsewhere, but TechArc uses rotate-arc
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
         },
-        'rotate-logos-clockwise': {
+        'rotate-logos-clockwise': { // Kept if used elsewhere
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(-360deg)' },
+        },
+        'rotate-arc': { // New animation for TechArc: clockwise 360 deg over 18s
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
@@ -112,6 +117,7 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'rotate-logos': 'rotate-logos 30s linear infinite',
         'rotate-logos-clockwise': 'rotate-logos-clockwise 30s linear infinite',
+        'rotateArc': 'rotate-arc 18s linear infinite', // New utility class
         'float': 'float 3s ease-in-out infinite',
       },
     },

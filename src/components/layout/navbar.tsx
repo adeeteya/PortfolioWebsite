@@ -123,7 +123,7 @@ export function Navbar() {
         mobileCollapseTimerRef.current = setTimeout(() => {
           setIsMobileExpanded(false);
           mobileCollapseTimerRef.current = null;
-        }, 7000);
+        }, 3000);
       }
     }
     // On desktop, logo click does not toggle expansion
@@ -229,7 +229,7 @@ export function Navbar() {
                 if (!link.isExternal && link.href.startsWith("#")) {
                   setActiveSection(link.href);
                 }
-                if (isMobile && isMobileExpanded) { // Contract mobile nav on item click if it was manually expanded
+                if (isMobile && isMobileExpanded && link.href!="#hero") { // Contract mobile nav on item click if it was manually expanded
                   setIsMobileExpanded(false);
                   if (mobileCollapseTimerRef.current) {
                     clearTimeout(mobileCollapseTimerRef.current);

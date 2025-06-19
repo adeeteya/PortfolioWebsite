@@ -9,8 +9,8 @@ import {
   siLinkedin,
   siFlutter,
   siFirebase,
-  siNextdotjs,
-  siSupabase,
+  siReact,
+  siNodedotjs,
   siSpring,
   siPython,
   siCplusplus,
@@ -23,8 +23,8 @@ import { cn } from "@/lib/utils";
 const simpleIconMap: Record<string, { title: string; path: string; hex: string }> = {
   flutter: siFlutter,
   firebase: siFirebase,
-  nextdotjs: siNextdotjs,
-  supabase: siSupabase,
+  react: siReact,
+  nodedotjs: siNodedotjs,
   spring: siSpring,
   python: siPython,
   cplusplus: siCplusplus,
@@ -57,7 +57,7 @@ const TechIcon: React.FC<TechIconProps> = ({ item, index, totalItems, radius }) 
       title={item.name}
     >
       {iconData ? (
-        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill={item.color}>
+        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill={item.color??"currentColor"}>
           <title>{iconData.title}</title>
           <path d={iconData.path} />
         </svg>

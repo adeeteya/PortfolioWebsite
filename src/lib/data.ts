@@ -14,19 +14,19 @@ export const navLinks: NavLink[] = [
 
 export interface TechStackItem {
   name: string;
-  Icon?: LucideIcon | string; 
-  color?: string; 
+  Icon?: LucideIcon | string;
+  color?: string;
 }
 
 export const techStack: TechStackItem[] = [
   { name: "Flutter", Icon: "flutter", color: "#02569B" },
-  { name: "Next.js", Icon: "nextdotjs", color: "white" },
+  { name: "React", Icon: "react", color: "#61DAFB" },
   { name: "Spring", Icon: "spring", color: "#6DB33F" },
   { name: "Python", Icon: "python", color: "#3776AB" },
   { name: "C++", Icon: "cplusplus", color: "#00599C" },
-  { name: "GitHub", Icon: "github", color: "white" },
+  { name: "GitHub", Icon: "github" },
   { name: "Firebase", Icon: "firebase", color: "#DD2C00" },
-  { name: "Supabase", Icon: "supabase", color: "#3FCF8E" },
+  { name: "Node.js", Icon: "nodedotjs", color: "#5FA04E" },
 ];
 
 export interface Project {
@@ -71,16 +71,16 @@ export const projects: Project[] = [
   },
 ];
 
-export interface Experience { 
+export interface Experience {
   id: string;
-  company: string; 
-  role: string;    
+  company: string;
+  role: string;
   duration: string;
   description?: string;
   Icon?: LucideIcon;
 }
 
-export const experienceTimeline: Experience[] = [ 
+export const experienceTimeline: Experience[] = [
   {
     id: "exp1",
     company: "Tech Solutions Inc.",
@@ -111,5 +111,5 @@ export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/adeeteya",
   github: "https://github.com/adeeteya",
   email: "mailto:adeeteya@gmail.com",
-  resume: "/Aditya-Resume.pdf", 
+  resume: "/Aditya-Resume.pdf",
 };

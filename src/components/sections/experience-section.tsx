@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import { experienceTimeline, type Experience } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -51,7 +50,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
             </CardContent>
           </Card>
         </DialogTrigger>
-      </div>
+    </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
         <DialogHeader className="flex-shrink-0 p-6 pb-4">
           <DialogTitle className="font-headline text-2xl text-primary">{item.company}</DialogTitle>
@@ -60,10 +59,10 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
             <p className="text-sm text-muted-foreground">{item.duration}</p>
           </div>
         </DialogHeader>
-        <div className="flex-grow overflow-hidden px-6 pb-6">
+        <div className="flex-grow overflow-y-auto px-6 pb-6">
           <ScrollArea className="h-full pr-2">
             <p className="text-sm whitespace-pre-wrap text-foreground">
-                {item.description || "No detailed description available."}
+                {item.description || ""}
             </p>
           </ScrollArea>
         </div>

@@ -13,6 +13,7 @@ export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
   const [activeSection, setActiveSection] = useState("#hero");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isAtTop, setIsAtTop] = useState(true);
   
   const isMobile = useIsMobile();
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
@@ -27,7 +28,9 @@ export function Navbar() {
   const circumference = 2 * Math.PI * 20; // Radius of 20 for progress circle
 
   useEffect(() => {
-    const handleScrollProgress = () => {
+    const handleScroll = () => {
+      setIsAtTop(window.scrollY < 10); // Consider "at top" if scrollY is less than 10px
+
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       const clientHeight = document.documentElement.clientHeight;
@@ -41,11 +44,11 @@ export function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", handleScrollProgress, { passive: true });
-    handleScrollProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // Call once on mount to set initial state
 
     return () => {
-      window.removeEventListener("scroll", handleScrollProgress);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -54,13 +57,14 @@ export function Navbar() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "-80px 0px -50% 0px",
+      rootMargin: "-80px 0px -50% 0px", // Adjust rootMargin to be more sensitive near the top
       threshold: 0,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       const intersectingEntries = entries.filter(entry => entry.isIntersecting);
       if (intersectingEntries.length > 0) {
+        // Sort by vertical position; the one highest on screen is "most" active
         intersectingEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         setActiveSection(`#${intersectingEntries[0].target.id}`);
       }
@@ -125,7 +129,7 @@ export function Navbar() {
     // On desktop, logo click does not toggle expansion
   };
 
-  const isEffectivelyExpanded = isMobile ? isMobileExpanded : isHovered;
+  const isEffectivelyExpanded = isMobile ? (isMobileExpanded || isAtTop) : (isHovered || isAtTop);
 
   return (
     <div
@@ -216,7 +220,7 @@ export function Navbar() {
                 isActive && !link.isExternal
                   ? "text-primary dark:text-accent font-semibold"
                   : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
-                isMobile && isEffectivelyExpanded ? "pointer-events-auto" : !isMobile ? "pointer-events-auto" : "pointer-events-none" 
+                (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none" 
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
@@ -225,7 +229,7 @@ export function Navbar() {
                 if (!link.isExternal && link.href.startsWith("#")) {
                   setActiveSection(link.href);
                 }
-                if (isMobile && isMobileExpanded) { // Contract mobile nav on item click
+                if (isMobile && isMobileExpanded) { // Contract mobile nav on item click if it was manually expanded
                   setIsMobileExpanded(false);
                   if (mobileCollapseTimerRef.current) {
                     clearTimeout(mobileCollapseTimerRef.current);

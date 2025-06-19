@@ -8,11 +8,9 @@ import {
   siGithub, 
   siLinkedin,
 } from 'simple-icons/icons';
-import type { TechStackItem } from "@/lib/data";
-import { techStack, socialLinks } from "@/lib/data";
+import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { TechArc } from "./tech-arc";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -89,7 +87,7 @@ export function HeroSection() {
                 className="relative object-cover rounded-full z-10 w-full h-full" 
                 data-ai-hint="developer portrait"
               />
-              <TechArc technologies={techStack} radius={180} />
+              {/* TechArc component removed from here */}
             </div>
           </div>
         </div>
@@ -97,4 +95,3 @@ export function HeroSection() {
     </section>
   );
 }
-

@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
 import {
@@ -130,7 +129,7 @@ export function Footer() {
           </p>
           <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center">
             Developed with
-            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Red%20Heart.png" alt="Red Heart" width="20" height="20" className="mx-1" />
+            <img src="/heart_emoji_animation.png" alt="Red Heart" width="20" height="20" className="mx-1" />
             using Next.js & Tailwind CSS.
           </p>
         </div>

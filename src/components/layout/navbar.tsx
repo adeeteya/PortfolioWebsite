@@ -94,7 +94,7 @@ export function Navbar() {
         "border border-white/20 dark:border-white/10",
         "rounded-full transition-all duration-500 ease-in-out",
         isEffectivelyExpanded
-          ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-[630px] sm:max-w-none"
+          ? "w-60 max-w-[calc(100vw-1.25rem)] px-3 sm:px-4 sm:w-[630px] sm:max-w-none"
           : "w-[72px] px-2",
         "h-[60px]"
       )}

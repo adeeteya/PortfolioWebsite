@@ -3,29 +3,50 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
+import { siGithub, siLinkedin } from 'simple-icons/icons';
 import { Button } from "@/components/ui/button";
-import { techStack, socialLinks } from "@/lib/data";
+import { techStack, socialLinks, type TechStackItem } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 
-const TechIcon = ({ item, index, total }: { item: typeof techStack[0], index: number, total: number }) => {
+import { 
+  siFlutter, siFirebase, siNextdotjs, siSupabase, siSpring, siPython, 
+} from 'simple-icons/icons';
+
+const simpleIconMap: Record<string, { title: string; path: string; hex: string; }> = {
+  flutter: siFlutter,
+  firebase: siFirebase,
+  nextdotjs: siNextdotjs,
+  supabase: siSupabase,
+  spring: siSpring,
+  python: siPython,
+  github: siGithub,
+};
+
+const TechIcon = ({ item, index, total }: { item: TechStackItem, index: number, total: number }) => {
   const angle = (index / total) * 360;
-  const IconComponent = item.Icon;
+  const IconToRender = item.Icon;
+
   return (
     <div
       className="absolute w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-card shadow-md animate-float"
       style={{
-        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`, // Adjust 130px for circle radius
+        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`,
         animationDelay: `${index * 0.2}s`,
       }}
       title={item.name}
     >
-      {IconComponent && typeof IconComponent !== 'string' ? (
-        <IconComponent className={cn("w-5 h-5 md:w-6 md:h-6", item.color)} />
-      ) : (
-        <span className={cn("text-xs font-bold", item.color)}>{item.Icon}</span>
-      )}
+      {typeof IconToRender === 'function' ? ( 
+        <IconToRender className={cn("w-5 h-5 md:w-6 md:h-6", item.color)} />
+      ) : typeof IconToRender === 'string' && IconToRender === "C++" ? ( 
+        <span className={cn("text-xs font-bold", item.color)}>{IconToRender}</span>
+      ) : typeof IconToRender === 'string' && simpleIconMap[IconToRender] ? ( 
+        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("w-5 h-5 md:w-6 md:h-6", item.color)} fill="currentColor">
+          <title>{simpleIconMap[IconToRender].title}</title>
+          <path d={simpleIconMap[IconToRender].path} />
+        </svg>
+      ) : null}
     </div>
   );
 };
@@ -49,12 +70,18 @@ export function HeroSection() {
             <div className="flex flex-row gap-4 justify-center md:justify-start">
               <Button asChild size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                  <Linkedin className="h-5 w-5" />
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
+                    <title>{siLinkedin.title}</title>
+                    <path d={siLinkedin.path} />
+                  </svg>
                 </Link>
               </Button>
               <Button asChild variant="outline" size="icon" className="border-primary text-primary hover:bg-primary/10 shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                  <Github className="h-5 w-5" />
+                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
+                    <title>{siGithub.title}</title>
+                    <path d={siGithub.path} />
+                  </svg>
                 </Link>
               </Button>
               <Button asChild variant="secondary" size="icon" className="shadow-lg transition-transform hover:scale-105">
@@ -79,7 +106,7 @@ export function HeroSection() {
               />
               {/* Animated Tech Stack Logos */}
               <div className="absolute inset-0 animate-rotate-logos">
-                {techStack.slice(0, 6).map((item, index) => ( // Limit to 6 for visual clarity
+                {techStack.slice(0, 6).map((item, index) => ( 
                   <TechIcon key={item.name} item={item} index={index} total={techStack.slice(0, 6).length} />
                 ))}
               </div>

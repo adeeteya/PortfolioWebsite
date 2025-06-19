@@ -76,15 +76,17 @@ export function Navbar() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "-80px 0px -50% 0px",
-      threshold: 0,
+      rootMargin: "-80px 0px -50% 0px", // Adjust rootMargin for earlier/later detection
+      threshold: 0, // Trigger as soon as any part is visible
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       const intersectingEntries = entries.filter(entry => entry.isIntersecting);
 
       if (intersectingEntries.length > 0) {
+        // Sort intersecting entries by their position on the screen (topmost first)
         intersectingEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        // Set the active section to the ID of the topmost visible section
         setActiveSection(`#${intersectingEntries[0].target.id}`);
       }
     };
@@ -103,7 +105,7 @@ export function Navbar() {
       });
       observer.disconnect();
     };
-  }, [navItems]);
+  }, [navItems]); // Dependency on navItems ensures observer is set up correctly
 
   const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
 
@@ -154,7 +156,7 @@ export function Navbar() {
             r="20"
             strokeWidth="2.5"
             fill="transparent"
-            className="stroke-muted opacity-30 dark:opacity-20" 
+            className="stroke-muted opacity-30 dark:opacity-20"
           />
           <circle
             cx="22"
@@ -162,7 +164,7 @@ export function Navbar() {
             r="20"
             strokeWidth="2.5"
             fill="transparent"
-            className="stroke-primary dark:stroke-accent"
+            className="stroke-primary dark:stroke-white"
             strokeLinecap="round"
             transform="rotate(-90 22 22)"
             style={{
@@ -179,7 +181,7 @@ export function Navbar() {
           alt="Aditya Logo"
           width={40}
           height={40}
-          className="rounded-full relative z-10" 
+          className="rounded-full relative z-10"
           priority
         />
       </button>
@@ -205,16 +207,17 @@ export function Navbar() {
               rel={link.isExternal ? "noopener noreferrer" : undefined}
               className={cn(
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3",
+                "px-1 sm:px-3", // Reduced padding for xs, original for sm+
                 isActive && !link.isExternal
-                  ? "text-primary dark:text-accent font-semibold"
-                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none"
+                  ? "text-primary dark:text-accent font-semibold" // Active state
+                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none" // Inactive state with hover/focus
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
               aria-current={isActive && !link.isExternal ? "page" : undefined}
               onClick={() => {
                 if (!isAtTop) setIsExpandedManually(false);
+                // Manually set active section for immediate feedback on click, especially for hash links
                 if (!link.isExternal && link.href.startsWith("#")) {
                   setActiveSection(link.href);
                 }
@@ -222,7 +225,7 @@ export function Navbar() {
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5"
+                "h-4 w-4 sm:h-5 sm:w-5" // Smaller icon for xs, original for sm+
               )} />
               <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>

@@ -19,6 +19,7 @@ import type { TechStackItem } from "@/lib/data";
 import { techStack, socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import React, { useState, useEffect, useRef } from "react";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
@@ -73,6 +74,29 @@ const TechIcon: React.FC<TechIconProps> = ({ item, index, totalItems, radius }) 
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+  const orbitContainerRef = useRef<HTMLDivElement>(null);
+  const [orbitRadius, setOrbitRadius] = useState(100); // Default radius
+
+  useEffect(() => {
+    const calculateRadius = () => {
+      if (orbitContainerRef.current) {
+        const containerWidth = orbitContainerRef.current.offsetWidth;
+        // Icon width is 40px (w-10), so its radius is 20px.
+        // We want the icon center to be (containerWidth / 2) - iconRadius - padding.
+        // Let padding be 10px. So, (containerWidth / 2) - 20 - 10 = (containerWidth / 2) - 30.
+        const newRadius = (containerWidth / 2) - 30;
+        setOrbitRadius(Math.max(50, newRadius)); // Ensure radius doesn't get too small
+      }
+    };
+
+    calculateRadius(); // Calculate on mount
+
+    window.addEventListener("resize", calculateRadius);
+    return () => {
+      window.removeEventListener("resize", calculateRadius);
+    };
+  }, []);
+
 
   return (
     <section id="hero" ref={ref} className={cn("min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
@@ -124,8 +148,8 @@ export function HeroSection() {
           </div>
 
           {/* Image Side */}
-          <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0 md:self-end">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+          <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
+            <div ref={orbitContainerRef} className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <Image
                 src="/aditya_meditation.webp"
                 alt="Developer's Photo"
@@ -143,7 +167,7 @@ export function HeroSection() {
                       item={item}
                       index={index}
                       totalItems={techStack.length}
-                      radius={110} 
+                      radius={orbitRadius} 
                     />
                   ))}
                 </div>
@@ -155,4 +179,3 @@ export function HeroSection() {
     </section>
   );
 }
-

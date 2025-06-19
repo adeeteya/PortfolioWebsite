@@ -1,21 +1,22 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FolderKanban, Home, Briefcase } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function Navbar() {
-  const [isExpandedManually, setIsExpandedManually] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [isLogoFocused, setIsLogoFocused] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
   const [activeSection, setActiveSection] = useState("#hero");
-  const navbarRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  
+  const isMobile = useIsMobile();
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const mobileCollapseTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
@@ -36,12 +37,12 @@ export function Navbar() {
         const progress = (scrollTop / scrollableHeight) * 100;
         setScrollProgress(Math.min(100, Math.max(0, progress)));
       } else {
-        setScrollProgress(scrollTop > 0 ? 100 : 0); // If not scrollable, 0 if at top, 100 otherwise
+        setScrollProgress(scrollTop > 0 ? 100 : 0);
       }
     };
 
     window.addEventListener("scroll", handleScrollProgress, { passive: true });
-    handleScrollProgress(); // Initial calculation
+    handleScrollProgress();
 
     return () => {
       window.removeEventListener("scroll", handleScrollProgress);
@@ -50,43 +51,17 @@ export function Navbar() {
 
   const dashOffset = circumference - (scrollProgress / 100) * circumference;
 
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsAtTop(window.scrollY < 10);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
-        setIsExpandedManually(false);
-        if (document.activeElement && navbarRef.current && !navbarRef.current.contains(document.activeElement)) {
-            setIsLogoFocused(false);
-        }
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "-80px 0px -50% 0px", // Adjust rootMargin for earlier/later detection
-      threshold: 0, // Trigger as soon as any part is visible
+      rootMargin: "-80px 0px -50% 0px",
+      threshold: 0,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       const intersectingEntries = entries.filter(entry => entry.isIntersecting);
-
       if (intersectingEntries.length > 0) {
-        // Sort intersecting entries by their position on the screen (topmost first)
         intersectingEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        // Set the active section to the ID of the topmost visible section
         setActiveSection(`#${intersectingEntries[0].target.id}`);
       }
     };
@@ -105,19 +80,57 @@ export function Navbar() {
       });
       observer.disconnect();
     };
-  }, [navItems]); // Dependency on navItems ensures observer is set up correctly
+  }, [navItems]);
 
-  const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
+  // Mobile auto-collapse timer cleanup
+  useEffect(() => {
+    return () => {
+      if (mobileCollapseTimerRef.current) {
+        clearTimeout(mobileCollapseTimerRef.current);
+      }
+    };
+  }, []);
 
-  const toggleManualExpansion = () => {
-    setIsExpandedManually(!isExpandedManually);
+  // Reset mobile expansion if screen size changes from mobile to desktop
+  useEffect(() => {
+    if (!isMobile && isMobileExpanded) {
+      setIsMobileExpanded(false);
+      if (mobileCollapseTimerRef.current) {
+        clearTimeout(mobileCollapseTimerRef.current);
+        mobileCollapseTimerRef.current = null;
+      }
+    }
+  }, [isMobile, isMobileExpanded]);
+
+
+  const handleLogoClick = () => {
+    if (isMobile) {
+      if (isMobileExpanded) {
+        setIsMobileExpanded(false);
+        if (mobileCollapseTimerRef.current) {
+          clearTimeout(mobileCollapseTimerRef.current);
+          mobileCollapseTimerRef.current = null;
+        }
+      } else {
+        setIsMobileExpanded(true);
+        if (mobileCollapseTimerRef.current) {
+          clearTimeout(mobileCollapseTimerRef.current);
+        }
+        mobileCollapseTimerRef.current = setTimeout(() => {
+          setIsMobileExpanded(false);
+          mobileCollapseTimerRef.current = null;
+        }, 7000);
+      }
+    }
+    // On desktop, logo click does not toggle expansion
   };
+
+  const isEffectivelyExpanded = isMobile ? isMobileExpanded : isHovered;
 
   return (
     <div
-      ref={navbarRef}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => !isMobile && setIsHovered(true)}
+      onMouseLeave={() => !isMobile && setIsHovered(false)}
       className={cn(
         "fixed top-5 left-1/2 -translate-x-1/2 z-50",
         "flex items-center",
@@ -131,17 +144,9 @@ export function Navbar() {
       )}
     >
       <button
-        onClick={toggleManualExpansion}
-        onFocus={() => setIsLogoFocused(true)}
-        onBlur={() => {
-          setTimeout(() => {
-            if (navbarRef.current && document.activeElement && !navbarRef.current.contains(document.activeElement)) {
-                setIsLogoFocused(false);
-            }
-          }, 100);
-        }}
+        onClick={handleLogoClick}
         className="relative flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none transition-colors"
-        aria-label={isEffectivelyExpanded && !isAtTop ? "Collapse navigation" : "Expand navigation"}
+        aria-label={isMobile ? (isMobileExpanded ? "Collapse navigation" : "Expand navigation") : "Aditya Logo"}
         aria-expanded={isEffectivelyExpanded}
       >
         <svg
@@ -207,25 +212,31 @@ export function Navbar() {
               rel={link.isExternal ? "noopener noreferrer" : undefined}
               className={cn(
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3", // Reduced padding for xs, original for sm+
+                "px-1 sm:px-3",
                 isActive && !link.isExternal
-                  ? "text-primary dark:text-accent font-semibold" // Active state
-                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none" // Inactive state with hover/focus
+                  ? "text-primary dark:text-accent font-semibold"
+                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
+                isMobile && isEffectivelyExpanded ? "pointer-events-auto" : !isMobile ? "pointer-events-auto" : "pointer-events-none" 
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
               aria-current={isActive && !link.isExternal ? "page" : undefined}
               onClick={() => {
-                if (!isAtTop) setIsExpandedManually(false);
-                // Manually set active section for immediate feedback on click, especially for hash links
                 if (!link.isExternal && link.href.startsWith("#")) {
                   setActiveSection(link.href);
+                }
+                if (isMobile && isMobileExpanded) { // Contract mobile nav on item click
+                  setIsMobileExpanded(false);
+                  if (mobileCollapseTimerRef.current) {
+                    clearTimeout(mobileCollapseTimerRef.current);
+                    mobileCollapseTimerRef.current = null;
+                  }
                 }
               }}
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5" // Smaller icon for xs, original for sm+
+                "h-4 w-4 sm:h-5 sm:w-5"
               )} />
               <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
             </Link>

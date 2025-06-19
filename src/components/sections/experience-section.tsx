@@ -15,7 +15,7 @@ interface TimelineItemProps {
   isLeft: boolean;
 }
 
-const MAX_DESCRIPTION_LENGTH = 400;
+const MAX_DESCRIPTION_LENGTH = 500;
 
 const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
@@ -24,7 +24,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
   const displayDescriptionOnCard = item.description
     ? isDescriptionLong
-      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}... (Click to read more)`
+      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}...`
       : item.description
     : undefined;
 
@@ -53,15 +53,15 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
         </DialogTrigger>
       </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
-        <DialogHeader className="flex-shrink-0">
+        <DialogHeader className="flex-shrink-0 p-6 pb-4">
           <DialogTitle className="font-headline text-2xl text-primary">{item.company}</DialogTitle>
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.role}</p>
             <p className="text-sm text-muted-foreground">{item.duration}</p>
           </div>
         </DialogHeader>
-        <div className="flex-grow overflow-hidden py-4">
-          <ScrollArea className="h-full pr-6">
+        <div className="flex-grow overflow-hidden px-6 pb-6">
+          <ScrollArea className="h-full pr-2">
             <p className="text-sm whitespace-pre-wrap text-foreground">
                 {item.description || "No detailed description available."}
             </p>

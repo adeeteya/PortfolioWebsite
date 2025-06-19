@@ -11,7 +11,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
-  const [activeSection, setActiveSection] = useState("#hero");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isAtTop, setIsAtTop] = useState(true);
   
@@ -25,11 +24,12 @@ export function Navbar() {
     { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
   ], []);
 
-  const circumference = 2 * Math.PI * 20; // Radius of 20 for progress circle
+  const circumference = 2 * Math.PI * 20; 
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsAtTop(window.scrollY < 10); // Consider "at top" if scrollY is less than 10px
+      const currentScrollIsAtTop = window.scrollY < 10;
+      setIsAtTop(currentScrollIsAtTop);
 
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
@@ -45,7 +45,7 @@ export function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Call once on mount to set initial state
+    handleScroll(); 
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -55,39 +55,6 @@ export function Navbar() {
   const dashOffset = circumference - (scrollProgress / 100) * circumference;
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-80px 0px -50% 0px", // Adjust rootMargin to be more sensitive near the top
-      threshold: 0,
-    };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      const intersectingEntries = entries.filter(entry => entry.isIntersecting);
-      if (intersectingEntries.length > 0) {
-        // Sort by vertical position; the one highest on screen is "most" active
-        intersectingEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        setActiveSection(`#${intersectingEntries[0].target.id}`);
-      }
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    const sectionsToObserve = navItems
-      .filter(item => !item.isExternal && item.href.startsWith("#"))
-      .map(item => document.getElementById(item.href.substring(1)))
-      .filter(el => el !== null) as HTMLElement[];
-
-    sectionsToObserve.forEach(section => observer.observe(section));
-
-    return () => {
-      sectionsToObserve.forEach(section => {
-        if (section) observer.unobserve(section);
-      });
-      observer.disconnect();
-    };
-  }, [navItems]);
-
-  // Mobile auto-collapse timer cleanup
-  useEffect(() => {
     return () => {
       if (mobileCollapseTimerRef.current) {
         clearTimeout(mobileCollapseTimerRef.current);
@@ -95,7 +62,6 @@ export function Navbar() {
     };
   }, []);
 
-  // Reset mobile expansion if screen size changes from mobile to desktop
   useEffect(() => {
     if (!isMobile && isMobileExpanded) {
       setIsMobileExpanded(false);
@@ -123,10 +89,9 @@ export function Navbar() {
         mobileCollapseTimerRef.current = setTimeout(() => {
           setIsMobileExpanded(false);
           mobileCollapseTimerRef.current = null;
-        }, 3000);
+        }, 7000); 
       }
     }
-    // On desktop, logo click does not toggle expansion
   };
 
   const isEffectivelyExpanded = isMobile ? (isMobileExpanded || isAtTop) : (isHovered || isAtTop);
@@ -206,7 +171,6 @@ export function Navbar() {
       >
         {navItems.map((link) => {
           const IconComponent = link.Icon;
-          const isActive = activeSection === link.href;
 
           return (
             <Link
@@ -217,19 +181,13 @@ export function Navbar() {
               className={cn(
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
                 "px-1 sm:px-3",
-                isActive && !link.isExternal
-                  ? "text-primary dark:text-accent font-semibold"
-                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
+                "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
                 (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none" 
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
-              aria-current={isActive && !link.isExternal ? "page" : undefined}
               onClick={() => {
-                if (!link.isExternal && link.href.startsWith("#")) {
-                  setActiveSection(link.href);
-                }
-                if (isMobile && isMobileExpanded && link.href!="#hero") { // Contract mobile nav on item click if it was manually expanded
+                if (isMobile && isMobileExpanded) { 
                   setIsMobileExpanded(false);
                   if (mobileCollapseTimerRef.current) {
                     clearTimeout(mobileCollapseTimerRef.current);

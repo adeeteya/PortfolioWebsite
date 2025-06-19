@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { siGithub, siLinkedin } from 'simple-icons/icons';
+import type { IconType } from 'react-icons';
 import { techStack, socialLinks, type TechStackItem } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
@@ -31,7 +32,7 @@ const TechIcon = ({ item, index, total }: { item: TechStackItem, index: number, 
     <div
       className="absolute w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-card shadow-md animate-float"
       style={{
-        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`,
+        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`, // Increased from 100px
         animationDelay: `${index * 0.2}s`,
       }}
       title={item.name}
@@ -57,7 +58,7 @@ export function HeroSection() {
   return (
     <section id="hero" ref={ref} className={cn("min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2 gap-24 items-center"> {/* Changed gap-12 to gap-24 */}
           {/* Text Side */}
           <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
@@ -112,7 +113,7 @@ export function HeroSection() {
                 width={400}
                 height={400}
                 priority
-                className="relative rounded-full object-scale-down z-10"
+                className="relative rounded-full object-scale-down z-10" 
                 data-ai-hint="developer portrait"
               />
               {/* Animated Tech Stack Logos */}

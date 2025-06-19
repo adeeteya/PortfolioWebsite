@@ -1,26 +1,36 @@
-
 "use client";
 
-import { experienceTimeline, type Experience } from "@/lib/data";
+import type { TimelineEvent } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import type { LucideIcon } from 'lucide-react';
-import { MapPin } from "lucide-react";
+import { Briefcase, GraduationCap, MapPin, type LucideIcon } from "lucide-react";
+
+interface TimelineEventSectionProps {
+  id: string;
+  title: string;
+  titleHighlight: string;
+  events: TimelineEvent[];
+}
 
 interface TimelineItemProps {
-  item: Experience;
+  item: TimelineEvent;
   isLeft: boolean;
 }
+
+const iconMap: { [key: string]: LucideIcon } = {
+  Briefcase,
+  GraduationCap,
+};
 
 const MAX_DESCRIPTION_LENGTH = 500;
 
 const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
-  const Icon = item.Icon as LucideIcon | undefined;
+  const Icon = item.iconName ? iconMap[item.iconName] : undefined;
 
   const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
   const displayDescriptionOnCard = item.description
@@ -43,10 +53,10 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
             isLeft ? (isItemVisible ? "translate-x-0" : "-translate-x-10") : (isItemVisible ? "translate-x-0" : "translate-x-10")
           )}>
             <CardHeader className="p-0 mb-2">
-              <CardTitle className="font-headline text-xl text-primary">{item.company}</CardTitle>
+              <CardTitle className="font-headline text-xl text-primary">{item.heading}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
-              <h3 className="font-semibold text-md mb-1">{item.role}</h3>
+              <h3 className="font-semibold text-md mb-1">{item.subheading}</h3>
               <p className="text-sm text-muted-foreground mb-1">{item.duration}</p>
               {item.location && (
                 <div className="flex items-center text-xs text-muted-foreground mb-2">
@@ -69,9 +79,9 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
     </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
-          <DialogTitle className="font-headline text-2xl text-primary">{item.company}</DialogTitle>
+          <DialogTitle className="font-headline text-2xl text-primary">{item.heading}</DialogTitle>
           <div className="text-left">
-            <p className="text-lg font-semibold text-foreground">{item.role}</p>
+            <p className="text-lg font-semibold text-foreground">{item.subheading}</p>
             <p className="text-sm text-muted-foreground">{item.duration}</p>
             {item.location && (
                 <div className="flex items-center text-xs text-muted-foreground mt-1">
@@ -82,9 +92,9 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
           </div>
         </DialogHeader>
         
-        <div className="flex-grow min-h-0 overflow-y-auto">
+        <div className="flex-grow min-h-0 mt-4">
           <ScrollArea className="h-full w-full">
-            <div className="p-6">
+            <div className="px-6 pb-6">
               {item.skills && item.skills.length > 0 && (
                 <div className="mb-4">
                   <h4 className="font-semibold text-md mb-2 text-foreground">Skills</h4>
@@ -111,18 +121,23 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   );
 };
 
-export function ExperienceSection() {
+export function TimelineEventSection({
+  id,
+  title,
+  titleHighlight,
+  events,
+}: TimelineEventSectionProps) {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id="experience" ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id={id} ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
-          My <span className="text-primary">Experience</span>
+          {title} <span className="text-primary">{titleHighlight}</span>
         </h2>
         <div className="relative wrap overflow-hidden">
           <div className="border-2-2 absolute border-opacity-20 border-primary/50 h-full border" style={{ left: '50%' }}></div>
-          {experienceTimeline.map((item, index) => (
+          {events.map((item, index) => (
             <TimelineItem key={item.id} item={item} isLeft={index % 2 !== 0} />
           ))}
         </div>

@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, FileText, MapPin } from 'lucide-react'; 
+import { Briefcase, FileText, GraduationCap, MapPin } from 'lucide-react'; 
 import { Badge } from '@/components/ui/badge';
 
 export interface NavLink {
@@ -11,7 +11,7 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { href: "#hero", label: "Home" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
+  { href: "#timeline", label: "Timeline" },
 ];
 
 export interface TechStackItem {
@@ -73,23 +73,26 @@ export const projects: Project[] = [
   },
 ];
 
-export interface Experience {
+export interface TimelineEvent {
   id: string;
-  company: string;
-  role: string;
+  category: "Experience" | "Education" | "Organization" | "Volunteering";
+  heading: string; // Company for Experience, Institution for Education
+  subheading: string; // Role for Experience, Degree/Field of Study for Education
   duration: string;
   location?: string;
   skills?: string[];
   description?: string;
-  Icon?: LucideIcon;
+  iconName?: "Briefcase" | "GraduationCap"; // Add other relevant icon names as needed
 }
 
-export const experienceTimeline: Experience[] = [
+export const timelineEvents: TimelineEvent[] = [
   {
     id: "exp1",
-    company: "Epic Plays",
-    role: "Software Engineer",
+    category: "Experience",
+    heading: "Epic Plays",
+    subheading: "Software Engineer",
     duration: "Jul 2024 - Present",
+    iconName: "Briefcase",
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
@@ -116,13 +119,14 @@ export const experienceTimeline: Experience[] = [
 🔹Executed over 300 JIRA tasks including stories, design fixes, bugs, and feature requests.
 🔹Regularly refactored legacy code, updated APIs, and enhanced data caching and frontend state handling.
     `,
-    Icon: Briefcase,
   },
   {
     id: "exp2",
-    company: "Kurero",
-    role: "Flutter Developer",
+    category: "Experience",
+    heading: "Kurero",
+    subheading: "Flutter Developer",
     duration: "Aug 2022 - Sep 2022",
+    iconName: "Briefcase",
     location: "Remote",
     skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
@@ -133,13 +137,14 @@ export const experienceTimeline: Experience[] = [
 
 🔹Collaborated in UI/UX implementation and contributed to cross-functional teamwork for rapid prototyping and feature delivery.
     `,
-    Icon: Briefcase,
   },
   {
     id: "exp3",
-    company: "Axai",
-    role: "Software Developer Intern",
+    category: "Experience",
+    heading: "Axai",
+    subheading: "Software Developer Intern",
     duration: "June 2022 - Aug 2022",
+    iconName: "Briefcase",
     location: "Remote (India)",
     skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
@@ -158,9 +163,40 @@ export const experienceTimeline: Experience[] = [
 
 🔹Led the implementation of new screens for Terms, FAQs, Privacy Policy, and Notifications, along with modular UI elements like a custom Read More widget.
     `,
-    Icon: Briefcase,
+  },
+  {
+    id: "edu1",
+    category: "Education",
+    heading: "Purdue University Fort Wayne",
+    iconName: "GraduationCap",
+    subheading: "Master of Science (MS), Computer Science",
+    duration: "Aug 2022 - May 2024",
+    location: "Fort Wayne, IN, USA",
+    skills: ["Data Structures", "Algorithms", "Machine Learning", "Web Development", "Artificial Intelligence", "Advanced Databases", "Software Engineering"],
+    description: `Grade: 3.82/4.0
+Relevant Coursework: Advanced Web Applications, Database Systems, Algorithm Design & Analysis, Artificial Intelligence & Machine Learning, Software Engineering.
+Key Projects:
+- Developed a comprehensive e-commerce platform using Next.js, Stripe, and Supabase.
+- Created a real-time collaborative task management application with Flutter and Firebase.
+- Built a responsive personal portfolio website (this website!) showcasing projects and skills.
+    `,
+  },
+  {
+    id: "edu2",
+    category: "Education",
+    heading: "Visvesvaraya Technological University",
+    iconName: "GraduationCap",
+    subheading: "Bachelor of Engineering (BE), Computer Science",
+    duration: "Aug 2018 - Jul 2022",
+    location: "Bengaluru, KA, India",
+    skills: ["C++", "Java", "Python", "SQL", "Operating Systems", "Computer Networks", "Software Design"],
+    description: `Grade: 8.9/10 (Distinction)
+Relevant Coursework: Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks.
+Final Year Project: Designed and implemented a "Smart Traffic Management System" using IoT and image processing.
+    `,
   },
 ];
+
 
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/adeeteya",

@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Home, Briefcase } from 'lucide-react';
+import { FolderKanban, Home, Briefcase, GraduationCap } from 'lucide-react'; // Kept GraduationCap in case needed elsewhere, but not used in navItems directly
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export function Navbar() {
@@ -21,7 +21,7 @@ export function Navbar() {
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
+    { href: "#timeline", label: "Timeline", Icon: Briefcase, isExternal: false },
   ], []);
 
   const circumference = 2 * Math.PI * 20; 

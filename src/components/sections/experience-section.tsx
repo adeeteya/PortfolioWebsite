@@ -33,7 +33,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
         <CardContent className="p-0">
           <h3 className="font-semibold text-md mb-1">{item.role}</h3>
           <p className="text-sm text-muted-foreground mb-2">{item.duration}</p>
-          {item.description && <CardDescription className="text-sm">{item.description}</CardDescription>}
+          {item.description && <CardDescription className="text-sm whitespace-pre-wrap">{item.description}</CardDescription>}
         </CardContent>
       </Card>
     </div>
@@ -59,3 +59,4 @@ export function ExperienceSection() {
     </section>
   );
 }
+

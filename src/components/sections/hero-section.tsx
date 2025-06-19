@@ -74,7 +74,7 @@ export function HeroSection() {
                 width={400}
                 height={400}
                 priority
-                className="rounded-full object-cover shadow-xl"
+                className="relative rounded-full object-cover shadow-xl z-10"
                 data-ai-hint="developer portrait"
               />
               {/* Animated Tech Stack Logos */}
@@ -90,3 +90,4 @@ export function HeroSection() {
     </section>
   );
 }
+

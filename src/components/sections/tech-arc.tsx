@@ -3,7 +3,7 @@
 
 import type { LucideIcon } from 'lucide-react';
 import {
-  siFlutter, siFirebase, siReact, siNodedotjs, siSpring, siPython, siCplusplus, siGithub, siNextdotjs, siSupabase, siGit, siJava,
+  siFlutter, siFirebase, siReact, siNodedotjs, siSpring, siPython, siCplusplus, siGithub, siNextdotjs, siSupabase, siGit,
   type SimpleIcon
 } from 'simple-icons/icons';
 import type { TechStackItem } from "@/lib/data";
@@ -22,8 +22,7 @@ const simpleIconMap: Record<string, SimpleIcon> = {
   nextdotjs: siNextdotjs,
   supabase: siSupabase,
   git: siGit,
-  java: siJava,
-  // Add other icons from techStack if they are string types
+  // Ensure 'java' is removed if not present or causing errors
 };
 
 interface TechArcProps {
@@ -75,3 +74,4 @@ export function TechArc({ technologies, radius = 180 }: TechArcProps) {
     </div>
   );
 }
+

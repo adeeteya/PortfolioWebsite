@@ -14,7 +14,6 @@ import {
   siSpring,
   siPython,
   siCplusplus,
-  // siGit // Not used in techStack directly, but siGithub is
 } from 'simple-icons/icons';
 import type { TechStackItem } from "@/lib/data";
 import { techStack, socialLinks } from "@/lib/data";
@@ -58,7 +57,7 @@ const TechIcon: React.FC<TechIconProps> = ({ item, index, totalItems, radius }) 
       title={item.name}
     >
       {iconData ? (
-        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill="currentColor">
+        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill={item.color}>
           <title>{iconData.title}</title>
           <path d={iconData.path} />
         </svg>
@@ -167,7 +166,6 @@ export function HeroSection() {
                                    // The spinning container itself is w-full h-full of the image container.
                                    // So radius 110px means icons will orbit within that space.
                                    // Max icon center to edge of image container: w-64 -> 128px. So 110px is okay.
-                                   radius={110}
                     />
                   ))}
                 </div>

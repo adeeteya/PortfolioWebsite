@@ -19,14 +19,14 @@ export interface TechStackItem {
 }
 
 export const techStack: TechStackItem[] = [
-  { name: "Flutter", Icon: "flutter", color: "text-sky-500" },
-  { name: "Next.js", Icon: "nextdotjs", color: "text-neutral-500 dark:text-neutral-300" },
-  { name: "Spring", Icon: "spring", color: "text-orange-600" },
-  { name: "Python", Icon: "python", color: "text-blue-500" },
-  { name: "C++", Icon: "C++", color: "text-indigo-500" },
-  { name: "GitHub", Icon: "github", color: "text-red-500" },
-  { name: "Firebase", Icon: "firebase", color: "text-amber-500" },
-  { name: "Supabase", Icon: "supabase", color: "text-green-500" },
+  { name: "Flutter", Icon: "flutter", color: "#02569B" },
+  { name: "Next.js", Icon: "nextdotjs", color: "white" },
+  { name: "Spring", Icon: "spring", color: "#6DB33F" },
+  { name: "Python", Icon: "python", color: "#3776AB" },
+  { name: "C++", Icon: "cplusplus", color: "#00599C" },
+  { name: "GitHub", Icon: "github", color: "white" },
+  { name: "Firebase", Icon: "firebase", color: "#DD2C00" },
+  { name: "Supabase", Icon: "supabase", color: "#3FCF8E" },
 ];
 
 export interface Project {

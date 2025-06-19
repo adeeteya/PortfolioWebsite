@@ -52,7 +52,6 @@ const TechIcon: React.FC<TechIconProps> = ({ item, index, totalItems, radius }) 
         "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
         "w-10 h-10 p-2 rounded-full shadow-lg flex items-center justify-center",
         "bg-card",
-        // If item.color (hex) is not provided, use text-foreground for Lucide icons to inherit
         !item.color && !iconData && "text-foreground" 
       )}
       style={{ transform: transformValue }}
@@ -125,7 +124,7 @@ export function HeroSection() {
           </div>
 
           {/* Image Side */}
-          <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0">
+          <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0 md:self-end">
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <Image
                 src="/aditya_meditation_illustration.webp"
@@ -156,4 +155,3 @@ export function HeroSection() {
     </section>
   );
 }
-

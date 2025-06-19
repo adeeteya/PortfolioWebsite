@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
 import {
@@ -64,8 +65,8 @@ export function Footer() {
           </h3>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8">
             {socialLinks.email && (
-              <Link 
-                href={socialLinks.email} 
+              <Link
+                href={socialLinks.email}
                 className="flex items-center text-lg text-foreground/80 hover:text-primary transition-colors group"
                 aria-label="Email Aditya"
               >
@@ -74,8 +75,8 @@ export function Footer() {
               </Link>
             )}
             {socialLinks.phone && (
-              <Link 
-                href={socialLinks.phone} 
+              <Link
+                href={socialLinks.phone}
                 className="flex items-center text-lg text-foreground/80 hover:text-primary transition-colors group"
                 aria-label="Call Aditya"
               >
@@ -127,8 +128,10 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Aditya. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            Developed with <span role="img" aria-label="heart">❤️</span> using Next.js & Tailwind CSS.
+          <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center">
+            Developed with
+            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Red%20Heart.png" alt="Red Heart" width="20" height="20" className="mx-1" />
+            using Next.js & Tailwind CSS.
           </p>
         </div>
       </div>

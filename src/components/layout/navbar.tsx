@@ -89,7 +89,7 @@ export function Navbar() {
         mobileCollapseTimerRef.current = setTimeout(() => {
           setIsMobileExpanded(false);
           mobileCollapseTimerRef.current = null;
-        }, 7000); 
+        }, 3000); 
       }
     }
   };

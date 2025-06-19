@@ -127,15 +127,15 @@ export function HeroSection() {
           <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0 md:self-end">
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <Image
-                src="/aditya_meditation_illustration.webp"
+                src="/aditya_meditation.webp"
                 alt="Developer's Photo"
-                width={400}
-                height={400}
+                width={300}
+                height={300}
                 priority
-                className="relative rounded-full object-scale-down z-10" 
+                className="relative object-cover z-10" 
                 data-ai-hint="developer portrait"
               />
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+              <div className="absolute inset-0 mt-10 pointer-events-none flex items-end justify-center">
                 <div className="w-full h-full animate-rotate-logos-clockwise relative">
                   {techStack.map((item, index) => (
                     <TechIcon

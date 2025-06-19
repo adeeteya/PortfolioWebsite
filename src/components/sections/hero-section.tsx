@@ -9,10 +9,9 @@ import { Button } from "@/components/ui/button";
 import { techStack, socialLinks, type TechStackItem } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import type { LucideIcon } from 'lucide-react';
 
 import { 
-  siFlutter, siFirebase, siNextdotjs, siSupabase, siJava, siPython, siGit 
+  siFlutter, siFirebase, siNextdotjs, siSupabase, siSpring, siPython, 
 } from 'simple-icons/icons';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex: string; }> = {
@@ -20,9 +19,9 @@ const simpleIconMap: Record<string, { title: string; path: string; hex: string; 
   firebase: siFirebase,
   nextdotjs: siNextdotjs,
   supabase: siSupabase,
-  java: siJava,
+  spring: siSpring,
   python: siPython,
-  git: siGit,
+  github: siGithub,
 };
 
 const TechIcon = ({ item, index, total }: { item: TechStackItem, index: number, total: number }) => {

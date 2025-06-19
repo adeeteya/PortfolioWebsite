@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Download } from "lucide-react";
+import { Github, Linkedin, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { techStack, socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
@@ -41,7 +41,7 @@ export function HeroSection() {
           {/* Text Side */}
           <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
-              Howdy, I&apos;m <span className="text-primary">Aditya</span>
+              Howdy, I&apos;m <span className="text-primary dark:text-accent">Aditya</span>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
@@ -59,7 +59,7 @@ export function HeroSection() {
               </Button>
               <Button asChild variant="secondary" size="icon" className="shadow-lg transition-transform hover:scale-105">
                 <Link href={socialLinks.resume} target="_blank" download aria-label="Download Resume">
-                  <Download className="h-5 w-5" />
+                  <FileText className="h-5 w-5" />
                 </Link>
               </Button>
             </div>
@@ -74,7 +74,7 @@ export function HeroSection() {
                 width={400}
                 height={400}
                 priority
-                className="relative rounded-full object-scale-down shadow-xl z-10"
+                className="relative rounded-full object-scale-down z-10"
                 data-ai-hint="developer portrait"
               />
               {/* Animated Tech Stack Logos */}

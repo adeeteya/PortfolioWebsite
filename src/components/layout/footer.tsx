@@ -36,10 +36,9 @@ export function Footer() {
           &copy; {new Date().getFullYear()} Aditya. All rights reserved.
         </p>
         <p className="text-xs text-muted-foreground mt-1">
-          Designed with <span role="img" aria-label="heart">❤️</span> and coded with Next.js & Tailwind CSS.
+          Developed with <span role="img" aria-label="heart">❤️</span> using Next.js & Tailwind CSS.
         </p>
       </div>
     </footer>
   );
 }
-

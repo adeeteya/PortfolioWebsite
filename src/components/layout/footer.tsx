@@ -33,7 +33,7 @@ export function Footer() {
           </Link>
         </div>
         <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} FolioForge. All rights reserved.
+          &copy; {new Date().getFullYear()} Aditya. All rights reserved.
         </p>
         <p className="text-xs text-muted-foreground mt-1">
           Designed with <span role="img" aria-label="heart">❤️</span> and coded with Next.js & Tailwind CSS.
@@ -42,3 +42,4 @@ export function Footer() {
     </footer>
   );
 }
+

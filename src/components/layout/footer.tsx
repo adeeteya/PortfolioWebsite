@@ -111,9 +111,9 @@ export function Footer() {
                       <path d={SimpleIcon.path} />
                     </svg>
                   ) : LucideIconComponent ? (
-                    <LucideIconComponent className="mr-2 h-4 w-4 flex-shrink-0 text-foreground/60 group-hover:text-primary transition-colors" />
+                    <LucideIconComponent className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
                   ) : (
-                    <GenericExternalLink className="mr-2 h-4 w-4 flex-shrink-0 text-foreground/60 group-hover:text-primary transition-colors" />
+                    <GenericExternalLink className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
                   )}
                   <span className="truncate">{linkInfo.name}</span>
                 </Link>

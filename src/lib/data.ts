@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, ExternalLink as GenericLinkIcon } from 'lucide-react'; // Added GenericLinkIcon
+import { Briefcase, FileText } from 'lucide-react'; // Added GenericLinkIcon
 
 export interface NavLink {
   href: string;
@@ -84,26 +84,74 @@ export interface Experience {
 export const experienceTimeline: Experience[] = [
   {
     id: "exp1",
-    company: "Tech Solutions Inc.",
-    role: "Senior Software Engineer",
-    duration: "Jan 2022 - Present",
-    description: "Led development of a new microservices architecture, improving scalability by 40%. Mentored junior engineers and conducted code reviews. Collaborated with product teams to define new features.",
+    company: "Epic Plays",
+    role: "Software Engineer",
+    duration: "Jul 2024 - Present",
+    description: `
+    As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
+
+🔧 Technical Leadership & Architecture
+🔹Led a team of Flutter developers; performed in-depth code reviews, managed merge conflicts, and enforced architecture principles.
+🔹Migrated the codebase to Flutter 3 and implemented Clean Architecture, improving maintainability and modularity.
+🔹Defined and enforced custom linting rules to drive code quality and cross-team consistency.
+🔹Designed and implemented reusable UI components, themes, and global styles across all app modules.
+
+🧑‍💻 Core Feature Development
+🔹Multi-step onboarding and authentication using Firebase and custom Java Quarkus backend.
+🔹In-app purchases and subscriptions using Stripe, RevenueCat, Apple App Store, and Google Play integration.
+🔹Location-aware discover features using Google Maps API for personalized game and venue exploration.
+🔹User profile and content creation features, including video uploads, highlights, and sports-specific metadata.
+
+📱 UI/UX & Micro-Interactions
+🔹Implemented rich animations, page transitions, and skeleton loaders to enhance visual feedback and usability.
+🔹Refined multiple high-visibility screens such as Home, Discover, Game Listings, and Chat to match Figma specs with pixel-perfect accuracy.
+🔹Setup app translations for multilingual support and environment-based flavoring (dev/staging/prod).
+🔹Integrated Firebase Crashlytics and Analytics to capture runtime issues and user behavior metrics.
+
+📊 Project Execution & Agile Development
+🔹Executed over 300 JIRA tasks including stories, design fixes, bugs, and feature requests.
+🔹Regularly refactored legacy code, updated APIs, and enhanced data caching and frontend state handling.
+    `,
     Icon: Briefcase,
   },
   {
     id: "exp2",
-    company: "Innovatech Ltd.",
-    role: "Software Engineer",
-    duration: "Jun 2020 - Dec 2021",
-    description: "Developed and maintained web applications using React and Node.js. Contributed to UI/UX design and implementation. Participated in agile development cycles and sprint planning.",
+    company: "Kurero",
+    role: "Flutter Developer",
+    duration: "Aug 2022 - Sep 2022",
+    description: `
+    🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
+
+🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
+
+🔹Conducted rigorous QA testing and resolved 50+ bugs, ensuring a stable and high-quality application experience.
+
+🔹Collaborated in UI/UX implementation and contributed to cross-functional teamwork for rapid prototyping and feature delivery.
+    `,
     Icon: Briefcase,
   },
   {
     id: "exp3",
-    company: "StartupX",
-    role: "Junior Developer",
-    duration: "May 2019 - May 2020",
-    description: "Assisted in the development of a SaaS product, focusing on frontend tasks using Vue.js. Gained experience in version control and agile methodologies.",
+    company: "Axai",
+    role: "Software Developer Intern",
+    duration: "June 2022 - Aug 2022",
+    description: `
+    🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
+
+🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
+
+🔹Redesigned and optimized the home screen based on Figma prototypes, introducing interactive Gullak cards, animated charts using fl_charts, and shimmer loading effects.
+
+🔹Built reusable components like snackbars, dialogs, and error screens with lottie, enhancing consistency and user experience across the app.
+
+🔹Refactored large sections of legacy code, adopting cleaner architectural practices: reduced widget nesting, applied key modifiers, improved async handling, and enforced Flutter linting rules.
+
+🔹Migrated the app to Flutter 3, updated all dependencies, and resolved critical UI and model bugs stemming from Firebase integration and font rendering issues.
+
+🔹Enhanced onboarding and OTP-based authentication flow with better state management, navigation fixes, and timer-based resend features.
+
+🔹Led the implementation of new screens for Terms, FAQs, Privacy Policy, and Notifications, along with modular UI elements like a custom Read More widget.
+    `,
     Icon: Briefcase,
   },
 ];
@@ -112,14 +160,14 @@ export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/adeeteya",
   github: "https://github.com/adeeteya",
   email: "mailto:adeeteya@gmail.com",
-  phone: "tel:+12603872299", // Added phone number
+  phone: "tel:+12603872299",
   resume: "/Aditya-Resume.pdf",
 };
 
 export interface ExternalLinkInfo {
   name: string;
   url: string;
-  iconSlug?: string; // For simple-icons slug
+  iconSlug?: string;
   IconComponent?: LucideIcon; // For Lucide icons as fallback
 }
 
@@ -163,7 +211,6 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "MyAnimeList", url: "https://myanimelist.net/profile/adeeteya", iconSlug: "myanimelist" },
   { name: "WakaTime", url: "https://wakatime.com/@adeeteya", iconSlug: "wakatime" },
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
-  { name: "Wonderful", url: "https://wonderful.dev/adeeteya", IconComponent: GenericLinkIcon },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
-  { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: GenericLinkIcon },
+  { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];

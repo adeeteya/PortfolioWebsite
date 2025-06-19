@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Home, Briefcase } from 'lucide-react'; // Added Briefcase, removed GraduationCap
+import { FolderKanban, Home, Briefcase, GraduationCap } from 'lucide-react';
 
 export function Navbar() {
   const [isExpandedManually, setIsExpandedManually] = useState(false);
@@ -19,7 +19,9 @@ export function Navbar() {
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false }, // Changed from Education
+    { href: "#experience", label: "Experience", Icon: Briefcase, isExternal: false },
+    // { href: "#education", label: "Education", Icon: GraduationCap, isExternal: false }, // Removed as per previous request
+    // { href: "mailto:your.email@example.com", label: "Contact", Icon: Mail, isExternal: true }, // Removed as per previous request
   ], []);
 
   useEffect(() => {
@@ -46,17 +48,20 @@ export function Navbar() {
 
   useEffect(() => {
     const observerOptions = {
-      root: null, 
-      rootMargin: "-80px 0px -50% 0px", 
-      threshold: 0, 
+      root: null,
+      rootMargin: "-80px 0px -50% 0px", // Adjust rootMargin if navbar height changes
+      threshold: 0,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(`#${entry.target.id}`);
-        }
-      });
+      const intersectingEntries = entries.filter(entry => entry.isIntersecting);
+
+      if (intersectingEntries.length > 0) {
+        // Sort by which section is highest on the screen
+        intersectingEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        // The first one in the sorted list is the "most current" active section
+        setActiveSection(`#${intersectingEntries[0].target.id}`);
+      }
     };
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
@@ -73,7 +78,7 @@ export function Navbar() {
       });
       observer.disconnect();
     };
-  }, [navItems]); 
+  }, [navItems]); // Depend on navItems
 
   const isEffectivelyExpanded = isAtTop || isExpandedManually || isHovered || isLogoFocused;
 
@@ -91,7 +96,7 @@ export function Navbar() {
         "flex items-center",
         "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass",
         "border border-white/20 dark:border-white/10",
-        "rounded-full transition-all duration-300 ease-in-out",
+        "rounded-full transition-all duration-500 ease-in-out", // Updated duration
         isEffectivelyExpanded
           ? "w-auto max-w-[calc(100vw-1.25rem)] px-2 sm:px-4 sm:w-auto sm:max-w-none"
           : "w-[72px] px-2",
@@ -113,8 +118,8 @@ export function Navbar() {
         aria-expanded={isEffectivelyExpanded}
       >
         <Image
-          src="/placeholder.svg"
-          alt="FolioForge Logo"
+          src="/favicon.webp"
+          alt="Aditya Logo"
           width={40}
           height={40}
           className="rounded-full"
@@ -124,7 +129,7 @@ export function Navbar() {
 
       <nav
         className={cn(
-          "flex items-center justify-center flex-grow overflow-hidden transition-all duration-300 ease-in-out",
+          "flex items-center justify-center flex-grow overflow-hidden transition-all duration-500 ease-in-out", // Updated duration
           isEffectivelyExpanded
             ? "opacity-100 max-w-full mx-1 sm:mx-4" 
             : "opacity-0 max-w-0 mx-0 pointer-events-none"
@@ -146,7 +151,7 @@ export function Navbar() {
                 "px-1 sm:px-3", 
                 isActive && !link.isExternal
                   ? "text-primary dark:text-accent font-semibold" 
-                  : "text-foreground/80 hover:text-primary focus:text-primary dark:hover:text-accent dark:focus:text-accent focus:outline-none"
+                  : "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none" // Removed focus ring
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
@@ -169,7 +174,7 @@ export function Navbar() {
       </nav>
 
       <div className={cn(
-        "flex-shrink-0 transition-opacity duration-300 ease-in-out",
+        "flex-shrink-0 transition-opacity duration-500 ease-in-out", // Updated duration
         isEffectivelyExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
       )}>
         <ThemeToggle />

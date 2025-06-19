@@ -41,7 +41,7 @@ export function HeroSection() {
           {/* Text Side */}
           <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
-              Hello, I&apos;m <span className="text-primary">Your Name</span>
+              Howdy, I&apos;m <span className="text-primary">Aditya</span>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
@@ -69,7 +69,7 @@ export function HeroSection() {
           <div className="relative flex justify-center items-center order-1 md:order-2 mt-12 md:mt-0">
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <Image
-                src="https://placehold.co/400x400.png"
+                src="/aditya_meditation_illustration.webp"
                 alt="Developer's Photo"
                 width={400}
                 height={400}

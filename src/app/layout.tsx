@@ -4,7 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'FolioForge | Developer Portfolio',
+  title: 'Aditya | Developer Portfolio',
   description: 'A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.',
   keywords: ['developer', 'portfolio', 'nextjs', 'tailwindcss', 'react', 'software engineer'],
 };

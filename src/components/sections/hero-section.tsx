@@ -20,7 +20,7 @@ import { techStack, socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 
-const simpleIconMap: Record<string, { title: string; path: string; hex: string }> = {
+const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
   firebase: siFirebase,
   react: siReact,
@@ -28,7 +28,8 @@ const simpleIconMap: Record<string, { title: string; path: string; hex: string }
   spring: siSpring,
   python: siPython,
   cplusplus: siCplusplus,
-  github: siGithub, 
+  github: siGithub,
+  linkedin: siLinkedin,
 };
 
 interface TechIconProps {
@@ -50,14 +51,15 @@ const TechIcon: React.FC<TechIconProps> = ({ item, index, totalItems, radius }) 
       className={cn(
         "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
         "w-10 h-10 p-2 rounded-full shadow-lg flex items-center justify-center",
-        "bg-card", 
-        item.color ? item.color : "text-foreground" 
+        "bg-card",
+        // If item.color (hex) is not provided, use text-foreground for Lucide icons to inherit
+        !item.color && !iconData && "text-foreground" 
       )}
       style={{ transform: transformValue }}
       title={item.name}
     >
       {iconData ? (
-        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill={item.color??"currentColor"}>
+        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" fill={item.color ?? iconData.hex ?? "currentColor"}>
           <title>{iconData.title}</title>
           <path d={iconData.path} />
         </svg>
@@ -135,37 +137,14 @@ export function HeroSection() {
                 data-ai-hint="developer portrait"
               />
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div className="w-[calc(100%-40px)] h-[calc(100%-40px)] animate-rotate-logos-clockwise relative"> {/* Adjust size for orbit containment */}
+                <div className="w-full h-full animate-rotate-logos-clockwise relative">
                   {techStack.map((item, index) => (
                     <TechIcon
                       key={item.name}
                       item={item}
                       index={index}
                       totalItems={techStack.length}
-                      radius={110} // This radius is from the center of the spinning div.
-                                   // Icon size is w-10 (40px), so effective visual orbit diameter for 110px radius is 220px + 40px = 260px.
-                                   // Parent spinner div (w-[calc(100%-40px)]) for w-64 (256px) is 216px. Icons will slightly overflow, or radius needs to be smaller.
-                                   // Let's make radius responsive or smaller. e.g. radius 90 for 216px container.
-                                   // Let's try radius={techStackOrbitRadius} where techStackOrbitRadius = (containerWidth / 2) * 0.8 for example.
-                                   // For now, using a fixed 90. A more responsive radius would be better.
-                                   // The parent div "w-[calc(100%-40px)]" means:
-                                   // for 256px image container -> spinner is 216px. Radius ~80-85px
-                                   // for 320px image container -> spinner is 280px. Radius ~110-115px
-                                   // for 384px image container -> spinner is 344px. Radius ~140-145px
-                                   // Let's use a simpler fixed radius of 100px for initial setup.
-                                   // And parent spinner is w-full h-full relative to the inset-0 div.
-                                   // Update: Using fixed radius 110 based on thought process,
-                                   // Parent spinner size should be ~2*radius + icon_size = 2*110 + 40 = 260px.
-                                   // So the spinner div `w-full h-full` (relative to inset-0) is fine.
-                                   // The radius should be dynamic or adapt based on screen size.
-                                   // Fixed radius 110px for now.
-                                   // Icon radius: sm: 90px, md: 110px, lg: 140px.
-                                   // This can be achieved via JS or conditional rendering.
-                                   // For simplicity, a fixed radius of 110px is chosen. Users can refine it.
-                                   // The visual orbit is centered on the image.
-                                   // The spinning container itself is w-full h-full of the image container.
-                                   // So radius 110px means icons will orbit within that space.
-                                   // Max icon center to edge of image container: w-64 -> 128px. So 110px is okay.
+                      radius={110} 
                     />
                   ))}
                 </div>
@@ -177,3 +156,4 @@ export function HeroSection() {
     </section>
   );
 }
+

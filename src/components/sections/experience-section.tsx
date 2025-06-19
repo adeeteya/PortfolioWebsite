@@ -54,15 +54,15 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
                   {item.location}
                 </div>
               )}
-              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap mb-3">{displayDescriptionOnCard}</CardDescription>}
               {item.skills && item.skills.length > 0 && (
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {item.skills.slice(0, 5).map((skill) => ( // Display up to 5 skills on card
+                <div className="flex flex-wrap gap-1 mb-3">
+                  {item.skills.slice(0, 5).map((skill) => ( 
                     <Badge key={skill} variant="secondary" className="text-xs">{skill}</Badge>
                   ))}
                   {item.skills.length > 5 && <Badge variant="outline" className="text-xs">...</Badge>}
                 </div>
               )}
+              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
             </CardContent>
           </Card>
         </DialogTrigger>

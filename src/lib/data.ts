@@ -87,8 +87,7 @@ export const experienceTimeline: Experience[] = [
     company: "Epic Plays",
     role: "Software Engineer",
     duration: "Jul 2024 - Present",
-    description: `
-    As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
+    description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
 
 🔧 Technical Leadership & Architecture
 🔹Led a team of Flutter developers; performed in-depth code reviews, managed merge conflicts, and enforced architecture principles.
@@ -119,8 +118,7 @@ export const experienceTimeline: Experience[] = [
     company: "Kurero",
     role: "Flutter Developer",
     duration: "Aug 2022 - Sep 2022",
-    description: `
-    🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
+    description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
 
 🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
 
@@ -135,8 +133,7 @@ export const experienceTimeline: Experience[] = [
     company: "Axai",
     role: "Software Developer Intern",
     duration: "June 2022 - Aug 2022",
-    description: `
-    🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
+    description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
 
 🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
 

@@ -16,7 +16,7 @@ const TechIcon = ({ item, index, total }: { item: typeof techStack[0], index: nu
     <div
       className="absolute w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-card shadow-md animate-float"
       style={{
-        transform: `rotate(${angle}deg) translate(100px) rotate(-${angle}deg)`, // Adjust 100px for circle radius
+        transform: `rotate(${angle}deg) translate(130px) rotate(-${angle}deg)`, // Adjust 130px for circle radius
         animationDelay: `${index * 0.2}s`,
       }}
       title={item.name}
@@ -90,3 +90,4 @@ export function HeroSection() {
     </section>
   );
 }
+

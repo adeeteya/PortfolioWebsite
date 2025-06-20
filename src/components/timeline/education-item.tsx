@@ -1,17 +1,19 @@
 
 "use client";
 
-import type { EducationEvent } from "@/lib/data";
+import type { EducationEvent, Media } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { GraduationCap, MapPin, Award } from "lucide-react";
+import { GraduationCap, MapPin, Award, Paperclip, FileText as FileTextIcon, Link as LinkIcon, Presentation as PresentationIcon, Image as ImageIcon } from "lucide-react";
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
+import Image from "next/image";
+import Link from "next/link";
 
 interface EducationItemProps {
   item: EducationEvent;
@@ -34,6 +36,21 @@ const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: 
     }
   }
   return `${startFormatted} - Present`;
+};
+
+const MediaDisplayIcon: React.FC<{ type: Media['type'] }> = ({ type }) => {
+  switch (type) {
+    case 'image':
+      return <ImageIcon className="mr-1 h-3 w-3" />;
+    case 'document':
+      return <FileTextIcon className="mr-1 h-3 w-3" />;
+    case 'website':
+      return <LinkIcon className="mr-1 h-3 w-3" />;
+    case 'presentation':
+      return <PresentationIcon className="mr-1 h-3 w-3" />;
+    default:
+      return <Paperclip className="mr-1 h-3 w-3" />;
+  }
 };
 
 export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) => {
@@ -82,6 +99,12 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
                   Grade: {item.grade}
                 </div>
               )}
+              {item.media && item.media.length > 0 && (
+                <div className="flex items-center text-xs text-muted-foreground mt-2">
+                  <Paperclip className="mr-1 h-3 w-3" />
+                  <span>{item.media.length} Attachment{item.media.length > 1 ? 's' : ''} - Click to view</span>
+                </div>
+              )}
             </CardContent>
           </Card>
         </DialogTrigger>
@@ -114,11 +137,50 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
               {item.courses && item.courses.length > 0 && (
-                <div className="mb-4">
+                <div className="mb-6">
                   <h4 className="font-semibold text-md mb-2 text-foreground">Relevant Coursework</h4>
                   <div className="flex flex-wrap gap-2">
                     {item.courses.map((course) => (
                       <Badge key={course} variant="secondary">{course}</Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {item.media && item.media.length > 0 && (
+                <div>
+                  <h4 className="font-semibold text-md mb-3 text-foreground">Associated Media</h4>
+                  <div className="space-y-4">
+                    {item.media.map((mediaItem) => (
+                      <div key={mediaItem.id} className="p-3 border rounded-md bg-muted/30">
+                        <div className="flex items-center mb-1">
+                           <MediaDisplayIcon type={mediaItem.type} />
+                          <h5 className="font-medium text-sm text-foreground">{mediaItem.title}</h5>
+                        </div>
+                        {mediaItem.description && (
+                          <p className="text-xs text-muted-foreground mb-2">{mediaItem.description}</p>
+                        )}
+                        {mediaItem.type === 'image' && mediaItem.url && (
+                          <div className="relative w-full max-w-xs h-auto rounded-md overflow-hidden my-2">
+                            <Image 
+                              src={mediaItem.url} 
+                              alt={mediaItem.title} 
+                              width={300} 
+                              height={200} 
+                              className="object-contain"
+                              data-ai-hint="document education" 
+                            />
+                          </div>
+                        )}
+                        {(mediaItem.type === 'document' || mediaItem.type === 'website' || mediaItem.type === 'presentation') && mediaItem.url && mediaItem.url !== '#' && (
+                           <Link href={mediaItem.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center">
+                            View {mediaItem.type} <LinkIcon className="ml-1 h-3 w-3" />
+                          </Link>
+                        )}
+                         {mediaItem.url === '#' && (
+                           <p className="text-xs text-muted-foreground italic">Link not available</p>
+                         )}
+                      </div>
                     ))}
                   </div>
                 </div>

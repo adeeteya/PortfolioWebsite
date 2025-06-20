@@ -11,6 +11,15 @@ export interface TimelineEventBase {
   location?: string;
 }
 
+export interface Media {
+  id: string;
+  title: string;
+  type: 'image' | 'document' | 'website' | 'presentation' | 'video';
+  url: string; 
+  thumbnailUrl?: string; 
+  description?: string; 
+}
+
 // Specific event types
 export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
@@ -28,10 +37,11 @@ export interface EducationEvent {
   location?: string;
   category: "Education";
   iconName: "GraduationCap";
-  degree: string; // e.g., "Master of Science (MS)"
-  fieldOfStudy: string; // e.g., "Computer Science"
-  grade?: string; // e.g., "3.82/4.0" or "8.9/10"
+  degree: string; 
+  fieldOfStudy: string; 
+  grade?: string; 
   courses?: string[];
+  media?: Media[];
 }
 
 export interface OrganizationEvent extends TimelineEventBase {
@@ -60,8 +70,8 @@ const experienceEntries: ExperienceEvent[] = [
     iconName: "Briefcase",
     heading: "Epic Plays",
     subheading: "Software Engineer",
-    startDate: new Date(Date.UTC(2024, 6, 1)), // July is month 6 (0-indexed for Date.UTC)
-    endDate: null, // Present
+    startDate: new Date(Date.UTC(2024, 6, 1)), 
+    endDate: null, 
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
@@ -95,8 +105,8 @@ const experienceEntries: ExperienceEvent[] = [
     iconName: "Briefcase",
     heading: "Kurero",
     subheading: "Flutter Developer",
-    startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
-    endDate: new Date(Date.UTC(2022, 8, 1)),   // Sep
+    startDate: new Date(Date.UTC(2022, 7, 1)), 
+    endDate: new Date(Date.UTC(2022, 8, 1)),   
     location: "Remote",
     skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
@@ -114,8 +124,8 @@ const experienceEntries: ExperienceEvent[] = [
     iconName: "Briefcase",
     heading: "Axai",
     subheading: "Software Developer Intern",
-    startDate: new Date(Date.UTC(2022, 5, 1)), // June
-    endDate: new Date(Date.UTC(2022, 7, 1)),   // Aug
+    startDate: new Date(Date.UTC(2022, 5, 1)), 
+    endDate: new Date(Date.UTC(2022, 7, 1)),   
     location: "Remote (India)",
     skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
@@ -146,8 +156,8 @@ const educationEntries: EducationEvent[] = [
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
     grade: "3.82/4.0",
-    startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
-    endDate: new Date(Date.UTC(2024, 4, 1)),   // May
+    startDate: new Date(Date.UTC(2022, 7, 1)), 
+    endDate: new Date(Date.UTC(2024, 4, 1)),   
     location: "Fort Wayne, IN, USA",
     courses: [
       "Advanced Web Applications", 
@@ -157,6 +167,11 @@ const educationEntries: EducationEvent[] = [
       "Machine Learning", 
       "Software Engineering"
     ],
+    media: [
+      { id: "media1", title: "Diploma Scan", type: "image", url: "https://placehold.co/600x400.png", thumbnailUrl: "https://placehold.co/100x75.png", description: "Scanned copy of the Master's degree diploma." },
+      { id: "media2", title: "Thesis Document", type: "document", url: "#", description: "Final thesis submitted for MS degree." },
+      { id: "media3", title: "University Project Showcase", type: "website", url: "#", description: "Link to project portfolio from university." }
+    ]
   },
   {
     id: "edu2",
@@ -166,8 +181,8 @@ const educationEntries: EducationEvent[] = [
     degree: "Bachelor of Engineering (BE)",
     fieldOfStudy: "Computer Science",
     grade: "8.9/10 (Distinction)",
-    startDate: new Date(Date.UTC(2018, 7, 1)), // Aug
-    endDate: new Date(Date.UTC(2022, 6, 1)),   // Jul
+    startDate: new Date(Date.UTC(2018, 7, 1)), 
+    endDate: new Date(Date.UTC(2022, 6, 1)),   
     location: "Bengaluru, KA, India",
     courses: [
       "Object-Oriented Programming",
@@ -187,8 +202,8 @@ const volunteeringEntries: VolunteeringEvent[] = [
     iconName: "Heart",
     heading: "Tech for Tomorrow Foundation",
     subheading: "Volunteer Web Developer",
-    startDate: new Date(Date.UTC(2023, 0, 1)), // Jan
-    endDate: new Date(Date.UTC(2023, 4, 1)),   // May
+    startDate: new Date(Date.UTC(2023, 0, 1)), 
+    endDate: new Date(Date.UTC(2023, 4, 1)),   
     location: "Remote",
     skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
     description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
@@ -206,8 +221,8 @@ const organizationEntries: OrganizationEvent[] = [
     iconName: "Users",
     heading: "CS @ PFW (Computer Science Club)",
     subheading: "Vice President",
-    startDate: new Date(Date.UTC(2023, 7, 1)), // Aug
-    endDate: new Date(Date.UTC(2024, 4, 1)),   // May
+    startDate: new Date(Date.UTC(2023, 7, 1)), 
+    endDate: new Date(Date.UTC(2024, 4, 1)),   
     location: "Purdue University Fort Wayne",
     skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
     description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
@@ -225,19 +240,12 @@ export const timelineEvents: TimelineEvent[] = [
   ...volunteeringEntries,
   ...organizationEntries,
 ].sort((a, b) => {
-  // Primary sort: endDate (nulls first, meaning "Present" comes before finished events)
-  if (a.endDate === null && b.endDate !== null) return -1;
-  if (a.endDate !== null && b.endDate === null) return 1;
-  if (a.endDate === null && b.endDate === null) {
-    // If both are "Present", sort by startDate descending
-    return b.startDate.getTime() - a.startDate.getTime();
+  const endDateA = a.endDate === null ? Infinity : a.endDate.getTime();
+  const endDateB = b.endDate === null ? Infinity : b.endDate.getTime();
+
+  if (endDateA !== endDateB) {
+    return endDateB - endDateA; 
   }
-  // If both have endDates, sort by endDate descending
-  if (a.endDate && b.endDate) {
-    const endDateComparison = b.endDate.getTime() - a.endDate.getTime();
-    if (endDateComparison !== 0) return endDateComparison;
-  }
-  // Secondary sort: startDate descending (if endDates are the same or one/both are null and sorted as such)
   return b.startDate.getTime() - a.startDate.getTime();
 });
 

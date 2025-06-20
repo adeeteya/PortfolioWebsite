@@ -1,4 +1,3 @@
-
 "use client";
 
 import type {TimelineEvent} from "@/lib/data";
@@ -32,7 +31,15 @@ export function JourneySection({
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id={id} ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
+    <section 
+      id={id} 
+      ref={ref} 
+      className={cn(
+        "relative py-16 md:py-24 bg-background", 
+        isVisible ? "section-animate visible" : "section-animate"
+      )}
+    >
+      <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(hsl(var(--foreground)/0.1)_1px,transparent_1px)] [background-size:16px_16px]"></div>
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
           {title} <span className="text-primary">{titleHighlight}</span>

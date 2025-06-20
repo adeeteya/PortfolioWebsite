@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, FileText, GraduationCap, MapPin } from 'lucide-react'; 
+import { Briefcase, FileText, GraduationCap, MapPin, Heart } from 'lucide-react'; 
 import { Badge } from '@/components/ui/badge';
 
 export interface NavLink {
@@ -76,13 +76,13 @@ export const projects: Project[] = [
 export interface TimelineEvent {
   id: string;
   category: "Experience" | "Education" | "Organization" | "Volunteering";
-  heading: string; // Company for Experience, Institution for Education
-  subheading: string; // Role for Experience, Degree/Field of Study for Education
+  heading: string; 
+  subheading: string; 
   duration: string;
   location?: string;
   skills?: string[];
   description?: string;
-  iconName?: "Briefcase" | "GraduationCap"; // Add other relevant icon names as needed
+  iconName?: "Briefcase" | "GraduationCap" | "Heart";
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -137,6 +137,21 @@ export const timelineEvents: TimelineEvent[] = [
 
 🔹Collaborated in UI/UX implementation and contributed to cross-functional teamwork for rapid prototyping and feature delivery.
     `,
+  },
+  {
+    id: "vol1",
+    category: "Volunteering",
+    heading: "Tech for Tomorrow Foundation",
+    subheading: "Volunteer Web Developer",
+    duration: "Jan 2023 - May 2023",
+    iconName: "Heart",
+    location: "Remote",
+    skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
+    description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
+- Developed responsive UI components using React and Tailwind CSS based on Figma designs.
+- Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
+- Ensured the website met WCAG 2.1 AA accessibility standards.
+- Collaborated with a team of designers and developers in an agile environment.`,
   },
   {
     id: "exp3",
@@ -256,3 +271,4 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
+

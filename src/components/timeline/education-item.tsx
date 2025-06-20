@@ -102,7 +102,7 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
               {item.media && item.media.length > 0 && (
                 <div className="flex items-center text-xs text-muted-foreground mt-2">
                   <Paperclip className="mr-1 h-3 w-3" />
-                  <span>{item.media.length} Attachment{item.media.length > 1 ? 's' : ''} - Click to view</span>
+                  <span>{item.media.length} Attachment{item.media.length > 1 ? 's' : ''}</span>
                 </div>
               )}
             </CardContent>

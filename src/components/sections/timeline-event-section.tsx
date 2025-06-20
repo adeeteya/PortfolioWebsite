@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Briefcase, GraduationCap, MapPin, Heart, Users, type LucideIcon } from "lucide-react";
+import { format } from 'date-fns';
 
 interface TimelineEventSectionProps {
   id: string;
@@ -31,9 +32,19 @@ const iconMap: { [key: string]: LucideIcon } = {
 
 const MAX_DESCRIPTION_LENGTH = 500;
 
+const formatDateRange = (startDate: Date, endDate?: Date | null): string => {
+  const startFormatted = format(startDate, 'MMM yyyy');
+  if (endDate) {
+    const endFormatted = format(endDate, 'MMM yyyy');
+    return `${startFormatted} - ${endFormatted}`;
+  }
+  return `${startFormatted} - Present`;
+};
+
 const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
   const Icon = item.iconName ? iconMap[item.iconName] : undefined;
+  const formattedDate = formatDateRange(item.startDate, item.endDate);
 
   const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
   const displayDescriptionOnCard = item.description
@@ -60,7 +71,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
             </CardHeader>
             <CardContent className="p-0">
               <h3 className="font-semibold text-md mb-1">{item.subheading}</h3>
-              <p className="text-sm text-muted-foreground mb-1">{item.duration}</p>
+              <p className="text-sm text-muted-foreground mb-1">{formattedDate}</p>
               {item.location && (
                 <div className="flex items-center text-xs text-muted-foreground mb-2">
                   <MapPin className="mr-1 h-3 w-3" />
@@ -85,7 +96,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ item, isLeft }) => {
           <DialogTitle className="font-headline text-2xl text-primary">{item.heading}</DialogTitle>
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.subheading}</p>
-            <p className="text-sm text-muted-foreground">{item.duration}</p>
+            <p className="text-sm text-muted-foreground">{formattedDate}</p>
             {item.location && (
                 <div className="flex items-center text-xs text-muted-foreground mt-1">
                   <MapPin className="mr-1 h-3 w-3" />
@@ -149,3 +160,5 @@ export function TimelineEventSection({
   );
 }
 
+
+    

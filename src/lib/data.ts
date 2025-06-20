@@ -77,7 +77,8 @@ interface TimelineEventBase {
   id: string;
   heading: string;
   subheading: string;
-  duration: string;
+  startDate: Date;
+  endDate?: Date | null;
   location?: string;
   skills?: string[];
   description?: string;
@@ -114,7 +115,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Briefcase",
     heading: "Epic Plays",
     subheading: "Software Engineer",
-    duration: "Jul 2024 - Present",
+    startDate: new Date(2024, 6, 1), // July is month 6 (0-indexed)
+    endDate: null, // Present
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
@@ -148,7 +150,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Briefcase",
     heading: "Kurero",
     subheading: "Flutter Developer",
-    duration: "Aug 2022 - Sep 2022",
+    startDate: new Date(2022, 7, 1), // Aug
+    endDate: new Date(2022, 8, 1),   // Sep
     location: "Remote",
     skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
@@ -166,7 +169,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Heart",
     heading: "Tech for Tomorrow Foundation",
     subheading: "Volunteer Web Developer",
-    duration: "Jan 2023 - May 2023",
+    startDate: new Date(2023, 0, 1), // Jan
+    endDate: new Date(2023, 4, 1),   // May
     location: "Remote",
     skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
     description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
@@ -181,7 +185,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Users",
     heading: "CS @ PFW (Computer Science Club)",
     subheading: "Vice President",
-    duration: "Aug 2023 - May 2024",
+    startDate: new Date(2023, 7, 1), // Aug
+    endDate: new Date(2024, 4, 1),   // May
     location: "Purdue University Fort Wayne",
     skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
     description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
@@ -196,7 +201,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Briefcase",
     heading: "Axai",
     subheading: "Software Developer Intern",
-    duration: "June 2022 - Aug 2022",
+    startDate: new Date(2022, 5, 1), // June
+    endDate: new Date(2022, 7, 1),   // Aug
     location: "Remote (India)",
     skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
@@ -222,7 +228,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "GraduationCap",
     heading: "Purdue University Fort Wayne",
     subheading: "Master of Science (MS), Computer Science",
-    duration: "Aug 2022 - May 2024",
+    startDate: new Date(2022, 7, 1), // Aug
+    endDate: new Date(2024, 4, 1),   // May
     location: "Fort Wayne, IN, USA",
     skills: ["Data Structures", "Algorithms", "Machine Learning", "Web Development", "Artificial Intelligence", "Advanced Databases", "Software Engineering"],
     description: `Grade: 3.82/4.0
@@ -239,7 +246,8 @@ Key Projects:
     iconName: "GraduationCap",
     heading: "Visvesvaraya Technological University",
     subheading: "Bachelor of Engineering (BE), Computer Science",
-    duration: "Aug 2018 - Jul 2022",
+    startDate: new Date(2018, 7, 1), // Aug
+    endDate: new Date(2022, 6, 1),   // Jul
     location: "Bengaluru, KA, India",
     skills: ["C++", "Java", "Python", "SQL", "Operating Systems", "Computer Networks", "Software Design"],
     description: `Grade: 8.9/10 (Distinction)
@@ -308,3 +316,6 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
+
+
+    

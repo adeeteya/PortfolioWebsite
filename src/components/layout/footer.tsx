@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
+import { Marquee } from "@/components/ui/marquee";
 import {
   siGithub, siLinkedin, siLeetcode, siGoogleplay, siX, siMedium, siInstagram, siWhatsapp, siBluesky,
   siMastodon, siFacebook, siSnapchat, siSpotify, siDiscord, siReddit, siYoutube, siProducthunt,
@@ -132,6 +133,17 @@ export function Footer() {
             <img src="/heart_emoji_animation.png" alt="Red Heart" width="20" height="20" className="mx-1" />
             using Next.js & Tailwind CSS.
           </p>
+          <div className="mt-6 w-full overflow-hidden">
+            <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
+              <span>Listening to: Run it Up</span>
+              <span className="text-primary">•</span>
+              <span>Learning: Data Structures & Algorithm</span>
+              <span className="text-primary">•</span>
+              <span>Playing: Paladins</span>
+              <span className="text-primary">•</span>
+              <span>Reading: System Design</span>
+            </Marquee>
+          </div>
         </div>
       </div>
     </footer>

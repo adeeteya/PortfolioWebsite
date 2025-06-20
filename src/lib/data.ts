@@ -75,10 +75,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp1",
     company: "Epic Plays",
     title: "Software Engineer",
-    startDate: new Date(Date.UTC(2024, 6, 1)),
+    startDate: new Date(Date.UTC(2024, 7, 1)),
     endDate: null,
-    location: "Remote (USA)",
-    skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
+    location: "New York, United States",
+    skills: ["Flutter", "Java","PostgreSQL", "Firebase", "Figma", "CI/CD", "Google Cloud", "UI/UX", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
 
 🔧 Technical Leadership & Architecture
@@ -108,10 +108,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp2",
     company: "Kurero",
     title: "Flutter Developer",
-    startDate: new Date(Date.UTC(2022, 7, 1)),
-    endDate: new Date(Date.UTC(2022, 8, 1)),
-    location: "Remote",
-    skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
+    startDate: new Date(Date.UTC(2022, 8, 1)),
+    endDate: new Date(Date.UTC(2022, 9, 1)),
+    location: "London, United Kingdom",
+    skills: ["Flutter","Firebase", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
 
 🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
@@ -125,10 +125,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp3",
     company: "Axai",
     title: "Software Developer Intern",
-    startDate: new Date(Date.UTC(2022, 5, 1)),
-    endDate: new Date(Date.UTC(2022, 7, 1)),
-    location: "Remote (India)",
-    skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
+    startDate: new Date(Date.UTC(2022, 6, 1)),
+    endDate: new Date(Date.UTC(2022, 8, 1)),
+    location: "Bengaluru, India",
+    skills: ["Flutter", "Firebase","UI/UX","GitHub", "UPI Integration", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
 
 🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
@@ -151,20 +151,24 @@ const experienceEntries: ExperienceEvent[] = [
 const educationEntries: EducationEvent[] = [
   {
     id: "edu1",
-    school: "Purdue University Fort Wayne",
+    school: "Purdue University",
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
-    grade: "3.82/4.0",
-    startDate: new Date(Date.UTC(2022, 7, 1)),
-    endDate: new Date(Date.UTC(2024, 4, 1)),
-    location: "Fort Wayne, IN, USA",
+    grade: "4.0 Perfect GPA",
+    startDate: new Date(Date.UTC(2023, 8, 1)),
+    endDate: new Date(Date.UTC(2025, 5, 1)),
+    location: "Indiana, USA",
     courses: [
-      "Advanced Web Applications",
+      "Quantum Computing",
+      "Natural Language Processing",
+      "Cryptography and Network Security",
+      "Algorithm Design Analysis and Implementation",
+      "Operating Systems",
+      "Software Engineering",
+      "Heuristic Problem Solving",
       "Database Systems",
-      "Algorithm Design & Analysis",
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Software Engineering"
+      "Web Development",
+      "Low-Code No-Code and Rapid Prototyping "
     ],
     media: [
       { id: "media1", title: "Diploma Scan", type: "image", url: "https://placehold.co/600x400.png", thumbnailUrl: "https://placehold.co/100x75.png", description: "Scanned copy of the Master's degree diploma." },
@@ -174,13 +178,13 @@ const educationEntries: EducationEvent[] = [
   },
   {
     id: "edu2",
-    school: "Visvesvaraya Technological University",
-    degree: "Bachelor of Engineering (BE)",
-    fieldOfStudy: "Computer Science",
-    grade: "8.9/10 (Distinction)",
-    startDate: new Date(Date.UTC(2018, 7, 1)),
-    endDate: new Date(Date.UTC(2022, 6, 1)),
-    location: "Bengaluru, KA, India",
+    school: "SSN College of Engineering",
+    degree: "Bachelor of Technology (BTech)",
+    fieldOfStudy: "Information Technology",
+    grade: "3.7 GPA",
+    startDate: new Date(Date.UTC(2019, 8, 1)),
+    endDate: new Date(Date.UTC(2023, 5, 1)),
+    location: "Chennai, India",
     courses: [
       "Object-Oriented Programming",
       "Data Structures & Algorithms",
@@ -195,33 +199,156 @@ const educationEntries: EducationEvent[] = [
 const volunteeringEntries: VolunteeringEvent[] = [
   {
     id: "vol1",
-    organization: "Tech for Tomorrow Foundation",
-    role: "Volunteer Web Developer",
-    cause: "Tech Education Equity",
-    startDate: new Date(Date.UTC(2023, 0, 1)),
-    endDate: new Date(Date.UTC(2023, 4, 1)),
-    location: "Remote",
-    description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
-- Developed responsive UI components using React and Tailwind CSS based on Figma designs.
-- Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
-- Ensured the website met WCAG 2.1 AA accessibility standards.
-- Collaborated with a team of designers and developers in an agile environment.`,
+    organization: "Fluttercon",
+    role: "Stage Manager",
+    cause: "Flutter Conference",
+    startDate: new Date(Date.UTC(2024, 9, 23)),
+    endDate: new Date(Date.UTC(2024, 9, 26)),
+    location: "New York City, USA",
+    description: `🔹 Volunteered as a stage manager for multiple sessions and workshops at Fluttercon 2024, the largest Flutter conference globally.
+
+🔹 Assisted with technical setup, speaker coordination, and time management to ensure smooth execution of sessions.
+
+🔹 Supported workshops conducted by industry leaders, including:
+  i) Felix Angelov (creator of Bloc) on integrating Shorebird for seamless app updates.
+  ii) John Manning and Grey Faulkenberry on using the FHIR-FLI package to build secure, healthcare-focused Flutter apps.
+
+🔹 Engaged directly with influential figures like Eric Seidel, who provided career guidance and feedback on my apps, and Angjelko Miloshevski, whose session on Custom Slivers enhanced my understanding of advanced layouts.
+
+🔹 Networked with top Flutter companies including Pieces for Developers, Very Good Ventures, FlutterFlow, Rebel App Studio, Widgetbook, Codemagic, Serverpod, Shorebird, and Codemate.
+
+🔹 Gained invaluable insights and new techniques to apply in my personal projects, while contributing to a vibrant, global developer community.
+`,
+  },
+  {
+    id: "vol2",
+    organization: "Dean’s Envoy Program",
+    role: "Student Ambassador / Envoy",
+    cause: "Purdue University",
+    startDate: new Date(Date.UTC(2024, 8, 1)),
+    endDate: new Date(Date.UTC(2025, 5, 1)),
+    location: "Indiana, USA",
+    description: `As a Student Ambassador for the ETCS department, I proudly represented Purdue University at various campus and community events. I contributed over 20 hours of volunteering, engaging with prospective and current students, promoting academic programs, and supporting university outreach initiatives.
+
+Key Contributions:
+🔹 Helped organize and staff the ETCS Stall at the Kennametal Science Fair and the college picnic.
+
+🔹 Completed youth training to work effectively with students and young individuals.
+
+🔹 Volunteered at student housing career talks and conducted mock interviews and resume reviews with industry professionals.
+
+🔹 Participated in Fall Campus Visit Day, networking with potential new students.
+
+🔹 Served as a board game recommender at MastodonCon, a Fort Wayne board game community event.
+
+🔹 Led campus tours for middle school students during the Wayne High School 3DE FWCS event, facilitating hands-on sessions in VR, Scratch programming, electrical circuits, and engineering workshops.
+
+🔹 Instructed high school students in building electronic circuits during a High School Visit Event.
+
+This role allowed me to grow as a communicator, mentor, and representative of the ETCS community.
+`,
   },
 ];
 
 const organizationEntries: OrganizationEvent[] = [
   {
     id: "org1",
-    name: "CS @ PFW (Computer Science Club)",
-    position: "Vice President",
-    startDate: new Date(Date.UTC(2023, 7, 1)),
-    endDate: new Date(Date.UTC(2024, 4, 1)),
-    location: "Purdue University Fort Wayne",
-    description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
-- Organized and led weekly club meetings, workshops, and guest speaker events.
-- Managed club communications, social media presence, and member recruitment efforts.
-- Coordinated with university faculty and external organizations for collaborative events.
-- Mentored junior members and fostered a supportive community for CS students.`,
+    name: "Google Developer Student Club",
+    position: "Committee Member",
+    startDate: new Date(Date.UTC(2022, 8, 1)),
+    endDate: new Date(Date.UTC(2023, 5, 1)),
+    location: "SSN College of Engineering",
+    description: `As a core member of the App Development team at GDSC SSN, I led and conducted a two-part workshop on Flutter app development.
+
+🔹 Part 1 focused on introducing participants to the Dart programming language, building a strong foundation.
+
+🔹 Part 2 was a hands-on live coding session where attendees built a basic calculator app alongside me.
+
+I addressed live queries, provided mentorship throughout the session, and continued to guide students on Flutter development across the academic year.
+
+This experience honed my abilities in technical teaching, real-time problem-solving, and community-driven mentoring
+`,
+  },
+  {
+    id: "org2",
+    name: "SSN Coding Club",
+    position: "Head of the Software Development Division",
+    startDate: new Date(Date.UTC(2021, 8, 1)),
+    endDate: new Date(Date.UTC(2023, 5, 1)),
+    location: "SSN College of Engineering",
+    description: `As the Head of the Software Development Division, I led strategic, technical, and operational initiatives to drive impactful learning experiences and community engagement in the club. My key contributions included:
+
+Leadership & Team Management
+🔹 Recruited and interviewed future committee members through a structured evaluation process.
+🔹 Managed a 10-member core team, delegating responsibilities and ensuring smooth collaboration across sub-teams.
+
+Strategic Planning & Sponsorship
+🔹 Spearheaded budget planning and resource allocation for the division.
+🔹 Secured a sponsorship from MOTORQ to host a CSS Battle event with 50+ participants and served as the lead judge for the competition.
+
+Workshops & Technical Mentorship
+🔹 Conducted a hands-on Flutter workshop for 100+ participants, mentoring them in building a fully functional BMI Calculator.
+🔹 Led foundational workshops on Git & GitHub, and HTML/CSS Web Development, catering to diverse student experience levels.
+
+Event Organization & Campus Engagement
+🔹 Organized campus-wide technical events, coding competitions, and workshops, handling logistics, promotion, and execution.
+🔹 Oversaw doubt-clearing sessions, live polling, and engagement strategies to maximize participation and learning impact.
+
+Infrastructure & Open-Source Initiatives
+🔹 Maintained and regularly updated both the official college website and the Coding Club’s website.
+🔹 Led development and upkeep of open-source projects, including the Genuine Genie Bot, the club’s Discord automation tool.
+
+Reporting & Analytics
+🔹 Compiled and presented event turnout data, participant feedback, and engagement metrics to faculty supervisors and stakeholders.
+`,
+  },
+  {
+    id: "org3",
+    name: "SSN Gaming Club",
+    position: "Head of Technology",
+    startDate: new Date(Date.UTC(2021, 9, 1)),
+    endDate: new Date(Date.UTC(2023, 5, 1)),
+    location: "SSN College of Engineering",
+    description: `🔹 Served as the Tech Lead of the SSN Gaming Club, managing a team of three and conducting regular team meetings.
+
+🔹 Collaborated with the college network department to set up custom network rules for unblocking/blocking gaming servers on campus Wi-Fi.
+
+🔹 Oversaw and calculated power requirements for on-campus gaming events involving PS4 consoles and high-end gaming PCs.
+
+🔹 Organized and created custom game servers for major events such as FIFA and Valorant tournaments.
+
+🔹 Developed and maintained Discord bots for the club’s Discord channel to enhance community interaction.
+
+🔹 Managed and organized the Discord server during Game Nights, ensuring smooth coordination and moderation.
+
+🔹 Contributed to social media management, helping boost engagement through regular updates and interactions.
+
+🔹 Conducted and organized community polls to gather member feedback and improve club activities.
+
+🔹 Designed ID cards for team members using Figma, ensuring consistent visual identity.
+
+🔹 Assisted in creating posters and social media graphics using Canva to promote club events and activities.
+`,
+  },
+  {
+    id: "org4",
+    name: "SISHMUN 2018",
+    position: "Head of Information Technology",
+    startDate: new Date(Date.UTC(2018, 10, 1)),
+    endDate: new Date(Date.UTC(2018, 10, 3)),
+    location: "Sishya School",
+    description: `🔹 Directed all technical operations for the 12th Annual SISHMUN, a large-scale academic simulation attended by over 700 delegates from 34 schools across Chennai, Coimbatore, and Pondicherry.
+
+🔹 Managed deployment and real-time monitoring of AV systems across multiple committee rooms, ensuring seamless projector displays, microphones, and stage lighting during the opening ceremony, debates, and award distribution.
+
+🔹 Coordinated with school facilities and logistics teams to establish reliable power infrastructure, including the distribution of extension cords and access to charging stations to support delegates' electronic devices throughout the 3-day event.
+
+🔹 Oversaw setup and execution of digital polling systems for voting and resolution approvals within committees and the General Assembly.
+
+🔹 Delivered rapid troubleshooting and on-site technical support to minimize disruption during high-stakes committee sessions, emergency simulations, and delegate presentations.
+
+🔹 Collaborated with the Organizing Committee and Executive Board to align IT systems with event protocols, enabling smooth transitions between events including the entry procession, emergency crisis simulation, and awards ceremony.
+`,
   },
 ];
 

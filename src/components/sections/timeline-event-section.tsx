@@ -1,18 +1,12 @@
 
 "use client";
 
-import type { 
-  TimelineEvent, 
-  EducationEvent, 
-  VolunteeringEvent, 
-  OrganizationEvent, 
-  ExperienceEvent 
-} from "@/lib/data";
-import { 
-  isEducationEvent, 
-  isVolunteeringEvent, 
-  isOrganizationEvent, 
-  isExperienceEvent 
+import type {TimelineEvent} from "@/lib/data";
+import {
+  isEducationEvent,
+  isVolunteeringEvent,
+  isOrganizationEvent,
+  isExperienceEvent
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
@@ -60,7 +54,7 @@ export function TimelineEventSection({
               return <ExperienceItem key={item.id} item={item} isLeft={isLeft} />;
             }
             // Fallback or render nothing if type is unknown
-            return null; 
+            return null;
           })}
         </div>
       </div>

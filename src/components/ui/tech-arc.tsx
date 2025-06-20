@@ -18,7 +18,7 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 };
 
 export function TechArc() {
-  const orbitRadius = 160;
+  const orbitRadius = 150;
   const iconSize = "size-8";
 
   return (

@@ -23,7 +23,7 @@ export function HeroSection() {
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
           {/* Text Side */}
           <div className="text-center md:text-left order-2 md:order-1 md:self-end">
-            <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
+            <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">
                 <img 
                   src="/waving_hand_emoji_animation.png" 
@@ -37,7 +37,7 @@ export function HeroSection() {
               </span>
               <span className="text-primary dark:text-accent ml-2">Aditya</span>
             </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground mb-8">
+            <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
             </p>
             <div className="flex flex-row gap-4 justify-center md:justify-start">
@@ -86,7 +86,7 @@ export function HeroSection() {
                 width={300}
                 height={300}
                 priority
-                className="relative object-cover rounded-full z-10 w-full h-full" 
+                className="relative object-cover rounded-full z-10 w-full h-full select-none" 
                 data-ai-hint="developer portrait"
               />
               {/* TechArc component removed from here */}

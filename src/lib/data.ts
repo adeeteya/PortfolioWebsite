@@ -73,7 +73,7 @@ export const projects: Project[] = [
 ];
 
 // Base interface for common properties
-interface TimelineEventBase {
+export interface TimelineEventBase {
   id: string;
   heading: string;
   subheading: string;
@@ -108,14 +108,14 @@ export interface VolunteeringEvent extends TimelineEventBase {
 // Union type for all possible timeline events
 export type TimelineEvent = ExperienceEvent | EducationEvent | OrganizationEvent | VolunteeringEvent;
 
-export const timelineEvents: TimelineEvent[] = [
+const experienceEntries: ExperienceEvent[] = [
   {
     id: "exp1",
     category: "Experience",
     iconName: "Briefcase",
     heading: "Epic Plays",
     subheading: "Software Engineer",
-    startDate: new Date(2024, 6, 1), // July is month 6 (0-indexed)
+    startDate: new Date(Date.UTC(2024, 5, 1)), // June is month 5 (0-indexed for Date.UTC)
     endDate: null, // Present
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
@@ -150,8 +150,8 @@ export const timelineEvents: TimelineEvent[] = [
     iconName: "Briefcase",
     heading: "Kurero",
     subheading: "Flutter Developer",
-    startDate: new Date(2022, 7, 1), // Aug
-    endDate: new Date(2022, 8, 1),   // Sep
+    startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
+    endDate: new Date(Date.UTC(2022, 8, 1)),   // Sep
     location: "Remote",
     skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
@@ -164,45 +164,13 @@ export const timelineEvents: TimelineEvent[] = [
     `,
   },
   {
-    id: "vol1",
-    category: "Volunteering",
-    iconName: "Heart",
-    heading: "Tech for Tomorrow Foundation",
-    subheading: "Volunteer Web Developer",
-    startDate: new Date(2023, 0, 1), // Jan
-    endDate: new Date(2023, 4, 1),   // May
-    location: "Remote",
-    skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
-    description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
-- Developed responsive UI components using React and Tailwind CSS based on Figma designs.
-- Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
-- Ensured the website met WCAG 2.1 AA accessibility standards.
-- Collaborated with a team of designers and developers in an agile environment.`,
-  },
-  {
-    id: "org1",
-    category: "Organization",
-    iconName: "Users",
-    heading: "CS @ PFW (Computer Science Club)",
-    subheading: "Vice President",
-    startDate: new Date(2023, 7, 1), // Aug
-    endDate: new Date(2024, 4, 1),   // May
-    location: "Purdue University Fort Wayne",
-    skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
-    description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
-- Organized and led weekly club meetings, workshops, and guest speaker events.
-- Managed club communications, social media presence, and member recruitment efforts.
-- Coordinated with university faculty and external organizations for collaborative events.
-- Mentored junior members and fostered a supportive community for CS students.`,
-  },
-  {
     id: "exp3",
     category: "Experience",
     iconName: "Briefcase",
     heading: "Axai",
     subheading: "Software Developer Intern",
-    startDate: new Date(2022, 5, 1), // June
-    endDate: new Date(2022, 7, 1),   // Aug
+    startDate: new Date(Date.UTC(2022, 5, 1)), // June
+    endDate: new Date(Date.UTC(2022, 7, 1)),   // Aug
     location: "Remote (India)",
     skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
@@ -222,14 +190,17 @@ export const timelineEvents: TimelineEvent[] = [
 🔹Led the implementation of new screens for Terms, FAQs, Privacy Policy, and Notifications, along with modular UI elements like a custom Read More widget.
     `,
   },
+];
+
+const educationEntries: EducationEvent[] = [
   {
     id: "edu1",
     category: "Education",
     iconName: "GraduationCap",
     heading: "Purdue University Fort Wayne",
     subheading: "Master of Science (MS), Computer Science",
-    startDate: new Date(2022, 7, 1), // Aug
-    endDate: new Date(2024, 4, 1),   // May
+    startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
+    endDate: new Date(Date.UTC(2024, 4, 1)),   // May
     location: "Fort Wayne, IN, USA",
     skills: ["Data Structures", "Algorithms", "Machine Learning", "Web Development", "Artificial Intelligence", "Advanced Databases", "Software Engineering"],
     description: `Grade: 3.82/4.0
@@ -246,8 +217,8 @@ Key Projects:
     iconName: "GraduationCap",
     heading: "Visvesvaraya Technological University",
     subheading: "Bachelor of Engineering (BE), Computer Science",
-    startDate: new Date(2018, 7, 1), // Aug
-    endDate: new Date(2022, 6, 1),   // Jul
+    startDate: new Date(Date.UTC(2018, 7, 1)), // Aug
+    endDate: new Date(Date.UTC(2022, 6, 1)),   // Jul
     location: "Bengaluru, KA, India",
     skills: ["C++", "Java", "Python", "SQL", "Operating Systems", "Computer Networks", "Software Design"],
     description: `Grade: 8.9/10 (Distinction)
@@ -255,6 +226,54 @@ Relevant Coursework: Object-Oriented Programming, Database Management Systems, O
 Final Year Project: Designed and implemented a "Smart Traffic Management System" using IoT and image processing.
     `,
   },
+];
+
+const volunteeringEntries: VolunteeringEvent[] = [
+  {
+    id: "vol1",
+    category: "Volunteering",
+    iconName: "Heart",
+    heading: "Tech for Tomorrow Foundation",
+    subheading: "Volunteer Web Developer",
+    startDate: new Date(Date.UTC(2023, 0, 1)), // Jan
+    endDate: new Date(Date.UTC(2023, 4, 1)),   // May
+    location: "Remote",
+    skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
+    description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
+- Developed responsive UI components using React and Tailwind CSS based on Figma designs.
+- Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
+- Ensured the website met WCAG 2.1 AA accessibility standards.
+- Collaborated with a team of designers and developers in an agile environment.`,
+  },
+];
+
+const organizationEntries: OrganizationEvent[] = [
+  {
+    id: "org1",
+    category: "Organization",
+    iconName: "Users",
+    heading: "CS @ PFW (Computer Science Club)",
+    subheading: "Vice President",
+    startDate: new Date(Date.UTC(2023, 7, 1)), // Aug
+    endDate: new Date(Date.UTC(2024, 4, 1)),   // May
+    location: "Purdue University Fort Wayne",
+    skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
+    description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
+- Organized and led weekly club meetings, workshops, and guest speaker events.
+- Managed club communications, social media presence, and member recruitment efforts.
+- Coordinated with university faculty and external organizations for collaborative events.
+- Mentored junior members and fostered a supportive community for CS students.`,
+  },
+];
+
+
+export const timelineEvents: TimelineEvent[] = [
+  ...experienceEntries,
+  ...educationEntries,
+  ...volunteeringEntries,
+  ...organizationEntries,
+  // You can re-order the spread of these arrays to change the default grouping in the timeline.
+  // For a strict chronological order, you might sort this combined array by startDate.
 ];
 
 
@@ -316,6 +335,3 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
-
-
-    

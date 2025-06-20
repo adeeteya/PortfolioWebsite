@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -80,7 +79,7 @@ export function HeroSection() {
 
           {/* Image Side */}
           <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[19px] ml-[19px]">
               <Image
                 src="/aditya_meditation.webp"
                 alt="Developer's Photo"

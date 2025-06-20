@@ -14,17 +14,17 @@ export interface Media {
   id: string;
   title: string;
   type: 'image' | 'document' | 'website' | 'presentation' | 'video';
-  url: string; 
-  thumbnailUrl?: string; 
-  description?: string; 
+  url: string;
+  thumbnailUrl?: string;
+  description?: string;
 }
 
 // Specific event types
 export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
   iconName: "Briefcase";
-  heading: string; // Company Name
-  subheading: string; // Role or Title
+  company: string; // Company Name
+  title: string; // Role or Title
   skills?: string[];
   description?: string;
 }
@@ -32,10 +32,10 @@ export interface ExperienceEvent extends TimelineEventBase {
 export interface EducationEvent extends TimelineEventBase {
   category: "Education";
   iconName: "GraduationCap";
-  school: string; 
-  degree: string; 
-  fieldOfStudy: string; 
-  grade?: string; 
+  school: string;
+  degree: string;
+  fieldOfStudy: string;
+  grade?: string;
   courses?: string[];
   media?: Media[];
 }
@@ -51,9 +51,9 @@ export interface OrganizationEvent extends TimelineEventBase {
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
-  organization: string; 
-  role: string; 
-  cause?: string; 
+  organization: string;
+  role: string;
+  cause?: string;
   description?: string;
 }
 
@@ -65,10 +65,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp1",
     category: "Experience",
     iconName: "Briefcase",
-    heading: "Epic Plays",
-    subheading: "Software Engineer",
-    startDate: new Date(Date.UTC(2024, 6, 1)), 
-    endDate: null, 
+    company: "Epic Plays",
+    title: "Software Engineer",
+    startDate: new Date(Date.UTC(2024, 6, 1)),
+    endDate: null,
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
@@ -100,10 +100,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp2",
     category: "Experience",
     iconName: "Briefcase",
-    heading: "Kurero",
-    subheading: "Flutter Developer",
-    startDate: new Date(Date.UTC(2022, 7, 1)), 
-    endDate: new Date(Date.UTC(2022, 8, 1)),   
+    company: "Kurero",
+    title: "Flutter Developer",
+    startDate: new Date(Date.UTC(2022, 7, 1)),
+    endDate: new Date(Date.UTC(2022, 8, 1)),
     location: "Remote",
     skills: ["Flutter", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
@@ -119,10 +119,10 @@ const experienceEntries: ExperienceEvent[] = [
     id: "exp3",
     category: "Experience",
     iconName: "Briefcase",
-    heading: "Axai",
-    subheading: "Software Developer Intern",
-    startDate: new Date(Date.UTC(2022, 5, 1)), 
-    endDate: new Date(Date.UTC(2022, 7, 1)),   
+    company: "Axai",
+    title: "Software Developer Intern",
+    startDate: new Date(Date.UTC(2022, 5, 1)),
+    endDate: new Date(Date.UTC(2022, 7, 1)),
     location: "Remote (India)",
     skills: ["Flutter", "Firebase", "UPI Integration", "fl_charts", "Lottie", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
@@ -153,15 +153,15 @@ const educationEntries: EducationEvent[] = [
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
     grade: "3.82/4.0",
-    startDate: new Date(Date.UTC(2022, 7, 1)), 
-    endDate: new Date(Date.UTC(2024, 4, 1)),   
+    startDate: new Date(Date.UTC(2022, 7, 1)),
+    endDate: new Date(Date.UTC(2024, 4, 1)),
     location: "Fort Wayne, IN, USA",
     courses: [
-      "Advanced Web Applications", 
-      "Database Systems", 
-      "Algorithm Design & Analysis", 
-      "Artificial Intelligence", 
-      "Machine Learning", 
+      "Advanced Web Applications",
+      "Database Systems",
+      "Algorithm Design & Analysis",
+      "Artificial Intelligence",
+      "Machine Learning",
       "Software Engineering"
     ],
     media: [
@@ -178,8 +178,8 @@ const educationEntries: EducationEvent[] = [
     degree: "Bachelor of Engineering (BE)",
     fieldOfStudy: "Computer Science",
     grade: "8.9/10 (Distinction)",
-    startDate: new Date(Date.UTC(2018, 7, 1)), 
-    endDate: new Date(Date.UTC(2022, 6, 1)),   
+    startDate: new Date(Date.UTC(2018, 7, 1)),
+    endDate: new Date(Date.UTC(2022, 6, 1)),
     location: "Bengaluru, KA, India",
     courses: [
       "Object-Oriented Programming",
@@ -200,8 +200,8 @@ const volunteeringEntries: VolunteeringEvent[] = [
     organization: "Tech for Tomorrow Foundation",
     role: "Volunteer Web Developer",
     cause: "Tech Education Equity",
-    startDate: new Date(Date.UTC(2023, 0, 1)), 
-    endDate: new Date(Date.UTC(2023, 4, 1)),   
+    startDate: new Date(Date.UTC(2023, 0, 1)),
+    endDate: new Date(Date.UTC(2023, 4, 1)),
     location: "Remote",
     description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
 - Developed responsive UI components using React and Tailwind CSS based on Figma designs.
@@ -218,8 +218,8 @@ const organizationEntries: OrganizationEvent[] = [
     iconName: "Users",
     name: "CS @ PFW (Computer Science Club)",
     position: "Vice President",
-    startDate: new Date(Date.UTC(2023, 7, 1)), 
-    endDate: new Date(Date.UTC(2024, 4, 1)),   
+    startDate: new Date(Date.UTC(2023, 7, 1)),
+    endDate: new Date(Date.UTC(2024, 4, 1)),
     location: "Purdue University Fort Wayne",
     description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
 - Organized and led weekly club meetings, workshops, and guest speaker events.
@@ -240,7 +240,7 @@ export const timelineEvents: TimelineEvent[] = [
   const endDateB = b.endDate === null ? Infinity : (b.endDate as Date).getTime();
 
   if (endDateA !== endDateB) {
-    return endDateB - endDateA; 
+    return endDateB - endDateA;
   }
   return (b.startDate as Date).getTime() - (a.startDate as Date).getTime();
 });
@@ -267,7 +267,7 @@ export const navLinks: NavLink[] = [
 
 export interface TechStackItem {
   name: string;
-  Icon?: LucideIcon | string; 
+  Icon?: LucideIcon | string;
   color?: string;
 }
 

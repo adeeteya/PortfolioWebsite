@@ -1,10 +1,10 @@
 
 "use client";
 
-import type { TimelineEvent, EducationEvent, VolunteeringEvent, OrganizationEvent } from "@/lib/data";
+import type { TimelineEvent, EducationEvent, VolunteeringEvent, OrganizationEvent, ExperienceEvent } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { TimelineItem } from "@/components/timeline/timeline-item";
+import { ExperienceItem } from "@/components/timeline/experience-item";
 import { EducationItem } from "@/components/timeline/education-item";
 import { VolunteeringItem } from "@/components/timeline/volunteering-item";
 import { OrganizationItem } from "@/components/timeline/organization-item";
@@ -44,7 +44,8 @@ export function TimelineEventSection({
             if (item.category === "Organization") {
               return <OrganizationItem key={item.id} item={item as OrganizationEvent} isLeft={isLeft} />;
             }
-            return <TimelineItem key={item.id} item={item} isLeft={isLeft} />;
+            // Default to ExperienceItem for ExperienceEvent
+            return <ExperienceItem key={item.id} item={item as ExperienceEvent} isLeft={isLeft} />;
           })}
         </div>
       </div>

@@ -38,7 +38,14 @@ export function TimelineEventSection({
           {title} <span className="text-primary">{titleHighlight}</span>
         </h2>
         <div className="relative wrap overflow-hidden">
-          <div className="border-2-2 absolute border-opacity-20 border-primary/50 h-full border" style={{ left: '50%' }}></div>
+          {/* Animated Vertical Line */}
+          <div
+            className={cn(
+              "absolute top-0 bottom-0 w-[2px] bg-primary/40 origin-top transition-transform duration-1000 ease-out",
+              isVisible ? "scale-y-100" : "scale-y-0"
+            )}
+            style={{ left: '50%', transform: 'translateX(-50%)' }}
+          />
           {events.map((item, index) => {
             const isLeft = index % 2 !== 0;
             if (isEducationEvent(item)) {
@@ -61,3 +68,4 @@ export function TimelineEventSection({
     </section>
   );
 }
+

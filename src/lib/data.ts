@@ -5,7 +5,6 @@ import { FileText } from 'lucide-react';
 // Base interface for common properties
 export interface TimelineEventBase {
   id: string;
-  heading: string; // For Experience: Company Name; For Org/Vol: Org Name
   startDate: Date;
   endDate?: Date | null;
   location?: string;
@@ -24,19 +23,16 @@ export interface Media {
 export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
   iconName: "Briefcase";
+  heading: string; // Company Name
   subheading: string; // Role or Title
   skills?: string[];
   description?: string;
 }
 
-export interface EducationEvent {
-  id: string;
-  school: string; // Institution Name
-  startDate: Date;
-  endDate?: Date | null;
-  location?: string;
+export interface EducationEvent extends TimelineEventBase {
   category: "Education";
   iconName: "GraduationCap";
+  school: string; // Institution Name
   degree: string; 
   fieldOfStudy: string; 
   grade?: string; 
@@ -47,6 +43,7 @@ export interface EducationEvent {
 export interface OrganizationEvent extends TimelineEventBase {
   category: "Organization";
   iconName: "Users";
+  heading: string; // Org Name
   subheading: string; // Role or Title
   skills?: string[];
   description?: string;
@@ -55,7 +52,9 @@ export interface OrganizationEvent extends TimelineEventBase {
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
-  subheading: string; // Role or Activity
+  organization: string; // Organization Name
+  role: string; // Role or Activity
+  cause?: string; // Cause or Mission
   description?: string;
 }
 
@@ -199,8 +198,9 @@ const volunteeringEntries: VolunteeringEvent[] = [
     id: "vol1",
     category: "Volunteering",
     iconName: "Heart",
-    heading: "Tech for Tomorrow Foundation",
-    subheading: "Volunteer Web Developer",
+    organization: "Tech for Tomorrow Foundation",
+    role: "Volunteer Web Developer",
+    cause: "Tech Education Equity",
     startDate: new Date(Date.UTC(2023, 0, 1)), 
     endDate: new Date(Date.UTC(2023, 4, 1)),   
     location: "Remote",

@@ -5,9 +5,10 @@ import type { VolunteeringEvent } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { MapPin, Heart } from "lucide-react";
+import { MapPin, Heart, Tag } from "lucide-react";
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
@@ -17,7 +18,7 @@ interface VolunteeringItemProps {
   isLeft: boolean;
 }
 
-const MAX_DESCRIPTION_LENGTH = 500;
+const MAX_DESCRIPTION_LENGTH = 150; // Adjusted for potentially showing cause
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
@@ -71,17 +72,23 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
             isLeft ? (isItemVisible ? "translate-x-0" : "-translate-x-10") : (isItemVisible ? "translate-x-0" : "translate-x-10")
           )}>
             <CardHeader className="p-0 mb-2">
-              <CardTitle className="font-headline text-xl text-primary">{item.heading}</CardTitle>
+              <CardTitle className="font-headline text-xl text-primary">{item.organization}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
-              <h3 className="font-semibold text-md mb-1">{item.subheading}</h3>
+              <h3 className="font-semibold text-md mb-1">{item.role}</h3>
               <p className="text-sm text-muted-foreground mb-1">
                 {clientFormattedDate || datePlaceholder}
               </p>
               {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mb-2">
+                <div className="flex items-center text-xs text-muted-foreground mb-1">
                   <MapPin className="mr-1 h-3 w-3" />
                   {item.location}
+                </div>
+              )}
+              {item.cause && (
+                <div className="flex items-center text-xs text-muted-foreground mb-2">
+                  <Tag className="mr-1 h-3 w-3" />
+                  Cause: {item.cause}
                 </div>
               )}
               {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
@@ -91,9 +98,9 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
-          <DialogTitle className="font-headline text-2xl text-primary">{item.heading}</DialogTitle>
-          <div className="text-left">
-            <p className="text-lg font-semibold text-foreground">{item.subheading}</p>
+          <DialogTitle className="font-headline text-2xl text-primary">{item.organization}</DialogTitle>
+          <div className="text-left mt-1">
+            <p className="text-lg font-semibold text-foreground">{item.role}</p>
             <p className="text-sm text-muted-foreground">
                {clientFormattedDate || 'Loading date...'}
             </p>
@@ -101,6 +108,12 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
                 <div className="flex items-center text-xs text-muted-foreground mt-1">
                   <MapPin className="mr-1 h-3 w-3" />
                   {item.location}
+                </div>
+              )}
+            {item.cause && (
+                <div className="flex items-center text-xs text-muted-foreground mt-1">
+                  <Tag className="mr-1 h-3 w-3" />
+                  Cause: {item.cause}
                 </div>
               )}
           </div>
@@ -124,3 +137,4 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
+

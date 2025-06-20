@@ -8,7 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { GraduationCap, MapPin } from "lucide-react";
+import { GraduationCap, MapPin, Award } from "lucide-react";
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
@@ -75,14 +75,20 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
               <CardTitle className="font-headline text-xl text-primary">{item.heading}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
-              <h3 className="font-semibold text-md mb-1">{item.subheading}</h3>
+              <h3 className="font-semibold text-md mb-1">{item.degree}, {item.fieldOfStudy}</h3>
               <p className="text-sm text-muted-foreground mb-1">
                 {clientFormattedDate || datePlaceholder}
               </p>
               {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mb-2">
+                <div className="flex items-center text-xs text-muted-foreground mb-1">
                   <MapPin className="mr-1 h-3 w-3" />
                   {item.location}
+                </div>
+              )}
+              {item.grade && (
+                <div className="flex items-center text-xs text-muted-foreground mb-2">
+                  <Award className="mr-1 h-3 w-3" />
+                  Grade: {item.grade}
                 </div>
               )}
               {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
@@ -93,9 +99,10 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary">{item.heading}</DialogTitle>
-          <div className="text-left">
-            <p className="text-lg font-semibold text-foreground">{item.subheading}</p>
-            <p className="text-sm text-muted-foreground">
+          <div className="text-left mt-1">
+            <p className="text-lg font-semibold text-foreground">{item.degree}</p>
+            <p className="text-md text-foreground/90">{item.fieldOfStudy}</p>
+            <p className="text-sm text-muted-foreground mt-1">
                {clientFormattedDate || 'Loading date...'}
             </p>
             {item.location && (
@@ -104,15 +111,31 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
                   {item.location}
                 </div>
               )}
+             {item.grade && (
+                <div className="flex items-center text-xs text-muted-foreground mt-1">
+                  <Award className="mr-1 h-3 w-3" />
+                  Grade: {item.grade}
+                </div>
+              )}
           </div>
         </DialogHeader>
         
         <div className="flex-grow min-h-0 mt-4">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
+              {item.skills && item.skills.length > 0 && (
+                <div className="mb-4">
+                  <h4 className="font-semibold text-md mb-2 text-foreground">Relevant Coursework/Skills</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {item.skills.map((skill) => (
+                      <Badge key={skill} variant="secondary">{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
               {item.description && (
                 <div>
-                  <h4 className="font-semibold text-md mb-2 text-foreground">Details</h4>
+                  <h4 className="font-semibold text-md mb-2 text-foreground">Details/Projects</h4>
                    <p className="text-sm whitespace-pre-wrap text-foreground/90">
                     {item.description}
                   </p>

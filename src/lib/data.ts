@@ -5,34 +5,39 @@ import { FileText } from 'lucide-react';
 // Base interface for common properties
 export interface TimelineEventBase {
   id: string;
-  heading: string;
-  subheading: string;
+  heading: string; // For Experience: Company Name; For Education: Institution Name; For Org/Vol: Org Name
   startDate: Date;
   endDate?: Date | null;
   location?: string;
-  skills?: string[];
-  description?: string;
+  skills?: string[]; // For Experience: Tech skills; For Education: Relevant Coursework; For Org/Vol: Skills gained/used
+  description?: string; // General description, bullet points, achievements
 }
 
 // Specific event types
 export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
   iconName: "Briefcase";
+  subheading: string; // Role or Title
 }
 
 export interface EducationEvent extends TimelineEventBase {
   category: "Education";
   iconName: "GraduationCap";
+  degree: string; // e.g., "Master of Science (MS)"
+  fieldOfStudy: string; // e.g., "Computer Science"
+  grade?: string; // e.g., "3.82/4.0" or "8.9/10"
 }
 
 export interface OrganizationEvent extends TimelineEventBase {
   category: "Organization";
   iconName: "Users";
+  subheading: string; // Role or Title
 }
 
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
+  subheading: string; // Role or Activity
 }
 
 // Union type for all possible timeline events
@@ -128,13 +133,14 @@ const educationEntries: EducationEvent[] = [
     category: "Education",
     iconName: "GraduationCap",
     heading: "Purdue University Fort Wayne",
-    subheading: "Master of Science (MS), Computer Science",
+    degree: "Master of Science (MS)",
+    fieldOfStudy: "Computer Science",
+    grade: "3.82/4.0",
     startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2024, 4, 1)),   // May
     location: "Fort Wayne, IN, USA",
     skills: ["Data Structures", "Algorithms", "Machine Learning", "Web Development", "Artificial Intelligence", "Advanced Databases", "Software Engineering"],
-    description: `Grade: 3.82/4.0
-Relevant Coursework: Advanced Web Applications, Database Systems, Algorithm Design & Analysis, Artificial Intelligence & Machine Learning, Software Engineering.
+    description: `Relevant Coursework: Advanced Web Applications, Database Systems, Algorithm Design & Analysis, Artificial Intelligence & Machine Learning, Software Engineering.
 Key Projects:
 - Developed a comprehensive e-commerce platform using Next.js, Stripe, and Supabase.
 - Created a real-time collaborative task management application with Flutter and Firebase.
@@ -146,13 +152,14 @@ Key Projects:
     category: "Education",
     iconName: "GraduationCap",
     heading: "Visvesvaraya Technological University",
-    subheading: "Bachelor of Engineering (BE), Computer Science",
+    degree: "Bachelor of Engineering (BE)",
+    fieldOfStudy: "Computer Science",
+    grade: "8.9/10 (Distinction)",
     startDate: new Date(Date.UTC(2018, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2022, 6, 1)),   // Jul
     location: "Bengaluru, KA, India",
     skills: ["C++", "Java", "Python", "SQL", "Operating Systems", "Computer Networks", "Software Design"],
-    description: `Grade: 8.9/10 (Distinction)
-Relevant Coursework: Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks.
+    description: `Relevant Coursework: Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks.
 Final Year Project: Designed and implemented a "Smart Traffic Management System" using IoT and image processing.
     `,
   },
@@ -202,7 +209,22 @@ export const timelineEvents: TimelineEvent[] = [
   ...educationEntries,
   ...volunteeringEntries,
   ...organizationEntries,
-].sort((a, b) => b.startDate.getTime() - a.startDate.getTime());
+].sort((a, b) => {
+  // Primary sort: endDate (nulls first, meaning "Present" comes before finished events)
+  if (a.endDate === null && b.endDate !== null) return -1;
+  if (a.endDate !== null && b.endDate === null) return 1;
+  if (a.endDate === null && b.endDate === null) {
+    // If both are "Present", sort by startDate descending
+    return b.startDate.getTime() - a.startDate.getTime();
+  }
+  // If both have endDates, sort by endDate descending
+  if (a.endDate && b.endDate) {
+    const endDateComparison = b.endDate.getTime() - a.endDate.getTime();
+    if (endDateComparison !== 0) return endDateComparison;
+  }
+  // Secondary sort: startDate descending (if endDates are the same or one/both are null and sorted as such)
+  return b.startDate.getTime() - a.startDate.getTime();
+});
 
 
 export const socialLinks = {
@@ -226,7 +248,7 @@ export const navLinks: NavLink[] = [
 
 export interface TechStackItem {
   name: string;
-  Icon?: LucideIcon | string; // Allow string for simple-icons slug or LucideIcon component
+  Icon?: LucideIcon | string; 
   color?: string;
 }
 

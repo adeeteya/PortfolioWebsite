@@ -117,7 +117,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
         <div className={cn(
             "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
             "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
-            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-2", // Desktop: Icon centered on the main bar
+            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
             isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
           )}
         >

@@ -31,6 +31,7 @@ export interface EducationEvent {
   degree: string; // e.g., "Master of Science (MS)"
   fieldOfStudy: string; // e.g., "Computer Science"
   grade?: string; // e.g., "3.82/4.0" or "8.9/10"
+  courses?: string[];
 }
 
 export interface OrganizationEvent extends TimelineEventBase {
@@ -148,6 +149,14 @@ const educationEntries: EducationEvent[] = [
     startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2024, 4, 1)),   // May
     location: "Fort Wayne, IN, USA",
+    courses: [
+      "Advanced Web Applications", 
+      "Database Systems", 
+      "Algorithm Design & Analysis", 
+      "Artificial Intelligence", 
+      "Machine Learning", 
+      "Software Engineering"
+    ],
   },
   {
     id: "edu2",
@@ -160,6 +169,14 @@ const educationEntries: EducationEvent[] = [
     startDate: new Date(Date.UTC(2018, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2022, 6, 1)),   // Jul
     location: "Bengaluru, KA, India",
+    courses: [
+      "Object-Oriented Programming",
+      "Data Structures & Algorithms",
+      "Database Management Systems",
+      "Operating Systems",
+      "Computer Networks",
+      "Compiler Design"
+    ],
   },
 ];
 

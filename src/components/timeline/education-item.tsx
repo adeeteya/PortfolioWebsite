@@ -5,6 +5,7 @@ import type { EducationEvent } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { GraduationCap, MapPin, Award } from "lucide-react";
@@ -112,7 +113,16 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
         <div className="flex-grow min-h-0 mt-4">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
-              {/* Content removed as per request */}
+              {item.courses && item.courses.length > 0 && (
+                <div className="mb-4">
+                  <h4 className="font-semibold text-md mb-2 text-foreground">Relevant Coursework</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {item.courses.map((course) => (
+                      <Badge key={course} variant="secondary">{course}</Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </ScrollArea>
         </div>

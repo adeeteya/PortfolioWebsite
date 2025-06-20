@@ -16,7 +16,7 @@ export default function HomePage() {
         <TimelineEventSection 
           id="timeline" 
           title="My" 
-          titleHighlight="Timeline" 
+          titleHighlight="Journey" 
           events={timelineEvents} 
         />
       </main>

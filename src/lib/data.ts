@@ -56,7 +56,6 @@ export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
   subheading: string; // Role or Activity
-  skills?: string[];
   description?: string;
 }
 
@@ -205,7 +204,6 @@ const volunteeringEntries: VolunteeringEvent[] = [
     startDate: new Date(Date.UTC(2023, 0, 1)), 
     endDate: new Date(Date.UTC(2023, 4, 1)),   
     location: "Remote",
-    skills: ["React", "Next.js", "Tailwind CSS", "Contentful", "Accessibility (A11y)"],
     description: `Contributed to the development of a new website for a non-profit organization focused on providing tech education to underserved communities.
 - Developed responsive UI components using React and Tailwind CSS based on Figma designs.
 - Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
@@ -240,13 +238,13 @@ export const timelineEvents: TimelineEvent[] = [
   ...volunteeringEntries,
   ...organizationEntries,
 ].sort((a, b) => {
-  const endDateA = a.endDate === null ? Infinity : a.endDate.getTime();
-  const endDateB = b.endDate === null ? Infinity : b.endDate.getTime();
+  const endDateA = a.endDate === null ? Infinity : (a.endDate as Date).getTime();
+  const endDateB = b.endDate === null ? Infinity : (b.endDate as Date).getTime();
 
   if (endDateA !== endDateB) {
     return endDateB - endDateA; 
   }
-  return b.startDate.getTime() - a.startDate.getTime();
+  return (b.startDate as Date).getTime() - (a.startDate as Date).getTime();
 });
 
 

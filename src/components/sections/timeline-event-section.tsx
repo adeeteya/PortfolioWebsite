@@ -1,11 +1,12 @@
 
 "use client";
 
-import type { TimelineEvent, EducationEvent } from "@/lib/data";
+import type { TimelineEvent, EducationEvent, VolunteeringEvent } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { TimelineItem } from "@/components/timeline/timeline-item";
 import { EducationItem } from "@/components/timeline/education-item";
+import { VolunteeringItem } from "@/components/timeline/volunteering-item";
 
 
 interface TimelineEventSectionProps {
@@ -32,10 +33,14 @@ export function TimelineEventSection({
         <div className="relative wrap overflow-hidden">
           <div className="border-2-2 absolute border-opacity-20 border-primary/50 h-full border" style={{ left: '50%' }}></div>
           {events.map((item, index) => {
+            const isLeft = index % 2 !== 0;
             if (item.category === "Education") {
-              return <EducationItem key={item.id} item={item as EducationEvent} isLeft={index % 2 !== 0} />;
+              return <EducationItem key={item.id} item={item as EducationEvent} isLeft={isLeft} />;
             }
-            return <TimelineItem key={item.id} item={item} isLeft={index % 2 !== 0} />;
+            if (item.category === "Volunteering") {
+              return <VolunteeringItem key={item.id} item={item as VolunteeringEvent} isLeft={isLeft} />;
+            }
+            return <TimelineItem key={item.id} item={item} isLeft={isLeft} />;
           })}
         </div>
       </div>

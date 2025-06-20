@@ -66,7 +66,7 @@ export function isOrganizationEvent(event: TimelineEvent): event is Organization
 }
 
 export function isVolunteeringEvent(event: TimelineEvent): event is VolunteeringEvent {
-  return 'organization' in event && 'role' in event && 'cause' in event; // 'cause' helps differentiate further if needed
+  return 'organization' in event && 'role' in event && 'cause' in event; 
 }
 
 
@@ -353,7 +353,7 @@ Reporting & Analytics
 ];
 
 
-export const timelineEvents: TimelineEvent[] = [
+export const journeyEvents: TimelineEvent[] = [
   ...experienceEntries,
   ...educationEntries,
   ...volunteeringEntries,

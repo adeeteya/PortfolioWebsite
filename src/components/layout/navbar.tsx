@@ -21,7 +21,7 @@ export function Navbar() {
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
     { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#timeline", label: "Timeline", Icon: Briefcase, isExternal: false },
+    { href: "#journey", label: "Journey", Icon: Briefcase, isExternal: false },
   ], []);
 
   const circumference = 2 * Math.PI * 20; 

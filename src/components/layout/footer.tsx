@@ -126,13 +126,13 @@ export function Footer() {
         <div className="w-full overflow-hidden">
             <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
               <span>Listening to: Run it Up</span>
-              <span className="text-primary">•</span>
+              <span className="text-primary mx-2">•</span>
               <span>Learning: Data Structures & Algorithm</span>
-              <span className="text-primary">•</span>
+              <span className="text-primary mx-2">•</span>
               <span>Playing: Paladins</span>
-              <span className="text-primary">•</span>
+              <span className="text-primary mx-2">•</span>
               <span>Reading: System Design</span>
-              <span className="text-primary">•</span>
+              <span className="text-primary mx-2">•</span>
             </Marquee>
         </div>
 

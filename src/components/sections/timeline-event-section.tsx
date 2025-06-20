@@ -8,7 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { Briefcase, GraduationCap, MapPin, Heart, type LucideIcon } from "lucide-react";
+import { Briefcase, GraduationCap, MapPin, Heart, Users, type LucideIcon } from "lucide-react";
 
 interface TimelineEventSectionProps {
   id: string;
@@ -26,6 +26,7 @@ const iconMap: { [key: string]: LucideIcon } = {
   Briefcase,
   GraduationCap,
   Heart,
+  Users,
 };
 
 const MAX_DESCRIPTION_LENGTH = 500;

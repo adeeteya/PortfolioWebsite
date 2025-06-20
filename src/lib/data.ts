@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, FileText, GraduationCap, MapPin, Heart } from 'lucide-react'; 
+import { Briefcase, FileText, GraduationCap, MapPin, Heart, Users } from 'lucide-react'; 
 import { Badge } from '@/components/ui/badge';
 
 export interface NavLink {
@@ -82,7 +82,7 @@ export interface TimelineEvent {
   location?: string;
   skills?: string[];
   description?: string;
-  iconName?: "Briefcase" | "GraduationCap" | "Heart";
+  iconName?: "Briefcase" | "GraduationCap" | "Heart" | "Users";
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -152,6 +152,21 @@ export const timelineEvents: TimelineEvent[] = [
 - Integrated a headless CMS (Contentful) for easy content management by non-technical staff.
 - Ensured the website met WCAG 2.1 AA accessibility standards.
 - Collaborated with a team of designers and developers in an agile environment.`,
+  },
+  {
+    id: "org1",
+    category: "Organization",
+    heading: "CS @ PFW (Computer Science Club)",
+    subheading: "Vice President",
+    duration: "Aug 2023 - May 2024",
+    iconName: "Users", 
+    location: "Purdue University Fort Wayne",
+    skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
+    description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
+- Organized and led weekly club meetings, workshops, and guest speaker events.
+- Managed club communications, social media presence, and member recruitment efforts.
+- Coordinated with university faculty and external organizations for collaborative events.
+- Mentored junior members and fostered a supportive community for CS students.`,
   },
   {
     id: "exp3",
@@ -271,4 +286,5 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
+
 

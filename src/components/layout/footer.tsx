@@ -123,6 +123,18 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="w-full overflow-hidden">
+            <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
+              <span>Listening to: Run it Up</span>
+              <span className="text-primary">•</span>
+              <span>Learning: Data Structures & Algorithm</span>
+              <span className="text-primary">•</span>
+              <span>Playing: Paladins</span>
+              <span className="text-primary">•</span>
+              <span>Reading: System Design</span>
+            </Marquee>
+        </div>
+
         {/* Copyright & Attribution */}
         <div className="text-center border-t border-border/50 pt-8 mt-12">
           <p className="text-sm text-muted-foreground">
@@ -133,17 +145,6 @@ export function Footer() {
             <img src="/heart_emoji_animation.png" alt="Red Heart" width="20" height="20" className="mx-1" />
             using Next.js & Tailwind CSS.
           </p>
-          <div className="mt-6 w-full overflow-hidden">
-            <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
-              <span>Listening to: Run it Up</span>
-              <span className="text-primary">•</span>
-              <span>Learning: Data Structures & Algorithm</span>
-              <span className="text-primary">•</span>
-              <span>Playing: Paladins</span>
-              <span className="text-primary">•</span>
-              <span>Reading: System Design</span>
-            </Marquee>
-          </div>
         </div>
       </div>
     </footer>

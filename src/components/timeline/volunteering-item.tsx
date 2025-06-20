@@ -72,7 +72,7 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
             isLeft ? (isItemVisible ? "translate-x-0" : "-translate-x-10") : (isItemVisible ? "translate-x-0" : "translate-x-10")
           )}>
             <CardHeader className="p-0 mb-2">
-              <CardTitle className="font-headline text-xl text-primary">{item.organization}</CardTitle>
+              <CardTitle className="font-headline text-xl text-primary dark:text-accent">{item.organization}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <h3 className="font-semibold text-md mb-1">{item.role}</h3>
@@ -98,7 +98,7 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
-          <DialogTitle className="font-headline text-2xl text-primary">{item.organization}</DialogTitle>
+          <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.organization}</DialogTitle>
           <div className="text-left mt-1">
             <p className="text-lg font-semibold text-foreground">{item.role}</p>
             <p className="text-sm text-muted-foreground">
@@ -119,7 +119,7 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
           </div>
         </DialogHeader>
         
-        <div className="flex-grow min-h-0 mt-4">
+        <div className="flex-grow min-h-0 overflow-y-auto">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
               {item.description && (

@@ -72,7 +72,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
             isLeft ? (isItemVisible ? "translate-x-0" : "-translate-x-10") : (isItemVisible ? "translate-x-0" : "translate-x-10")
           )}>
             <CardHeader className="p-0 mb-2">
-              <CardTitle className="font-headline text-xl text-primary">{item.company}</CardTitle>
+              <CardTitle className="font-headline text-xl text-primary dark:text-accent">{item.company}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <h3 className="font-semibold text-md mb-1">{item.title}</h3>
@@ -100,7 +100,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
     </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
-          <DialogTitle className="font-headline text-2xl text-primary">{item.company}</DialogTitle>
+          <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.company}</DialogTitle>
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.title}</p>
             <p className="text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
           </div>
         </DialogHeader>
 
-        <div className="flex-grow min-h-0 mt-4">
+        <div className="flex-grow min-h-0 overflow-y-auto">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
               {item.skills && item.skills.length > 0 && (

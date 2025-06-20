@@ -9,8 +9,6 @@ export interface TimelineEventBase {
   startDate: Date;
   endDate?: Date | null;
   location?: string;
-  skills?: string[]; // For Experience: Tech skills; For Education: Relevant Coursework; For Org/Vol: Skills gained/used
-  description?: string; // General description, bullet points, achievements
 }
 
 // Specific event types
@@ -18,6 +16,8 @@ export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
   iconName: "Briefcase";
   subheading: string; // Role or Title
+  skills?: string[];
+  description?: string;
 }
 
 export interface EducationEvent extends TimelineEventBase {
@@ -32,12 +32,16 @@ export interface OrganizationEvent extends TimelineEventBase {
   category: "Organization";
   iconName: "Users";
   subheading: string; // Role or Title
+  skills?: string[];
+  description?: string;
 }
 
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
   subheading: string; // Role or Activity
+  skills?: string[];
+  description?: string;
 }
 
 // Union type for all possible timeline events
@@ -139,13 +143,6 @@ const educationEntries: EducationEvent[] = [
     startDate: new Date(Date.UTC(2022, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2024, 4, 1)),   // May
     location: "Fort Wayne, IN, USA",
-    skills: ["Data Structures", "Algorithms", "Machine Learning", "Web Development", "Artificial Intelligence", "Advanced Databases", "Software Engineering"],
-    description: `Relevant Coursework: Advanced Web Applications, Database Systems, Algorithm Design & Analysis, Artificial Intelligence & Machine Learning, Software Engineering.
-Key Projects:
-- Developed a comprehensive e-commerce platform using Next.js, Stripe, and Supabase.
-- Created a real-time collaborative task management application with Flutter and Firebase.
-- Built a responsive personal portfolio website (this website!) showcasing projects and skills.
-    `,
   },
   {
     id: "edu2",
@@ -158,10 +155,6 @@ Key Projects:
     startDate: new Date(Date.UTC(2018, 7, 1)), // Aug
     endDate: new Date(Date.UTC(2022, 6, 1)),   // Jul
     location: "Bengaluru, KA, India",
-    skills: ["C++", "Java", "Python", "SQL", "Operating Systems", "Computer Networks", "Software Design"],
-    description: `Relevant Coursework: Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks.
-Final Year Project: Designed and implemented a "Smart Traffic Management System" using IoT and image processing.
-    `,
   },
 ];
 

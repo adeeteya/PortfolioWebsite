@@ -2,10 +2,9 @@
 "use client";
 
 import type { EducationEvent } from "@/lib/data";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { GraduationCap, MapPin, Award } from "lucide-react";
@@ -17,8 +16,6 @@ interface EducationItemProps {
   item: EducationEvent;
   isLeft: boolean;
 }
-
-const MAX_DESCRIPTION_LENGTH = 500;
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
@@ -48,13 +45,6 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
       formatDateRangeForClient(item.startDate as unknown as string, item.endDate as unknown as (string | null | undefined))
     );
   }, [item.startDate, item.endDate]);
-
-  const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
-  const displayDescriptionOnCard = item.description
-    ? isDescriptionLong
-      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}...`
-      : item.description
-    : undefined;
 
   const datePlaceholder = <span className="opacity-0">Placeholder</span>;
 
@@ -91,7 +81,6 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
                   Grade: {item.grade}
                 </div>
               )}
-              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
             </CardContent>
           </Card>
         </DialogTrigger>
@@ -123,24 +112,7 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
         <div className="flex-grow min-h-0 mt-4">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
-              {item.skills && item.skills.length > 0 && (
-                <div className="mb-4">
-                  <h4 className="font-semibold text-md mb-2 text-foreground">Relevant Coursework/Skills</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {item.skills.map((skill) => (
-                      <Badge key={skill} variant="secondary">{skill}</Badge>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {item.description && (
-                <div>
-                  <h4 className="font-semibold text-md mb-2 text-foreground">Details/Projects</h4>
-                   <p className="text-sm whitespace-pre-wrap text-foreground/90">
-                    {item.description}
-                  </p>
-                </div>
-              )}
+              {/* Content removed as per request */}
             </div>
           </ScrollArea>
         </div>

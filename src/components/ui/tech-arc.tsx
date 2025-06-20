@@ -18,7 +18,7 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 };
 
 export function TechArc() {
-  const orbitRadius = 100;
+  const orbitRadius = 160;
   const iconSize = "size-8";
 
   return (
@@ -30,7 +30,7 @@ export function TechArc() {
         return (
           <OrbitingCircles
             key={tech.name}
-            className={`${iconSize}`}
+            className={`${iconSize} border-none bg-transparent`}
             duration={30}
             delay={i * (30 / techStack.length)}
             radius={orbitRadius}

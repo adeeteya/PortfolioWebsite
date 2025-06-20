@@ -42,12 +42,13 @@ export function TimelineEventSection({
           <div
             className={cn(
               "absolute top-0 bottom-0 w-[2px] bg-primary/40 origin-top transition-transform duration-1000 ease-out",
+              "left-3 transform-none", // Mobile: aligned left
+              "md:left-1/2 md:-translate-x-1/2", // Desktop: centered
               isVisible ? "scale-y-100" : "scale-y-0"
             )}
-            style={{ left: '50%', transform: 'translateX(-50%)' }}
           />
           {events.map((item, index) => {
-            const isLeft = index % 2 !== 0;
+            const isLeft = index % 2 !== 0; // For desktop staggering
             if (isEducationEvent(item)) {
               return <EducationItem key={item.id} item={item} isLeft={isLeft} />;
             }
@@ -68,4 +69,3 @@ export function TimelineEventSection({
     </section>
   );
 }
-

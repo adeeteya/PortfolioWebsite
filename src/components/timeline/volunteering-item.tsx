@@ -5,7 +5,6 @@ import type { VolunteeringEvent } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { MapPin, Heart, Tag } from "lucide-react";
@@ -18,7 +17,7 @@ interface VolunteeringItemProps {
   isLeft: boolean;
 }
 
-const MAX_DESCRIPTION_LENGTH = 150; // Adjusted for potentially showing cause
+const MAX_DESCRIPTION_LENGTH = 150; 
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
@@ -58,43 +57,102 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
 
   const datePlaceholder = <span className="opacity-0">Placeholder</span>;
 
+  const cardContent = (
+    <>
+      <CardHeader className="p-0 mb-2">
+        <CardTitle className="font-headline text-xl text-primary dark:text-accent">{item.organization}</CardTitle>
+      </CardHeader>
+      <CardContent className="p-0">
+        <h3 className="font-semibold text-md mb-1">{item.role}</h3>
+        <p className="text-sm text-muted-foreground mb-1">
+          {clientFormattedDate || datePlaceholder}
+        </p>
+        {item.location && (
+          <div className="flex items-center text-xs text-muted-foreground mb-1">
+            <MapPin className="mr-1 h-3 w-3" />
+            {item.location}
+          </div>
+        )}
+        {item.cause && (
+          <div className="flex items-center text-xs text-muted-foreground mb-2">
+            <Tag className="mr-1 h-3 w-3" />
+            Cause: {item.cause}
+          </div>
+        )}
+        {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
+      </CardContent>
+    </>
+  );
+  
   return (
     <Dialog>
-      <div ref={itemRef} className={cn("mb-8 flex justify-between items-center w-full", isLeft ? "flex-row-reverse" : "")}>
-        <div className="order-1 w-5/12"></div>
-        <div className={cn("z-20 flex items-center order-1 bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500", isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0")}>
+      <div
+        ref={itemRef}
+        className={cn(
+          "mb-8 flex w-full relative items-start",
+          "md:justify-between" 
+        )}
+      >
+        {/* Desktop Left Slot (Card or Spacer) */}
+        <div
+          className={cn(
+            "hidden md:block w-[calc(50%-40px)] shrink-0",
+            isLeft ? "order-1" : "order-3"
+          )}
+        >
+          {isLeft && (
+            <DialogTrigger asChild>
+              <Card className={cn(
+                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+                isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:-translate-x-10"
+              )}>
+                {cardContent}
+              </Card>
+            </DialogTrigger>
+          )}
+        </div>
+
+        {/* Icon - Absolutely Positioned */}
+        <div className={cn(
+            "absolute z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
+            "-left-3 top-2", // Mobile position
+            "md:left-1/2 md:-translate-x-1/2 md:top-2", // Desktop position
+            isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
+          )}
+        >
           <Heart className="mx-auto font-semibold text-lg text-primary-foreground w-6 h-6" />
         </div>
-        <DialogTrigger asChild>
-          <Card className={cn(
-            "order-1 rounded-lg shadow-xl w-5/12 px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
-            isItemVisible ? "opacity-100" : "opacity-0",
-            isLeft ? (isItemVisible ? "translate-x-0" : "-translate-x-10") : (isItemVisible ? "translate-x-0" : "translate-x-10")
-          )}>
-            <CardHeader className="p-0 mb-2">
-              <CardTitle className="font-headline text-xl text-primary dark:text-accent">{item.organization}</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <h3 className="font-semibold text-md mb-1">{item.role}</h3>
-              <p className="text-sm text-muted-foreground mb-1">
-                {clientFormattedDate || datePlaceholder}
-              </p>
-              {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mb-1">
-                  <MapPin className="mr-1 h-3 w-3" />
-                  {item.location}
-                </div>
-              )}
-              {item.cause && (
-                <div className="flex items-center text-xs text-muted-foreground mb-2">
-                  <Tag className="mr-1 h-3 w-3" />
-                  Cause: {item.cause}
-                </div>
-              )}
-              {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
-            </CardContent>
-          </Card>
-        </DialogTrigger>
+        
+        {/* Desktop Right Slot (Card or Spacer) */}
+        <div
+          className={cn(
+            "hidden md:block w-[calc(50%-40px)] shrink-0",
+            !isLeft ? "order-3" : "order-1" 
+          )}
+        >
+          {!isLeft && (
+            <DialogTrigger asChild>
+              <Card className={cn(
+                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+                isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:translate-x-10"
+              )}>
+                {cardContent}
+              </Card>
+            </DialogTrigger>
+          )}
+        </div>
+
+        {/* Mobile Card Slot (always on the right of the icon) */}
+        <div className="order-1 grow ml-14 md:hidden">
+          <DialogTrigger asChild>
+            <Card className={cn(
+              "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+              isItemVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+            )}>
+              {cardContent}
+            </Card>
+          </DialogTrigger>
+        </div>
     </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
@@ -137,4 +195,3 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
-

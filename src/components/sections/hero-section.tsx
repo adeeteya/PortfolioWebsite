@@ -12,6 +12,7 @@ import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { SplashCursor } from "@/components/ui/splash-cursor";
+import { TechArc } from "@/components/ui/tech-arc";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -89,7 +90,7 @@ export function HeroSection() {
                 className="relative object-cover rounded-full z-10 w-full h-full select-none" 
                 data-ai-hint="developer portrait"
               />
-              {/* TechArc component removed from here */}
+              <TechArc />
             </div>
           </div>
         </div>

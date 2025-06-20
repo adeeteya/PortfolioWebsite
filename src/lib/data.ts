@@ -5,7 +5,7 @@ import { FileText } from 'lucide-react';
 // Base interface for common properties
 export interface TimelineEventBase {
   id: string;
-  heading: string; // For Experience: Company Name; For Education: Institution Name; For Org/Vol: Org Name
+  heading: string; // For Experience: Company Name; For Org/Vol: Org Name
   startDate: Date;
   endDate?: Date | null;
   location?: string;
@@ -20,7 +20,12 @@ export interface ExperienceEvent extends TimelineEventBase {
   description?: string;
 }
 
-export interface EducationEvent extends TimelineEventBase {
+export interface EducationEvent {
+  id: string;
+  school: string; // Institution Name
+  startDate: Date;
+  endDate?: Date | null;
+  location?: string;
   category: "Education";
   iconName: "GraduationCap";
   degree: string; // e.g., "Master of Science (MS)"
@@ -136,7 +141,7 @@ const educationEntries: EducationEvent[] = [
     id: "edu1",
     category: "Education",
     iconName: "GraduationCap",
-    heading: "Purdue University Fort Wayne",
+    school: "Purdue University Fort Wayne",
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
     grade: "3.82/4.0",
@@ -148,7 +153,7 @@ const educationEntries: EducationEvent[] = [
     id: "edu2",
     category: "Education",
     iconName: "GraduationCap",
-    heading: "Visvesvaraya Technological University",
+    school: "Visvesvaraya Technological University",
     degree: "Bachelor of Engineering (BE)",
     fieldOfStudy: "Computer Science",
     grade: "8.9/10 (Distinction)",

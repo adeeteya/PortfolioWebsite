@@ -2,76 +2,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { FileText } from 'lucide-react';
 
-export interface NavLink {
-  href: string;
-  label: string;
-}
-
-export const navLinks: NavLink[] = [
-  { href: "#hero", label: "Home" },
-  { href: "#projects", label: "Projects" },
-  { href: "#timeline", label: "Timeline" },
-];
-
-export interface TechStackItem {
-  name: string;
-  Icon?: LucideIcon | string;
-  color?: string;
-}
-
-export const techStack: TechStackItem[] = [
-  { name: "Flutter", Icon: "flutter", color: "#02569B" },
-  { name: "React", Icon: "react", color: "#61DAFB" },
-  { name: "Spring", Icon: "spring", color: "#6DB33F" },
-  { name: "Python", Icon: "python", color: "#3776AB" },
-  { name: "C++", Icon: "cplusplus", color: "#00599C" },
-  { name: "GitHub", Icon: "github" },
-  { name: "Firebase", Icon: "firebase", color: "#DD2C00" },
-  { name: "Node.js", Icon: "nodedotjs", color: "#5FA04E" },
-];
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  technologies: string[];
-  imageUrl: string;
-  liveUrl?: string;
-  repoUrl?: string;
-  videoUrl?: string;
-}
-
-export const projects: Project[] = [
-  {
-    id: "project1",
-    title: "E-commerce Platform",
-    description: "A full-featured e-commerce platform with Next.js and Stripe integration.",
-    technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
-    imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project1+Recording",
-    liveUrl: "#",
-    repoUrl: "#",
-  },
-  {
-    id: "project2",
-    title: "Task Management App",
-    description: "A collaborative task management app built with Flutter and Firebase.",
-    technologies: ["Flutter", "Firebase", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project2+Recording",
-    liveUrl: "#",
-  },
-  {
-    id: "project3",
-    title: "AI Powered Chatbot",
-    description: "Customer support chatbot using Python and NLP techniques.",
-    technologies: ["Python", "Flask", "NLTK", "Docker"],
-    imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project3+Recording",
-    repoUrl: "#",
-  },
-];
-
 // Base interface for common properties
 export interface TimelineEventBase {
   id: string;
@@ -115,7 +45,7 @@ const experienceEntries: ExperienceEvent[] = [
     iconName: "Briefcase",
     heading: "Epic Plays",
     subheading: "Software Engineer",
-    startDate: new Date(Date.UTC(2024, 5, 1)), // June is month 5 (0-indexed for Date.UTC)
+    startDate: new Date(Date.UTC(2024, 6, 1)), // July is month 6 (0-indexed for Date.UTC)
     endDate: null, // Present
     location: "Remote (USA)",
     skills: ["Flutter", "Dart", "Firebase", "Clean Architecture", "Stripe", "RevenueCat", "Google Maps API", "Agile", "JIRA"],
@@ -272,9 +202,7 @@ export const timelineEvents: TimelineEvent[] = [
   ...educationEntries,
   ...volunteeringEntries,
   ...organizationEntries,
-  // You can re-order the spread of these arrays to change the default grouping in the timeline.
-  // For a strict chronological order, you might sort this combined array by startDate.
-];
+].sort((a, b) => b.startDate.getTime() - a.startDate.getTime());
 
 
 export const socialLinks = {
@@ -284,6 +212,77 @@ export const socialLinks = {
   phone: "tel:+12603872299",
   resume: "/Aditya-Resume.pdf",
 };
+
+export interface NavLink {
+  href: string;
+  label: string;
+}
+
+export const navLinks: NavLink[] = [
+  { href: "#hero", label: "Home" },
+  { href: "#projects", label: "Projects" },
+  { href: "#timeline", label: "Timeline" },
+];
+
+export interface TechStackItem {
+  name: string;
+  Icon?: LucideIcon | string; // Allow string for simple-icons slug or LucideIcon component
+  color?: string;
+}
+
+export const techStack: TechStackItem[] = [
+  { name: "Flutter", Icon: "flutter", color: "#02569B" },
+  { name: "React", Icon: "react", color: "#61DAFB" },
+  { name: "Spring", Icon: "spring", color: "#6DB33F" },
+  { name: "Python", Icon: "python", color: "#3776AB" },
+  { name: "C++", Icon: "cplusplus", color: "#00599C" },
+  { name: "GitHub", Icon: "github" },
+  { name: "Firebase", Icon: "firebase", color: "#DD2C00" },
+  { name: "Node.js", Icon: "nodedotjs", color: "#5FA04E" },
+];
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  technologies: string[];
+  imageUrl: string;
+  liveUrl?: string;
+  repoUrl?: string;
+  videoUrl?: string;
+}
+
+export const projects: Project[] = [
+  {
+    id: "project1",
+    title: "E-commerce Platform",
+    description: "A full-featured e-commerce platform with Next.js and Stripe integration.",
+    technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoUrl: "https://placehold.co/270x480.png?text=Project1+Recording",
+    liveUrl: "#",
+    repoUrl: "#",
+  },
+  {
+    id: "project2",
+    title: "Task Management App",
+    description: "A collaborative task management app built with Flutter and Firebase.",
+    technologies: ["Flutter", "Firebase", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoUrl: "https://placehold.co/270x480.png?text=Project2+Recording",
+    liveUrl: "#",
+  },
+  {
+    id: "project3",
+    title: "AI Powered Chatbot",
+    description: "Customer support chatbot using Python and NLP techniques.",
+    technologies: ["Python", "Flask", "NLTK", "Docker"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoUrl: "https://placehold.co/270x480.png?text=Project3+Recording",
+    repoUrl: "#",
+  },
+];
+
 
 export interface ExternalLinkInfo {
   name: string;
@@ -335,3 +334,4 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
+

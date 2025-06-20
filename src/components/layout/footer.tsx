@@ -125,7 +125,7 @@ export function Footer() {
         {/* Copyright & Attribution */}
         <div className="text-center border-t border-border/50 pt-8 mt-12">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Aditya. All rights reserved.
+            &copy; {new Date().getFullYear()} Aditya. Thanks for stopping by :)
           </p>
           <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center">
             Developed with

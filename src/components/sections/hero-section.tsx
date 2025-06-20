@@ -11,12 +11,14 @@ import {
 import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { SplashCursor } from "@/components/ui/splash-cursor";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id="hero" ref={ref} className={cn("min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30", isVisible ? "section-animate visible" : "section-animate")}>
+      <SplashCursor />
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
           {/* Text Side */}

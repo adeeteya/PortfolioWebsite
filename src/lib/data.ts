@@ -32,7 +32,7 @@ export interface ExperienceEvent extends TimelineEventBase {
 export interface EducationEvent extends TimelineEventBase {
   category: "Education";
   iconName: "GraduationCap";
-  school: string; // Institution Name
+  school: string; 
   degree: string; 
   fieldOfStudy: string; 
   grade?: string; 
@@ -43,18 +43,17 @@ export interface EducationEvent extends TimelineEventBase {
 export interface OrganizationEvent extends TimelineEventBase {
   category: "Organization";
   iconName: "Users";
-  heading: string; // Org Name
-  subheading: string; // Role or Title
-  skills?: string[];
+  name: string; // Org Name
+  position: string; // Role or Title
   description?: string;
 }
 
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
   iconName: "Heart";
-  organization: string; // Organization Name
-  role: string; // Role or Activity
-  cause?: string; // Cause or Mission
+  organization: string; 
+  role: string; 
+  cause?: string; 
   description?: string;
 }
 
@@ -217,12 +216,11 @@ const organizationEntries: OrganizationEvent[] = [
     id: "org1",
     category: "Organization",
     iconName: "Users",
-    heading: "CS @ PFW (Computer Science Club)",
-    subheading: "Vice President",
+    name: "CS @ PFW (Computer Science Club)",
+    position: "Vice President",
     startDate: new Date(Date.UTC(2023, 7, 1)), 
     endDate: new Date(Date.UTC(2024, 4, 1)),   
     location: "Purdue University Fort Wayne",
-    skills: ["Leadership", "Event Planning", "Public Speaking", "Team Coordination", "Networking"],
     description: `Served as Vice President for the Computer Science Club at Purdue University Fort Wayne.
 - Organized and led weekly club meetings, workshops, and guest speaker events.
 - Managed club communications, social media presence, and member recruitment efforts.
@@ -377,4 +375,3 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
-

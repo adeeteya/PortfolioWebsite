@@ -22,7 +22,6 @@ export interface Media {
 // Specific event types
 export interface ExperienceEvent extends TimelineEventBase {
   category: "Experience";
-  iconName: "Briefcase";
   company: string; // Company Name
   title: string; // Role or Title
   skills?: string[];
@@ -31,7 +30,6 @@ export interface ExperienceEvent extends TimelineEventBase {
 
 export interface EducationEvent extends TimelineEventBase {
   category: "Education";
-  iconName: "GraduationCap";
   school: string;
   degree: string;
   fieldOfStudy: string;
@@ -42,7 +40,6 @@ export interface EducationEvent extends TimelineEventBase {
 
 export interface OrganizationEvent extends TimelineEventBase {
   category: "Organization";
-  iconName: "Users";
   name: string; // Org Name
   position: string; // Role or Title
   description?: string;
@@ -50,7 +47,6 @@ export interface OrganizationEvent extends TimelineEventBase {
 
 export interface VolunteeringEvent extends TimelineEventBase {
   category: "Volunteering";
-  iconName: "Heart";
   organization: string;
   role: string;
   cause?: string;
@@ -64,7 +60,6 @@ const experienceEntries: ExperienceEvent[] = [
   {
     id: "exp1",
     category: "Experience",
-    iconName: "Briefcase",
     company: "Epic Plays",
     title: "Software Engineer",
     startDate: new Date(Date.UTC(2024, 6, 1)),
@@ -99,7 +94,6 @@ const experienceEntries: ExperienceEvent[] = [
   {
     id: "exp2",
     category: "Experience",
-    iconName: "Briefcase",
     company: "Kurero",
     title: "Flutter Developer",
     startDate: new Date(Date.UTC(2022, 7, 1)),
@@ -118,7 +112,6 @@ const experienceEntries: ExperienceEvent[] = [
   {
     id: "exp3",
     category: "Experience",
-    iconName: "Briefcase",
     company: "Axai",
     title: "Software Developer Intern",
     startDate: new Date(Date.UTC(2022, 5, 1)),
@@ -148,7 +141,6 @@ const educationEntries: EducationEvent[] = [
   {
     id: "edu1",
     category: "Education",
-    iconName: "GraduationCap",
     school: "Purdue University Fort Wayne",
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
@@ -173,7 +165,6 @@ const educationEntries: EducationEvent[] = [
   {
     id: "edu2",
     category: "Education",
-    iconName: "GraduationCap",
     school: "Visvesvaraya Technological University",
     degree: "Bachelor of Engineering (BE)",
     fieldOfStudy: "Computer Science",
@@ -196,7 +187,6 @@ const volunteeringEntries: VolunteeringEvent[] = [
   {
     id: "vol1",
     category: "Volunteering",
-    iconName: "Heart",
     organization: "Tech for Tomorrow Foundation",
     role: "Volunteer Web Developer",
     cause: "Tech Education Equity",
@@ -215,7 +205,6 @@ const organizationEntries: OrganizationEvent[] = [
   {
     id: "org1",
     category: "Organization",
-    iconName: "Users",
     name: "CS @ PFW (Computer Science Club)",
     position: "Vice President",
     startDate: new Date(Date.UTC(2023, 7, 1)),
@@ -375,3 +364,4 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
+

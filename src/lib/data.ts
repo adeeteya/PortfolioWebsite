@@ -21,15 +21,13 @@ export interface Media {
 
 // Specific event types
 export interface ExperienceEvent extends TimelineEventBase {
-  category: "Experience";
-  company: string; // Company Name
+  company: string;
   title: string; // Role or Title
   skills?: string[];
   description?: string;
 }
 
 export interface EducationEvent extends TimelineEventBase {
-  category: "Education";
   school: string;
   degree: string;
   fieldOfStudy: string;
@@ -39,14 +37,12 @@ export interface EducationEvent extends TimelineEventBase {
 }
 
 export interface OrganizationEvent extends TimelineEventBase {
-  category: "Organization";
   name: string; // Org Name
   position: string; // Role or Title
   description?: string;
 }
 
 export interface VolunteeringEvent extends TimelineEventBase {
-  category: "Volunteering";
   organization: string;
   role: string;
   cause?: string;
@@ -56,10 +52,27 @@ export interface VolunteeringEvent extends TimelineEventBase {
 // Union type for all possible timeline events
 export type TimelineEvent = ExperienceEvent | EducationEvent | OrganizationEvent | VolunteeringEvent;
 
+// Type Guards
+export function isExperienceEvent(event: TimelineEvent): event is ExperienceEvent {
+  return 'company' in event && 'title' in event;
+}
+
+export function isEducationEvent(event: TimelineEvent): event is EducationEvent {
+  return 'school' in event && 'degree' in event;
+}
+
+export function isOrganizationEvent(event: TimelineEvent): event is OrganizationEvent {
+  return 'name' in event && 'position' in event;
+}
+
+export function isVolunteeringEvent(event: TimelineEvent): event is VolunteeringEvent {
+  return 'organization' in event && 'role' in event && 'cause' in event; // 'cause' helps differentiate further if needed
+}
+
+
 const experienceEntries: ExperienceEvent[] = [
   {
     id: "exp1",
-    category: "Experience",
     company: "Epic Plays",
     title: "Software Engineer",
     startDate: new Date(Date.UTC(2024, 6, 1)),
@@ -93,7 +106,6 @@ const experienceEntries: ExperienceEvent[] = [
   },
   {
     id: "exp2",
-    category: "Experience",
     company: "Kurero",
     title: "Flutter Developer",
     startDate: new Date(Date.UTC(2022, 7, 1)),
@@ -111,7 +123,6 @@ const experienceEntries: ExperienceEvent[] = [
   },
   {
     id: "exp3",
-    category: "Experience",
     company: "Axai",
     title: "Software Developer Intern",
     startDate: new Date(Date.UTC(2022, 5, 1)),
@@ -140,7 +151,6 @@ const experienceEntries: ExperienceEvent[] = [
 const educationEntries: EducationEvent[] = [
   {
     id: "edu1",
-    category: "Education",
     school: "Purdue University Fort Wayne",
     degree: "Master of Science (MS)",
     fieldOfStudy: "Computer Science",
@@ -164,7 +174,6 @@ const educationEntries: EducationEvent[] = [
   },
   {
     id: "edu2",
-    category: "Education",
     school: "Visvesvaraya Technological University",
     degree: "Bachelor of Engineering (BE)",
     fieldOfStudy: "Computer Science",
@@ -186,7 +195,6 @@ const educationEntries: EducationEvent[] = [
 const volunteeringEntries: VolunteeringEvent[] = [
   {
     id: "vol1",
-    category: "Volunteering",
     organization: "Tech for Tomorrow Foundation",
     role: "Volunteer Web Developer",
     cause: "Tech Education Equity",
@@ -204,7 +212,6 @@ const volunteeringEntries: VolunteeringEvent[] = [
 const organizationEntries: OrganizationEvent[] = [
   {
     id: "org1",
-    category: "Organization",
     name: "CS @ PFW (Computer Science Club)",
     position: "Vice President",
     startDate: new Date(Date.UTC(2023, 7, 1)),
@@ -225,12 +232,13 @@ export const timelineEvents: TimelineEvent[] = [
   ...volunteeringEntries,
   ...organizationEntries,
 ].sort((a, b) => {
-  const endDateA = a.endDate === null ? Infinity : (a.endDate as Date).getTime();
-  const endDateB = b.endDate === null ? Infinity : (b.endDate as Date).getTime();
+  const endDateA = a.endDate === null || a.endDate === undefined ? Infinity : (a.endDate as Date).getTime();
+  const endDateB = b.endDate === null || b.endDate === undefined ? Infinity : (b.endDate as Date).getTime();
 
   if (endDateA !== endDateB) {
     return endDateB - endDateA;
   }
+  // If end dates are the same (or both are ongoing), sort by start date
   return (b.startDate as Date).getTime() - (a.startDate as Date).getTime();
 });
 
@@ -364,4 +372,3 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
   { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];
-

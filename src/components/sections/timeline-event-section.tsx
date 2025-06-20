@@ -1,7 +1,19 @@
 
 "use client";
 
-import type { TimelineEvent, EducationEvent, VolunteeringEvent, OrganizationEvent, ExperienceEvent } from "@/lib/data";
+import type { 
+  TimelineEvent, 
+  EducationEvent, 
+  VolunteeringEvent, 
+  OrganizationEvent, 
+  ExperienceEvent 
+} from "@/lib/data";
+import { 
+  isEducationEvent, 
+  isVolunteeringEvent, 
+  isOrganizationEvent, 
+  isExperienceEvent 
+} from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { ExperienceItem } from "@/components/timeline/experience-item";
@@ -35,17 +47,20 @@ export function TimelineEventSection({
           <div className="border-2-2 absolute border-opacity-20 border-primary/50 h-full border" style={{ left: '50%' }}></div>
           {events.map((item, index) => {
             const isLeft = index % 2 !== 0;
-            if (item.category === "Education") {
-              return <EducationItem key={item.id} item={item as EducationEvent} isLeft={isLeft} />;
+            if (isEducationEvent(item)) {
+              return <EducationItem key={item.id} item={item} isLeft={isLeft} />;
             }
-            if (item.category === "Volunteering") {
-              return <VolunteeringItem key={item.id} item={item as VolunteeringEvent} isLeft={isLeft} />;
+            if (isVolunteeringEvent(item)) {
+              return <VolunteeringItem key={item.id} item={item} isLeft={isLeft} />;
             }
-            if (item.category === "Organization") {
-              return <OrganizationItem key={item.id} item={item as OrganizationEvent} isLeft={isLeft} />;
+            if (isOrganizationEvent(item)) {
+              return <OrganizationItem key={item.id} item={item} isLeft={isLeft} />;
             }
-            // Default to ExperienceItem for ExperienceEvent
-            return <ExperienceItem key={item.id} item={item as ExperienceEvent} isLeft={isLeft} />;
+            if (isExperienceEvent(item)) {
+              return <ExperienceItem key={item.id} item={item} isLeft={isLeft} />;
+            }
+            // Fallback or render nothing if type is unknown
+            return null; 
           })}
         </div>
       </div>

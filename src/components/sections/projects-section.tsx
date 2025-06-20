@@ -20,15 +20,10 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center mb-12">
-          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-left">
+        <div className="mb-12 text-center">
+          <h2 className="font-headline text-3xl sm:text-4xl font-bold">
             My <span className="text-primary">Projects</span>
           </h2>
-          <Button asChild variant="outline" size="sm">
-            <Link href="#"> 
-              View All
-            </Link>
-          </Button>
         </div>
         <div className="grid md:grid-cols-12 gap-8 items-start">
           {/* Left Side: Mobile Phone Frame */}
@@ -105,4 +100,3 @@ export function ProjectsSection() {
     </section>
   );
 }
-

@@ -90,7 +90,6 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
                   {item.skills.slice(0, 5).map((skill) => (
                     <Badge key={skill} variant="secondary" className="text-xs">{skill}</Badge>
                   ))}
-                  {item.skills.length > 5 && <Badge variant="outline" className="text-xs">...</Badge>}
                 </div>
               )}
               {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}

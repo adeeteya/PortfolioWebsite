@@ -42,7 +42,7 @@ export function TimelineEventSection({
           <div
             className={cn(
               "absolute top-0 bottom-0 w-[2px] bg-primary/40 origin-top transition-transform duration-1000 ease-out",
-              "left-3 transform-none", // Mobile: aligned left
+              "left-6 transform-none", // Mobile: aligned left
               "md:left-1/2 md:-translate-x-1/2", // Desktop: centered
               isVisible ? "scale-y-100" : "scale-y-0"
             )}
@@ -69,3 +69,4 @@ export function TimelineEventSection({
     </section>
   );
 }
+

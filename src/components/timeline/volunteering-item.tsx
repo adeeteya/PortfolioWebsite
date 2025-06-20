@@ -89,8 +89,7 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
       <div
         ref={itemRef}
         className={cn(
-          "mb-8 flex w-full relative items-start",
-          "md:justify-between" 
+          "mb-8 flex w-full relative items-start justify-between"
         )}
       >
         {/* Desktop Left Slot (Card or Spacer) */}
@@ -112,11 +111,11 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
           )}
         </div>
 
-        {/* Icon - Absolutely Positioned */}
+        {/* Icon - Absolutely Positioned for both mobile and desktop */}
         <div className={cn(
-            "absolute z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
-            "-left-3 top-2", // Mobile position
-            "md:left-1/2 md:-translate-x-1/2 md:top-2", // Desktop position
+            "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
+            "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
+            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-2", // Desktop: Icon centered on the main bar
             isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
           )}
         >
@@ -143,7 +142,7 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
         </div>
 
         {/* Mobile Card Slot (always on the right of the icon) */}
-        <div className="order-1 grow ml-14 md:hidden">
+        <div className="order-1 grow ml-16 md:hidden"> {/* Increased margin for mobile */}
           <DialogTrigger asChild>
             <Card className={cn(
               "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
@@ -195,3 +194,4 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
+

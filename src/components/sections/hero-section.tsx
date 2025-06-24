@@ -86,7 +86,7 @@ export function HeroSection() {
                 width={300}
                 height={300}
                 priority
-                className="relative object-contain z-10 w-full h-full select-none animate-float" 
+                className="relative object-contain z-10 w-full h-full select-none animate-float ml-[19px]" 
                 data-ai-hint="developer portrait"
               />
               <TechArc />

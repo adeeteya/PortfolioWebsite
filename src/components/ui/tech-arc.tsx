@@ -1,6 +1,7 @@
 "use client";
 
 import { OrbitingCircles } from "@/components/ui/orbiting-circles";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { techStack } from "@/lib/data";
 import {
   siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
@@ -18,7 +19,8 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 };
 
 export function TechArc() {
-  const orbitRadius = 150;
+  const isMobile = useIsMobile();
+  const orbitRadius = isMobile ? 120 : 150;
   const iconSize = "size-8";
 
   return (

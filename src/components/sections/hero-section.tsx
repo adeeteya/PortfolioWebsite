@@ -79,14 +79,14 @@ export function HeroSection() {
 
           {/* Image Side */}
           <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[19px] ml-[19px]">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[20px]">
               <Image
                 src="/aditya_meditation.webp"
                 alt="Developer's Photo"
                 width={300}
                 height={300}
                 priority
-                className="relative object-contain z-10 w-full h-full select-none animate-float ml-[19px]" 
+                className="relative object-contain z-10 w-full h-full select-none animate-float ml-[20px] mt-[15px]" 
                 data-ai-hint="developer portrait"
               />
               <TechArc />

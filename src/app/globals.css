@@ -139,3 +139,12 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Custom Cursor */
+html {
+  cursor: url('/cursor.svg'), auto;
+}
+
+a, button, [role="button"] {
+   cursor: url('/cursor.svg'), pointer;
+}

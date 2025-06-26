@@ -64,7 +64,7 @@ export function Footer() {
 
         {/* Contact Info - Priority */}
         <div className="mb-12 text-center">
-          <h3 className="text-2xl font-headline font-semibold mb-6 text-primary">
+          <h3 className="text-2xl font-headline font-semibold mb-6 text-primary dark:text-accent">
             Get in Touch
           </h3>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8">

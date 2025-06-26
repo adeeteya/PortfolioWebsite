@@ -103,13 +103,13 @@ const Eye: React.FC<EyeProps> = ({ mouseX, mouseY, selfRef, otherRef }) => {
   return (
     <div
       ref={selfRef}
-      className="relative bg-card border-2 border-primary rounded-full h-20 w-20 flex items-center justify-center shadow-inner"
+      className="relative bg-card border-2 border-primary dark:border-accent rounded-full h-20 w-20 flex items-center justify-center shadow-inner"
     >
       <div
         ref={pupilRef}
-        className="absolute bg-primary rounded-full h-7 w-7 transition-transform duration-75 ease-out"
+        className="absolute bg-primary dark:bg-accent rounded-full h-7 w-7 transition-transform duration-75 ease-out"
       >
-        <div className="w-2 h-2 bg-primary-foreground rounded-full absolute top-1 left-1"></div>
+        <div className="w-2 h-2 bg-primary-foreground dark:bg-accent-foreground rounded-full absolute top-1 left-1"></div>
       </div>
     </div>
   );

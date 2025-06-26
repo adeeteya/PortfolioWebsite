@@ -94,7 +94,7 @@ export function Footer() {
         {/* External Links Grid */}
         <div className="mb-12">
           <h3 className="text-xl font-headline font-semibold mb-8 text-center text-foreground/80">
-            Connect with me
+            Let's Connect
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl mx-auto">
             {externalLinks.map((linkInfo: ExternalLinkInfo) => {
@@ -127,21 +127,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="w-full overflow-hidden">
+        <div className="w-full overflow-hidden mb-12">
           <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
-              <span className="mx-2">Listening to: Run it Up</span>
-              <span className="text-primary mx-2">•</span>
-              <span className="mx-2">Learning: Data Structures & Algorithm</span>
-              <span className="text-primary mx-2">•</span>
-              <span className="mx-2">Playing: Paladins</span>
-              <span className="text-primary mx-2">•</span>
-              <span className="mx-2">Reading: System Design</span>
-              <span className="text-primary mx-2">•</span>
+              <span className="mx-4">Listening to: Run it Up</span>
+              <span className="text-primary mx-4">•</span>
+              <span className="mx-4">Learning: Data Structures & Algorithm</span>
+              <span className="text-primary mx-4">•</span>
+              <span className="mx-4">Playing: Paladins</span>
+              <span className="text-primary mx-4">•</span>
+              <span className="mx-4">Reading: System Design</span>
+              <span className="text-primary mx-4">•</span>
             </Marquee>
         </div>
 
         {/* Copyright & Attribution */}
-        <div className="text-center border-t border-border/50 pt-8 mt-12">
+        <div className="text-center border-t border-border/50 pt-8">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Aditya. Thanks for stopping by :)
           </p>

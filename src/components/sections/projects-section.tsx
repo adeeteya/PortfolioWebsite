@@ -89,7 +89,29 @@ export function ProjectsSection() {
 
         {/* Mobile View */}
         <div className="grid grid-cols-2 gap-4 items-start lg:hidden">
-            {/* Left Side: Project List */}
+            {/* Left Side: Phone with video */}
+            <div className="col-span-1 relative flex justify-center items-start h-full">
+               <div className="sticky top-28">
+                <div className="relative w-[180px] h-[370px] sm:w-[220px] sm:h-[450px] bg-neutral-800 dark:bg-neutral-900 rounded-[30px] p-2.5 shadow-2xl border-2 border-neutral-700 dark:border-neutral-800 overflow-hidden">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-4 bg-neutral-800 dark:bg-neutral-900 rounded-b-md"></div> {/* Notch */}
+                  <div className="w-full h-full bg-black rounded-[20px] overflow-hidden">
+                    {selectedProject && (
+                        <video
+                            src={selectedProject.videoUrl || selectedProject.imageUrl}
+                            poster={selectedProject.imageUrl}
+                            className="w-full h-full object-cover"
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            key={`mobile-${selectedProject.id}`}
+                        />
+                    )}
+                  </div>
+                </div>
+               </div>
+            </div>
+            {/* Right Side: Project List */}
             <div className="flex flex-col col-span-1">
               {projects.map((project, index) => (
                 <div
@@ -119,32 +141,9 @@ export function ProjectsSection() {
                 </div>
               ))}
             </div>
-            {/* Right Side: Phone with video */}
-            <div className="col-span-1 relative flex justify-center items-start h-full">
-               <div className="sticky top-28">
-                <div className="relative w-[180px] h-[370px] sm:w-[220px] sm:h-[450px] bg-neutral-800 dark:bg-neutral-900 rounded-[30px] p-2.5 shadow-2xl border-2 border-neutral-700 dark:border-neutral-800 overflow-hidden">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-4 bg-neutral-800 dark:bg-neutral-900 rounded-b-md"></div> {/* Notch */}
-                  <div className="w-full h-full bg-black rounded-[20px] overflow-hidden">
-                    {selectedProject && (
-                        <video
-                            src={selectedProject.videoUrl || selectedProject.imageUrl}
-                            poster={selectedProject.imageUrl}
-                            className="w-full h-full object-cover"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            key={`mobile-${selectedProject.id}`}
-                        />
-                    )}
-                  </div>
-                </div>
-               </div>
-            </div>
         </div>
 
       </div>
     </section>
   );
 }
-

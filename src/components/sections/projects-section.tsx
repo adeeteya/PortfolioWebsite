@@ -63,10 +63,10 @@ export function ProjectsSection() {
                 >
                   <div
                     className={cn(
-                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full",
+                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full bg-background dark:bg-card",
                       selectedProject.id === project.id
-                        ? "bg-background dark:bg-card shadow-lg border border-transparent group-hover:border-primary/30"
-                        : "bg-transparent"
+                        ? "shadow-lg border border-transparent group-hover:border-primary/30"
+                        : "border border-transparent"
                     )}
                   >
                     <div className="flex justify-between items-start">
@@ -86,11 +86,9 @@ export function ProjectsSection() {
                         <span className="font-mono text-muted-foreground text-xs md:text-base">{project.year}</span>
                       )}
                     </div>
-                    {selectedProject.id === project.id && (
-                      <p className="text-muted-foreground text-xs md:text-base mt-2">
-                        {project.description}
-                      </p>
-                    )}
+                    <p className="text-muted-foreground text-xs md:text-base mt-2">
+                      {project.description}
+                    </p>
                   </div>
                 </Link>
               </div>

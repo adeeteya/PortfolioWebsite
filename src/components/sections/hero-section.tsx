@@ -14,9 +14,20 @@ import { cn } from "@/lib/utils";
 import { SplashCursor } from "@/components/ui/splash-cursor";
 import { TechArc } from "@/components/ui/tech-arc";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { DrawLineText } from "@/components/ui/draw-line-text";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+  const [isMounted, setIsMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 
   return (
     <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30", isVisible ? "section-animate visible" : "section-animate")}>
@@ -37,7 +48,19 @@ export function HeroSection() {
                 />
                 Howdy, I&apos;m
               </span>
-              <span className="text-primary dark:text-accent ml-2">Aditya</span>
+              <div className="inline-flex items-center align-bottom ml-2 h-[62px]">
+                {isMounted ? (
+                  <DrawLineText
+                    text="Aditya"
+                    color={drawColor}
+                    fontSize={60}
+                    strokeWidth={1.5}
+                    className="font-headline font-bold"
+                  />
+                ) : (
+                  <span className="text-primary dark:text-accent">Aditya</span>
+                )}
+              </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.

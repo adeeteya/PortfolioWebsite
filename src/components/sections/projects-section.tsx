@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -15,11 +16,12 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
+        <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary">Projects</span>
         </h2>
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
-          
+        
+        {/* Desktop View */}
+        <div className="hidden lg:grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
           {/* Left Side: Mobile Phone Frame */}
           <div className="flex justify-center items-center">
             <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
@@ -82,8 +84,33 @@ export function ProjectsSection() {
               ))}
             </div>
           </div>
-
         </div>
+
+        {/* Mobile View */}
+        <div className="block lg:hidden">
+            <div className="flex flex-col">
+              {projects.map((project, index) => (
+                <Link
+                  key={project.id}
+                  href={project.liveUrl || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group"
+                  aria-label={`View details for ${project.title}`}
+                >
+                  <div className="flex justify-between items-center py-6 border-b border-border/20 transition-colors duration-300 group-hover:border-primary/50">
+                    <h3 className="font-headline text-2xl italic text-foreground/80 group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <span className="font-mono text-xl text-muted-foreground/50 group-hover:text-foreground/80 transition-colors">
+                      {String(projects.length - index).padStart(2, '0')}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+        </div>
+
       </div>
     </section>
   );

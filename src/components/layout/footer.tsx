@@ -132,7 +132,6 @@ export function Footer() {
               <span>Playing: Paladins</span>
               <span className="text-primary mx-2">•</span>
               <span>Reading: System Design</span>
-              <span className="text-primary mx-2">•</span>
             </Marquee>
         </div>
 

@@ -46,6 +46,7 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --cursor-pointer-url: url('/cursor-pointer-light.svg');
   }
   .dark {
     --background: 0 0% 4%; /* #0A0A0A */
@@ -90,6 +91,7 @@ body {
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 0 0% 14%;
     --sidebar-ring: 249 100% 98%;
+    --cursor-pointer-url: url('/cursor-pointer-dark.svg');
   }
 }
 
@@ -146,5 +148,5 @@ button,
 [role="button"],
 .cursor-pointer,
 [data-radix-collection-item] {
-  cursor: url('/cursor-pointer.svg') 12 6, pointer;
+  cursor: var(--cursor-pointer-url) 12 6, pointer;
 }

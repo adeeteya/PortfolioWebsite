@@ -54,7 +54,6 @@ export function HeroSection() {
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
                       <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                        <title>{siLinkedin.title}</title>
                         <path d={siLinkedin.path} />
                       </svg>
                     </Link>
@@ -73,7 +72,6 @@ export function HeroSection() {
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
                       <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                        <title>{siGithub.title}</title>
                         <path d={siGithub.path} />
                       </svg>
                     </Link>

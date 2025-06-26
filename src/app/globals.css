@@ -47,6 +47,7 @@ body {
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
     --cursor-pointer-url: url('/cursor-pointer-light.svg');
+    --cursor-normal-url: url('/cursor-normal-light.svg');
   }
   .dark {
     --background: 0 0% 4%; /* #0A0A0A */
@@ -92,6 +93,7 @@ body {
     --sidebar-border: 0 0% 14%;
     --sidebar-ring: 249 100% 98%;
     --cursor-pointer-url: url('/cursor-pointer-dark.svg');
+    --cursor-normal-url: url('/cursor-normal-dark.svg');
   }
 }
 
@@ -101,6 +103,7 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    cursor: var(--cursor-normal-url), auto;
   }
 }
 

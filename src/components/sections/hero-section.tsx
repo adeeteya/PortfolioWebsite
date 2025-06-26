@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -43,30 +44,44 @@ export function HeroSection() {
             </p>
             <TooltipProvider>
               <div className="flex flex-row gap-4 justify-center md:justify-start">
-                <Link 
-                  href={socialLinks.linkedin} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="LinkedIn Profile"
-                  className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
-                >
-                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                    <title>{siLinkedin.title}</title>
-                    <path d={siLinkedin.path} />
-                  </svg>
-                </Link>
-                <Link 
-                  href={socialLinks.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="GitHub Profile"
-                  className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
-                >
-                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                    <title>{siGithub.title}</title>
-                    <path d={siGithub.path} />
-                  </svg>
-                </Link>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Link 
+                      href={socialLinks.linkedin} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      aria-label="LinkedIn Profile"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                    >
+                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                        <title>{siLinkedin.title}</title>
+                        <path d={siLinkedin.path} />
+                      </svg>
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>LinkedIn</p>
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Link 
+                      href={socialLinks.github} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      aria-label="GitHub Profile"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                    >
+                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                        <title>{siGithub.title}</title>
+                        <path d={siGithub.path} />
+                      </svg>
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>GitHub</p>
+                  </TooltipContent>
+                </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Link 

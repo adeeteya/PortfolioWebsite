@@ -10,6 +10,7 @@ import {
   siClubhouse, siPinterest, siSoundcloud, siPatreon, siBuymeacoffee, siGoodreads, siTumblr,
   siGumroad, siSteam, siCalendly, siDeviantart, siMyanimelist, siWakatime, siDevdotto, siBento
 } from 'simple-icons/icons';
+import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   github: siGithub,
@@ -58,6 +59,9 @@ export function Footer() {
   return (
     <footer className="bg-muted/50 dark:bg-muted/20 py-16 border-t">
       <div className="container mx-auto px-4">
+        
+        <MouseFollowingEyes />
+
         {/* Contact Info - Priority */}
         <div className="mb-12 text-center">
           <h3 className="text-2xl font-headline font-semibold mb-6 text-primary">
@@ -124,14 +128,15 @@ export function Footer() {
         </div>
 
         <div className="w-full overflow-hidden">
-            <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
-              <span>Listening to: Run it Up</span>
+          <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
+              <span className="mx-2">Listening to: Run it Up</span>
               <span className="text-primary mx-2">•</span>
-              <span>Learning: Data Structures & Algorithm</span>
+              <span className="mx-2">Learning: Data Structures & Algorithm</span>
               <span className="text-primary mx-2">•</span>
-              <span>Playing: Paladins</span>
+              <span className="mx-2">Playing: Paladins</span>
               <span className="text-primary mx-2">•</span>
-              <span>Reading: System Design</span>
+              <span className="mx-2">Reading: System Design</span>
+              <span className="text-primary mx-2">•</span>
             </Marquee>
         </div>
 

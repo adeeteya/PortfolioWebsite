@@ -96,7 +96,7 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
           {isLeft && (
             <DialogTrigger asChild>
               <Card className={cn(
-                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:skew-x-2",
                 isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:-translate-x-10"
               )}>
                 {cardContent}
@@ -126,7 +126,7 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
           {!isLeft && (
             <DialogTrigger asChild>
               <Card className={cn(
-                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+                "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:-skew-x-2",
                 isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:translate-x-10"
               )}>
                 {cardContent}
@@ -139,7 +139,7 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
         <div className="order-1 grow ml-16 md:hidden"> {/* Increased margin for mobile */}
           <DialogTrigger asChild>
             <Card className={cn(
-              "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50",
+              "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:-skew-x-2",
               isItemVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             )}>
               {cardContent}
@@ -182,4 +182,3 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
-

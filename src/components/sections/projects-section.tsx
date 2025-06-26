@@ -1,26 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { format } from "date-fns";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
-  const [currentDate, setCurrentDate] = useState('');
-  const [currentTime, setCurrentTime] = useState('');
-
-  useEffect(() => {
-    // This ensures the code runs only on the client, avoiding hydration mismatches.
-    const now = new Date();
-    setCurrentDate(format(now, 'MMMM d'));
-    setCurrentTime(format(now, 'h:mm a'));
-  }, []);
 
   return (
     <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background", isVisible ? "section-animate visible" : "section-animate")}>
@@ -30,32 +20,23 @@ export function ProjectsSection() {
         </h2>
         <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
           
-          {/* Left Side: Mobile Phone Frame in a Card */}
-          <div className="bg-card/50 dark:bg-neutral-900/50 p-4 sm:p-6 rounded-3xl shadow-lg w-full">
-            <div className="flex justify-between items-center text-muted-foreground text-xs px-2 pb-4">
-              <span>{currentDate || 'Loading...'}</span>
-              <span>{currentTime || 'Loading...'}</span>
-            </div>
-            <div className="flex justify-center">
-              <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
-                <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
-                  {selectedProject && (
-                    <Image
-                      src={selectedProject.videoUrl || selectedProject.imageUrl}
-                      alt={`${selectedProject.title} screen recording`}
-                      width={270}
-                      height={480}
-                      className="w-full h-full object-cover"
-                      data-ai-hint="app screen mobile"
-                      key={selectedProject.id} // Ensures image re-renders on change
-                    />
-                  )}
-                </div>
+          {/* Left Side: Mobile Phone Frame */}
+          <div className="flex justify-center items-center">
+            <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
+              <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
+                {selectedProject && (
+                  <Image
+                    src={selectedProject.videoUrl || selectedProject.imageUrl}
+                    alt={`${selectedProject.title} screen recording`}
+                    width={270}
+                    height={480}
+                    className="w-full h-full object-cover"
+                    data-ai-hint="app screen mobile"
+                    key={selectedProject.id} // Ensures image re-renders on change
+                  />
+                )}
               </div>
-            </div>
-             <div className="text-center text-muted-foreground text-xs pt-4 px-2 truncate">
-              <p>https://www.adeeteya.com/projects/{selectedProject.id}</p>
             </div>
           </div>
 

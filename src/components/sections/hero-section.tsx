@@ -12,6 +12,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { SplashCursor } from "@/components/ui/splash-cursor";
 import { TechArc } from "@/components/ui/tech-arc";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -40,41 +41,50 @@ export function HeroSection() {
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
             </p>
-            <div className="flex flex-row gap-4 justify-center md:justify-start">
-              <Link 
-                href={socialLinks.linkedin} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="LinkedIn Profile"
-                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
-              >
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                  <title>{siLinkedin.title}</title>
-                  <path d={siLinkedin.path} />
-                </svg>
-              </Link>
-              <Link 
-                href={socialLinks.github} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="GitHub Profile"
-                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
-              >
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
-                  <title>{siGithub.title}</title>
-                  <path d={siGithub.path} />
-                </svg>
-              </Link>
-              <Link 
-                href={socialLinks.resume} 
-                target="_blank" 
-                download 
-                aria-label="Download Resume"
-                className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
-              >
-                <FileText className="h-6 w-6" />
-              </Link>
-            </div>
+            <TooltipProvider>
+              <div className="flex flex-row gap-4 justify-center md:justify-start">
+                <Link 
+                  href={socialLinks.linkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  aria-label="LinkedIn Profile"
+                  className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                >
+                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                    <title>{siLinkedin.title}</title>
+                    <path d={siLinkedin.path} />
+                  </svg>
+                </Link>
+                <Link 
+                  href={socialLinks.github} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  aria-label="GitHub Profile"
+                  className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                >
+                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                    <title>{siGithub.title}</title>
+                    <path d={siGithub.path} />
+                  </svg>
+                </Link>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Link 
+                      href={socialLinks.resume} 
+                      target="_blank" 
+                      download 
+                      aria-label="Download Resume"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                    >
+                      <FileText className="h-6 w-6" />
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Resume</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            </TooltipProvider>
           </div>
 
           {/* Image Side */}

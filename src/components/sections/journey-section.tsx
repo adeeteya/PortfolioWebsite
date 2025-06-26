@@ -44,7 +44,7 @@ export function JourneySection({
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
           {title} <span className="text-primary">{titleHighlight}</span>
         </h2>
-        <div className="relative wrap overflow-hidden">
+        <div className="relative">
           {/* Animated Vertical Line */}
           <div
             className={cn(

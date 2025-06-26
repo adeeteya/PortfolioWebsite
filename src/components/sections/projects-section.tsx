@@ -25,6 +25,9 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
+        <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
+          My <span className="text-primary">Projects</span>
+        </h2>
         <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
           
           {/* Left Side: Mobile Phone Frame in a Card */}

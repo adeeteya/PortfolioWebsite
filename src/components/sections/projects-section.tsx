@@ -19,12 +19,12 @@ export function ProjectsSection() {
           My <span className="text-primary">Projects</span>
         </h2>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left Side: Mobile Phone Frame - Sticky on large screens */}
-          <div className="lg:sticky lg:top-24 flex justify-center items-start">
-            <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
-              <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
+        <div className="grid grid-cols-2 gap-4 md:gap-8 items-start">
+          {/* Left Side: Mobile Phone Frame - Sticky on all screens */}
+          <div className="sticky top-24 flex justify-center items-start">
+            <div className="relative w-[140px] h-[290px] md:w-[280px] md:h-[580px] lg:w-[300px] lg:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[20px] md:rounded-[40px] p-2 md:p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-4 md:w-20 md:h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
+              <div className="w-full h-full bg-black rounded-[14px] md:rounded-[28px] overflow-hidden">
                 {selectedProject && (
                    <video
                       src={selectedProject.videoUrl || selectedProject.imageUrl}
@@ -42,7 +42,7 @@ export function ProjectsSection() {
           </div>
 
           {/* Right Side: Interactive Project List */}
-          <div className="flex flex-col justify-center space-y-6">
+          <div className="flex flex-col justify-center space-y-2 md:space-y-6">
             {projects.map((project) => (
               <div
                 key={project.id}
@@ -63,7 +63,7 @@ export function ProjectsSection() {
                 >
                   <div
                     className={cn(
-                      "p-6 rounded-2xl transition-all duration-300 w-full",
+                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full",
                       selectedProject.id === project.id
                         ? "bg-background dark:bg-card shadow-lg border border-transparent group-hover:border-primary/30"
                         : "bg-transparent"
@@ -72,7 +72,7 @@ export function ProjectsSection() {
                     <div className="flex justify-between items-start">
                       <h3
                         className={cn(
-                          "font-headline text-2xl transition-colors",
+                          "font-headline text-base md:text-2xl transition-colors",
                           selectedProject.id === project.id
                             ? "italic text-primary dark:text-accent"
                             : "text-foreground/80"
@@ -81,13 +81,13 @@ export function ProjectsSection() {
                         {project.title}
                       </h3>
                       {selectedProject.id === project.id ? (
-                        <ArrowRight className="h-6 w-6 text-primary dark:text-accent flex-shrink-0 ml-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight className="h-5 w-5 md:h-6 md:w-6 text-primary dark:text-accent flex-shrink-0 ml-2 md:ml-4 transition-transform duration-300 group-hover:translate-x-1" />
                       ) : (
-                        <span className="font-mono text-muted-foreground">{project.year}</span>
+                        <span className="font-mono text-muted-foreground text-xs md:text-base">{project.year}</span>
                       )}
                     </div>
                     {selectedProject.id === project.id && (
-                      <p className="text-muted-foreground text-base mt-2">
+                      <p className="text-muted-foreground text-xs md:text-base mt-2">
                         {project.description}
                       </p>
                     )}

@@ -51,7 +51,7 @@ export function HeroSection() {
                       target="_blank" 
                       rel="noopener noreferrer" 
                       aria-label="LinkedIn Profile"
-                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
                       <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
                         <title>{siLinkedin.title}</title>
@@ -70,7 +70,7 @@ export function HeroSection() {
                       target="_blank" 
                       rel="noopener noreferrer" 
                       aria-label="GitHub Profile"
-                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
                       <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
                         <title>{siGithub.title}</title>
@@ -89,7 +89,7 @@ export function HeroSection() {
                       target="_blank" 
                       download 
                       aria-label="Download Resume"
-                      className="p-2 rounded-full text-foreground/70 hover:text-primary active:text-primary transition-colors"
+                      className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
                       <FileText className="h-6 w-6" />
                     </Link>

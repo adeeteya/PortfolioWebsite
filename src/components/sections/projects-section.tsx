@@ -7,13 +7,15 @@ import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { Noise } from "@/components/ui/noise";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="projects" ref={ref} className={cn("relative py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
+      <Noise patternAlpha={20} />
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary">Projects</span>
@@ -63,7 +65,7 @@ export function ProjectsSection() {
                 >
                   <div
                     className={cn(
-                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full bg-background dark:bg-card",
+                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full bg-background/50 dark:bg-card/50",
                       selectedProject.id === project.id
                         ? "shadow-lg border border-transparent group-hover:border-primary/30"
                         : "border border-transparent"

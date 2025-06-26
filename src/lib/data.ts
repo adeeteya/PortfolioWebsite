@@ -463,18 +463,20 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   videoUrl?: string;
+  year: number;
 }
 
 export const projects: Project[] = [
   {
     id: "project1",
     title: "E-commerce Platform",
-    description: "A full-featured e-commerce platform with Next.js and Stripe integration.",
+    description: "Celebrating a couple's financial journey together.",
     technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
     imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project1+Recording",
+    videoUrl: "/project-recording-1.mp4",
     liveUrl: "#",
     repoUrl: "#",
+    year: 2024,
   },
   {
     id: "project2",
@@ -482,8 +484,9 @@ export const projects: Project[] = [
     description: "A collaborative task management app built with Flutter and Firebase.",
     technologies: ["Flutter", "Firebase", "Dart"],
     imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project2+Recording",
+    videoUrl: "/project-recording-2.mp4",
     liveUrl: "#",
+    year: 2023,
   },
   {
     id: "project3",
@@ -491,8 +494,20 @@ export const projects: Project[] = [
     description: "Customer support chatbot using Python and NLP techniques.",
     technologies: ["Python", "Flask", "NLTK", "Docker"],
     imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "https://placehold.co/270x480.png?text=Project3+Recording",
+    videoUrl: "/project-recording-3.mp4",
     repoUrl: "#",
+    year: 2022,
+  },
+  {
+    id: "project4",
+    title: "Personal Portfolio",
+    description: "Designing the path to a successful financial life.",
+    technologies: ["Next.js", "Tailwind", "Framer Motion"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoUrl: "/project-recording-4.mp4",
+    liveUrl: "#",
+    repoUrl: "#",
+    year: 2024,
   },
 ];
 

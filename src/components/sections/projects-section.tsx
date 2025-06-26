@@ -1,100 +1,104 @@
-
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github } from "lucide-react";
-import { projects, Project } from "@/lib/data";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ArrowRight } from "lucide-react";
+import { projects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+  const [currentDate, setCurrentDate] = useState('');
+  const [currentTime, setCurrentTime] = useState('');
+
+  useEffect(() => {
+    // This ensures the code runs only on the client, avoiding hydration mismatches.
+    const now = new Date();
+    setCurrentDate(format(now, 'MMMM d'));
+    setCurrentTime(format(now, 'h:mm a'));
+  }, []);
 
   return (
-    <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-background", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
-        <div className="mb-12 text-center">
-          <h2 className="font-headline text-3xl sm:text-4xl font-bold">
-            My <span className="text-primary">Projects</span>
-          </h2>
-        </div>
-        <div className="grid md:grid-cols-12 gap-8 items-start">
-          {/* Left Side: Mobile Phone Frame */}
-          <div className="md:col-span-5 lg:col-span-4 flex justify-center items-start sticky top-24">
-            <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
-              <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
-                {selectedProject && (
-                  <Image
-                    src={selectedProject.videoUrl || selectedProject.imageUrl}
-                    alt={`${selectedProject.title} screen recording`}
-                    width={270}
-                    height={480}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="app screen mobile"
-                    key={selectedProject.id} // Ensures image re-renders on change
-                  />
-                )}
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
+          
+          {/* Left Side: Mobile Phone Frame in a Card */}
+          <div className="bg-card/50 dark:bg-neutral-900/50 p-4 sm:p-6 rounded-3xl shadow-lg w-full">
+            <div className="flex justify-between items-center text-muted-foreground text-xs px-2 pb-4">
+              <span>{currentDate || 'Loading...'}</span>
+              <span>{currentTime || 'Loading...'}</span>
+            </div>
+            <div className="flex justify-center">
+              <div className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[40px] p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
+                <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
+                  {selectedProject && (
+                    <Image
+                      src={selectedProject.videoUrl || selectedProject.imageUrl}
+                      alt={`${selectedProject.title} screen recording`}
+                      width={270}
+                      height={480}
+                      className="w-full h-full object-cover"
+                      data-ai-hint="app screen mobile"
+                      key={selectedProject.id} // Ensures image re-renders on change
+                    />
+                  )}
+                </div>
               </div>
+            </div>
+             <div className="text-center text-muted-foreground text-xs pt-4 px-2 truncate">
+              <p>https://www.adeeteya.com/projects/{selectedProject.id}</p>
             </div>
           </div>
 
           {/* Right Side: Project List */}
-          <div className="md:col-span-7 lg:col-span-8">
-            <ScrollArea className="h-auto md:h-[calc(100vh-10rem)] pr-4"> {/* Adjust height as needed */}
-              <div className="space-y-6">
-                {projects.map((project) => (
-                  <Card 
-                    key={project.id}
-                    className={cn(
-                      "cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-primary/50",
-                      selectedProject.id === project.id ? "border-primary ring-2 ring-primary shadow-xl" : "border-border"
-                    )}
-                    onClick={() => setSelectedProject(project)}
-                    onKeyPress={(e) => e.key === 'Enter' && setSelectedProject(project)}
-                    tabIndex={0}
-                    aria-label={`Select project: ${project.title}`}
-                    role="button"
-                  >
-                    <CardHeader>
-                      <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
-                      <div className="flex flex-wrap gap-2 mt-2">
-                        {project.technologies.map((tech) => (
-                          <Badge key={tech} variant="secondary">{tech}</Badge>
-                        ))}
+          <div className="flex flex-col justify-center">
+            <div className="space-y-2">
+              {projects.map((project) => (
+                <div key={project.id}>
+                  {selectedProject.id === project.id ? (
+                    <Link 
+                      href={project.liveUrl || '#'} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="block group"
+                      aria-label={`View live demo for ${project.title}`}
+                    >
+                      <div className="bg-background dark:bg-card p-6 rounded-xl shadow-md border border-transparent group-hover:border-primary/50 transition-all duration-300 transform group-hover:scale-[1.02]">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <p className="font-headline text-lg font-semibold text-primary dark:text-accent">{project.title}</p>
+                            <p className="text-muted-foreground text-sm mt-1">{project.description}</p>
+                          </div>
+                          <ArrowRight className="h-5 w-5 text-primary dark:text-accent flex-shrink-0 ml-4 mt-1 transition-transform duration-300 group-hover:translate-x-1" />
+                        </div>
                       </div>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="mb-4">{project.description}</CardDescription>
-                      <div className="flex space-x-2">
-                        {project.liveUrl && (
-                          <Button asChild variant="outline" size="sm">
-                            <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
-                            </Link>
-                          </Button>
-                        )}
-                        {project.repoUrl && (
-                          <Button asChild variant="ghost" size="sm">
-                            <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                              <Github className="mr-2 h-4 w-4" /> Source Code
-                            </Link>
-                          </Button>
-                        )}
+                    </Link>
+                  ) : (
+                    <div
+                      onClick={() => setSelectedProject(project)}
+                      onKeyPress={(e) => e.key === 'Enter' && setSelectedProject(project)}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`Select project: ${project.title}`}
+                      className="w-full text-left p-6 border-b border-border/20 hover:bg-muted/50 dark:hover:bg-card/50 transition-colors duration-200 cursor-pointer rounded-lg"
+                    >
+                      <div className="flex justify-between items-center">
+                        <h3 className="text-lg font-headline text-muted-foreground/80">{project.title}</h3>
+                        <span className="text-sm text-muted-foreground/80">{project.year}</span>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </ScrollArea>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
       </div>
     </section>

@@ -14,7 +14,7 @@ export function ProjectsSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="projects" ref={ref} className={cn("py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary">Projects</span>
@@ -28,14 +28,15 @@ export function ProjectsSection() {
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
               <div className="w-full h-full bg-black rounded-[28px] overflow-hidden">
                 {selectedProject && (
-                  <Image
-                    src={selectedProject.videoUrl || selectedProject.imageUrl}
-                    alt={`${selectedProject.title} screen recording`}
-                    width={270}
-                    height={480}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="app screen mobile"
-                    key={selectedProject.id} // Ensures image re-renders on change
+                   <video
+                      src={selectedProject.videoUrl || selectedProject.imageUrl}
+                      poster={selectedProject.imageUrl}
+                      className="w-full h-full object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      key={selectedProject.id}
                   />
                 )}
               </div>
@@ -87,27 +88,58 @@ export function ProjectsSection() {
         </div>
 
         {/* Mobile View */}
-        <div className="block lg:hidden">
-            <div className="flex flex-col">
+        <div className="grid grid-cols-2 gap-4 items-start lg:hidden">
+            {/* Left Side: Project List */}
+            <div className="flex flex-col col-span-1">
               {projects.map((project, index) => (
-                <Link
+                <div
                   key={project.id}
-                  href={project.liveUrl || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group"
+                  onClick={() => setSelectedProject(project)}
+                  onMouseEnter={() => setSelectedProject(project)}
+                  className="cursor-pointer group"
                   aria-label={`View details for ${project.title}`}
                 >
-                  <div className="flex justify-between items-center py-6 border-b border-border/20 transition-colors duration-300 group-hover:border-primary/50">
-                    <h3 className="font-headline text-2xl italic text-foreground/80 group-hover:text-primary transition-colors">
+                  <div className={cn(
+                    "flex justify-between items-center py-6 border-b border-border/20 transition-colors duration-300",
+                    selectedProject.id === project.id ? "border-primary/50" : "group-hover:border-primary/50"
+                  )}>
+                    <h3 className={cn(
+                      "font-headline text-xl italic text-foreground/80 transition-colors",
+                       selectedProject.id === project.id ? "text-primary" : "group-hover:text-primary"
+                    )}>
                       {project.title}
                     </h3>
-                    <span className="font-mono text-xl text-muted-foreground/50 group-hover:text-foreground/80 transition-colors">
+                    <span className={cn(
+                      "font-mono text-lg text-muted-foreground/50 transition-colors",
+                      selectedProject.id === project.id ? "text-foreground/80" : "group-hover:text-foreground/80"
+                    )}>
                       {String(projects.length - index).padStart(2, '0')}
                     </span>
                   </div>
-                </Link>
+                </div>
               ))}
+            </div>
+            {/* Right Side: Phone with video */}
+            <div className="col-span-1 relative flex justify-center items-start h-full">
+               <div className="sticky top-28">
+                <div className="relative w-[180px] h-[370px] sm:w-[220px] sm:h-[450px] bg-neutral-800 dark:bg-neutral-900 rounded-[30px] p-2.5 shadow-2xl border-2 border-neutral-700 dark:border-neutral-800 overflow-hidden">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-4 bg-neutral-800 dark:bg-neutral-900 rounded-b-md"></div> {/* Notch */}
+                  <div className="w-full h-full bg-black rounded-[20px] overflow-hidden">
+                    {selectedProject && (
+                        <video
+                            src={selectedProject.videoUrl || selectedProject.imageUrl}
+                            poster={selectedProject.imageUrl}
+                            className="w-full h-full object-cover"
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            key={`mobile-${selectedProject.id}`}
+                        />
+                    )}
+                  </div>
+                </div>
+               </div>
             </div>
         </div>
 
@@ -115,3 +147,4 @@ export function ProjectsSection() {
     </section>
   );
 }
+

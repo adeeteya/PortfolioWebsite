@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster";
+import { Suspense } from 'react';
+import { FirebaseAnalytics } from '@/components/firebase-analytics';
 
 export const metadata: Metadata = {
   title: 'Aditya | Developer Portfolio',
@@ -23,6 +25,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
+        <Suspense fallback={null}>
+            <FirebaseAnalytics />
+        </Suspense>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

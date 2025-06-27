@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
@@ -11,8 +11,19 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// Conditionally initialize Firebase
+let app: FirebaseApp | null;
 
-const analytics = isSupported().then(yes => (yes ? getAnalytics(app) : null));
+if (firebaseConfig.projectId) {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+} else {
+  app = null;
+  console.warn("Firebase projectId is not set. Analytics will be disabled.");
+}
+
+const analytics = app 
+  ? isSupported().then(yes => (yes ? getAnalytics(app as FirebaseApp) : null))
+  : Promise.resolve(null);
+
 
 export { app, analytics };

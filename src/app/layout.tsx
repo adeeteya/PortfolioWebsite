@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Aditya | Developer Portfolio',
   description: 'A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.',
   keywords: ['developer', 'portfolio', 'nextjs', 'tailwindcss', 'react', 'software engineer'],
+  icons: {
+    icon: '/aditya_logo.webp',
+  },
 };
 
 export default function RootLayout({

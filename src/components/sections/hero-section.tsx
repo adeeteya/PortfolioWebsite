@@ -128,8 +128,7 @@ export function HeroSection() {
                       rel="noopener noreferrer"
                       aria-label="Download Resume"
                       className={cn(
-                        "p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors",
-                        (!resumeUrl || resumeUrl === '#') && "cursor-not-allowed opacity-50"
+                        "p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                       )}
                        onClick={(e) => {
                         if (!resumeUrl || resumeUrl === '#') {
@@ -141,7 +140,7 @@ export function HeroSection() {
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>{resumeUrl && resumeUrl !== '#' ? "Resume" : "Loading..."}</p>
+                    <p>Resume</p>
                   </TooltipContent>
                 </Tooltip>
               </div>

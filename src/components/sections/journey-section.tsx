@@ -1,6 +1,5 @@
 "use client";
 
-import type {TimelineEvent} from "@/lib/data";
 import {
   isEducationEvent,
   isVolunteeringEvent,
@@ -13,26 +12,14 @@ import { ExperienceItem } from "@/components/timeline/experience-item";
 import { EducationItem } from "@/components/timeline/education-item";
 import { VolunteeringItem } from "@/components/timeline/volunteering-item";
 import { OrganizationItem } from "@/components/timeline/organization-item";
+import { journeyEvents } from "@/lib/data";
 
-
-interface JourneySectionProps {
-  id: string;
-  title: string;
-  titleHighlight: string;
-  events: TimelineEvent[];
-}
-
-export function JourneySection({
-  id,
-  title,
-  titleHighlight,
-  events,
-}: JourneySectionProps) {
+export function JourneySection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
     <section 
-      id={id} 
+      id="journey" 
       ref={ref} 
       className={cn(
         "relative py-16 md:py-24 bg-background", 
@@ -42,7 +29,7 @@ export function JourneySection({
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(hsl(var(--foreground)/0.1)_1px,transparent_1px)] [background-size:16px_16px]"></div>
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-16">
-          {title} <span className="text-primary">{titleHighlight}</span>
+          My <span className="text-primary">Journey</span>
         </h2>
         <div className="relative">
           {/* Animated Vertical Line */}
@@ -54,7 +41,7 @@ export function JourneySection({
               isVisible ? "scale-y-100" : "scale-y-0"
             )}
           />
-          {events.map((item, index) => {
+          {journeyEvents.map((item, index) => {
             const isLeft = index % 2 !== 0; // For desktop staggering
             if (isEducationEvent(item)) {
               return <EducationItem key={item.id} item={item} isLeft={isLeft} />;

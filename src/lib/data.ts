@@ -426,17 +426,6 @@ export const socialLinks = {
   resume: "/Aditya-Resume.pdf",
 };
 
-export interface NavLink {
-  href: string;
-  label: string;
-}
-
-export const navLinks: NavLink[] = [
-  { href: "#hero", label: "Home" },
-  { href: "#projects", label: "Projects" },
-  { href: "#timeline", label: "Timeline" },
-];
-
 export interface TechStackItem {
   name: string;
   Icon?: LucideIcon | string;

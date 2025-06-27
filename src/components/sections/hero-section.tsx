@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -19,14 +18,12 @@ import { useTheme } from "next-themes";
 import { DrawLineText } from "@/components/ui/draw-line-text";
 import { storage } from "@/lib/firebase";
 import { ref, getDownloadURL } from "firebase/storage";
-import { useToast } from "@/hooks/use-toast";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
   const [isMounted, setIsMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const [resumeUrl, setResumeUrl] = useState<string | null>(null);
-  const { toast } = useToast();
 
   useEffect(() => {
     setIsMounted(true);
@@ -40,16 +37,11 @@ export function HeroSection() {
         .catch((error) => {
           console.error("Error fetching resume URL from Firebase Storage:", error);
           setResumeUrl('#'); // Set a fallback to disable the link on error
-          toast({
-            title: "Could not load resume",
-            description: "Please ensure Firebase Storage is configured correctly and 'Aditya-Resume.pdf' exists.",
-            variant: "destructive",
-          });
         });
     } else {
       setResumeUrl('#'); // Disable if storage is not configured
     }
-  }, [toast]);
+  }, []);
 
   const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 

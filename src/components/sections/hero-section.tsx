@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { DrawLineText } from "@/components/ui/draw-line-text";
 import { storage } from "@/lib/firebase";
-import { ref, getDownloadURL } from "firebase/storage";
+import { ref as storageRef, getDownloadURL } from "firebase/storage";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -29,7 +29,7 @@ export function HeroSection() {
     setIsMounted(true);
 
     if (storage) {
-      const fileRef = ref(storage, 'Aditya-Resume.pdf');
+      const fileRef = storageRef(storage, 'Aditya-Resume.pdf');
       getDownloadURL(fileRef)
         .then((url) => {
           setResumeUrl(url);

@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
+import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -13,12 +14,15 @@ const firebaseConfig = {
 
 // Conditionally initialize Firebase
 let app: FirebaseApp | null;
+let storage;
 
-if (firebaseConfig.projectId) {
+if (firebaseConfig.projectId && firebaseConfig.storageBucket) {
   app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+  storage = getStorage(app);
 } else {
   app = null;
-  console.warn("Firebase projectId is not set. Analytics will be disabled.");
+  storage = null;
+  console.warn("Firebase projectId or storageBucket is not set. Analytics and Storage will be disabled.");
 }
 
 const analytics = app 
@@ -26,4 +30,4 @@ const analytics = app
   : Promise.resolve(null);
 
 
-export { app, analytics };
+export { app, analytics, storage };

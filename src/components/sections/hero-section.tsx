@@ -17,14 +17,31 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { DrawLineText } from "@/components/ui/draw-line-text";
+import { storage } from "@/lib/firebase";
+import { ref, getDownloadURL } from "firebase/storage";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
   const [isMounted, setIsMounted] = useState(false);
   const { resolvedTheme } = useTheme();
+  const [resumeUrl, setResumeUrl] = useState<string | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
+
+    if (storage) {
+      const fileRef = ref(storage, 'Aditya-Resume.pdf');
+      getDownloadURL(fileRef)
+        .then((url) => {
+          setResumeUrl(url);
+        })
+        .catch((error) => {
+          console.error("Error fetching resume URL from Firebase Storage:", error);
+          setResumeUrl('#'); // Set a fallback to disable the link on error
+        });
+    } else {
+      setResumeUrl('#'); // Disable if storage is not configured
+    }
   }, []);
 
   const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
@@ -106,17 +123,25 @@ export function HeroSection() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Link 
-                      href={socialLinks.resume} 
+                      href={resumeUrl || '#'} 
                       target="_blank" 
-                      download 
+                      rel="noopener noreferrer"
                       aria-label="Download Resume"
-                      className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
+                      className={cn(
+                        "p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors",
+                        (!resumeUrl || resumeUrl === '#') && "cursor-not-allowed opacity-50"
+                      )}
+                       onClick={(e) => {
+                        if (!resumeUrl || resumeUrl === '#') {
+                          e.preventDefault();
+                        }
+                      }}
                     >
                       <FileText className="h-6 w-6" />
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Resume</p>
+                    <p>{resumeUrl && resumeUrl !== '#' ? "Resume" : "Loading..."}</p>
                   </TooltipContent>
                 </Tooltip>
               </div>

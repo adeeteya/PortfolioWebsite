@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from "@/components/ui/toaster";
 import { Suspense } from 'react';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
 
 export const metadata: Metadata = {
-  title: 'Aditya | Developer Portfolio',
-  description: 'A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.',
+  title: "Aditya's Portfolio",
+  description: "A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.",
   keywords: ['developer', 'portfolio', 'nextjs', 'tailwindcss', 'react', 'software engineer'],
   icons: {
     icon: '/aditya_logo.webp',
@@ -33,12 +32,10 @@ export default function RootLayout({
         </Suspense>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
-          disableTransitionOnChange
         >
           {children}
-          <Toaster />
         </ThemeProvider>
       </body>
     </html>

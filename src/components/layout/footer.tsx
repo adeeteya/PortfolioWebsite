@@ -94,7 +94,7 @@ export function Footer() {
         {/* External Links Grid */}
         <div className="mb-12">
           <h3 className="text-xl font-headline font-semibold mb-8 text-center text-foreground/80">
-            Connect with me
+            Let's Connect
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl mx-auto">
             {externalLinks.map((linkInfo: ExternalLinkInfo) => {

@@ -15,7 +15,7 @@ export function ProjectsSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section id="projects" ref={ref} className={cn("relative py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <Noise patternAlpha={20} />
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">

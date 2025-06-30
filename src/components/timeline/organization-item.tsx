@@ -2,7 +2,7 @@
 "use client";
 
 import type { OrganizationEvent } from "@/lib/data";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -95,12 +95,13 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
         >
           {isLeft && (
             <DialogTrigger asChild>
-              <Card className={cn(
+              <button className={cn(
+                "rounded-lg border bg-card text-card-foreground shadow-sm text-left",
                 "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:skew-x-2",
                 isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:-translate-x-10"
               )}>
                 {cardContent}
-              </Card>
+              </button>
             </DialogTrigger>
           )}
         </div>
@@ -125,12 +126,13 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
         >
           {!isLeft && (
             <DialogTrigger asChild>
-              <Card className={cn(
+              <button className={cn(
+                "rounded-lg border bg-card text-card-foreground shadow-sm text-left",
                 "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:-skew-x-2",
                 isItemVisible ? "opacity-100 md:translate-x-0" : "opacity-0 md:translate-x-10"
               )}>
                 {cardContent}
-              </Card>
+              </button>
             </DialogTrigger>
           )}
         </div>
@@ -138,12 +140,13 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
         {/* Mobile Card Slot (always on the right of the icon) */}
         <div className="order-1 grow ml-16 md:hidden"> {/* Increased margin for mobile */}
           <DialogTrigger asChild>
-            <Card className={cn(
+            <button className={cn(
+              "rounded-lg border bg-card text-card-foreground shadow-sm text-left",
               "w-full px-6 py-4 transition-all duration-500 ease-out cursor-pointer hover:shadow-2xl hover:border-primary/50 hover:-skew-x-2",
               isItemVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             )}>
               {cardContent}
-            </Card>
+            </button>
           </DialogTrigger>
         </div>
     </div>
@@ -182,3 +185,5 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
+
+    

@@ -8,6 +8,7 @@ import { projects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { Noise } from "@/components/ui/noise";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
@@ -44,58 +45,60 @@ export function ProjectsSection() {
           </div>
 
           {/* Right Side: Interactive Project List */}
-          <div className="flex flex-col justify-center space-y-2 md:space-y-6">
-            {projects.map((project) => (
-              <div
-                key={project.id}
-                onMouseEnter={() => setSelectedProject(project)}
-                className={cn(
-                  "transition-all duration-300 ease-in-out",
-                  selectedProject.id !== project.id && "filter blur-[1.5px] opacity-40 hover:opacity-100 hover:filter-none"
-                )}
-              >
-                <Link
-                  href={project.liveUrl || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn("block group", selectedProject.id !== project.id && "pointer-events-none")}
-                  aria-disabled={selectedProject.id !== project.id}
-                  tabIndex={selectedProject.id !== project.id ? -1 : 0}
-                  aria-label={`View details for ${project.title}`}
+          <ScrollArea className="h-[290px] md:h-[580px] lg:h-[620px] rounded-lg pr-4">
+            <div className="flex flex-col justify-start space-y-2 md:space-y-6">
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  onMouseEnter={() => setSelectedProject(project)}
+                  className={cn(
+                    "transition-all duration-300 ease-in-out",
+                    selectedProject.id !== project.id && "filter blur-[1.5px] opacity-40 hover:opacity-100 hover:filter-none"
+                  )}
                 >
-                  <div
-                    className={cn(
-                      "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full bg-background/50 dark:bg-card/50",
-                      selectedProject.id === project.id
-                        ? "shadow-lg border border-transparent group-hover:border-primary/30"
-                        : "border border-transparent"
-                    )}
+                  <Link
+                    href={project.liveUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn("block group", selectedProject.id !== project.id && "pointer-events-none")}
+                    aria-disabled={selectedProject.id !== project.id}
+                    tabIndex={selectedProject.id !== project.id ? -1 : 0}
+                    aria-label={`View details for ${project.title}`}
                   >
-                    <div className="flex justify-between items-start">
-                      <h3
-                        className={cn(
-                          "font-headline text-base md:text-2xl transition-colors",
-                          selectedProject.id === project.id
-                            ? "italic text-primary dark:text-accent"
-                            : "text-foreground/80"
-                        )}
-                      >
-                        {project.title}
-                      </h3>
-                      {selectedProject.id === project.id ? (
-                        <ArrowRight className="h-5 w-5 md:h-6 md:w-6 text-primary dark:text-accent flex-shrink-0 ml-2 md:ml-4 transition-transform duration-300 group-hover:translate-x-1" />
-                      ) : (
-                        <span className="font-mono text-muted-foreground text-xs md:text-base">{project.year}</span>
+                    <div
+                      className={cn(
+                        "p-3 md:p-6 rounded-2xl transition-all duration-300 w-full bg-background/50 dark:bg-card/50",
+                        selectedProject.id === project.id
+                          ? "shadow-lg border border-transparent group-hover:border-primary/30"
+                          : "border border-transparent"
                       )}
+                    >
+                      <div className="flex justify-between items-start">
+                        <h3
+                          className={cn(
+                            "font-headline text-base md:text-2xl transition-colors",
+                            selectedProject.id === project.id
+                              ? "italic text-primary dark:text-accent"
+                              : "text-foreground/80"
+                          )}
+                        >
+                          {project.title}
+                        </h3>
+                        {selectedProject.id === project.id ? (
+                          <ArrowRight className="h-5 w-5 md:h-6 md:w-6 text-primary dark:text-accent flex-shrink-0 ml-2 md:ml-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        ) : (
+                          <span className="font-mono text-muted-foreground text-xs md:text-base">{project.year}</span>
+                        )}
+                      </div>
+                      <p className="text-muted-foreground text-xs md:text-base mt-2">
+                        {project.description}
+                      </p>
                     </div>
-                    <p className="text-muted-foreground text-xs md:text-base mt-2">
-                      {project.description}
-                    </p>
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </ScrollArea>
         </div>
       </div>
     </section>

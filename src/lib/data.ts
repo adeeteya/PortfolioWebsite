@@ -549,5 +549,4 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "WakaTime", url: "https://wakatime.com/@adeeteya", iconSlug: "wakatime" },
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
-  { name: "Read.cv", url: "https://read.cv/adeeteya", IconComponent: FileText },
 ];

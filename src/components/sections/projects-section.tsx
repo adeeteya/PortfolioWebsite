@@ -23,29 +23,26 @@ export function ProjectsSection() {
         </h2>
         
         <div className="grid grid-cols-2 gap-4 md:gap-8 items-start">
-          {/* Left Side: Mobile Phone Frame - Sticky on all screens */}
+          {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-start">
-            <div className="relative w-[140px] h-[290px] md:w-[280px] md:h-[580px] lg:w-[300px] lg:h-[620px] bg-neutral-800 dark:bg-neutral-900 rounded-[20px] md:rounded-[40px] p-2 md:p-4 shadow-2xl border-4 border-neutral-700 dark:border-neutral-800 overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-4 md:w-20 md:h-5 bg-neutral-800 dark:bg-neutral-900 rounded-b-lg"></div> {/* Notch */}
-              <div className="w-full h-full bg-black rounded-[14px] md:rounded-[28px] overflow-hidden">
-                {selectedProject && (
-                   <video
-                      src={selectedProject.videoUrl || selectedProject.imageUrl}
-                      poster={selectedProject.imageUrl}
-                      className="w-full h-full object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      key={selectedProject.id}
+            <div className="relative w-[180px] h-[360px] md:w-[280px] md:h-[560px] lg:w-[320px] lg:h-[640px] bg-card/50 rounded-2xl shadow-lg overflow-hidden border">
+                {selectedProject && selectedProject.videoUrl && (
+                  <video
+                    src={selectedProject.videoUrl}
+                    poster={selectedProject.imageUrl}
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    key={selectedProject.id} // Re-renders the video element when the project changes
                   />
                 )}
-              </div>
             </div>
           </div>
 
           {/* Right Side: Interactive Project List */}
-          <ScrollArea className="h-[290px] md:h-[580px] lg:h-[620px] rounded-lg pr-4">
+          <ScrollArea className="h-[360px] md:h-[560px] lg:h-[640px] rounded-lg pr-4">
             <div className="flex flex-col justify-start space-y-2 md:space-y-6">
               {projects.map((project) => (
                 <div

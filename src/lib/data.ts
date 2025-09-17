@@ -449,9 +449,9 @@ export interface Project {
   description: string;
   technologies: string[];
   imageUrl: string;
+  videoUrl?: string;
   liveUrl?: string;
   repoUrl?: string;
-  videoUrl?: string;
   year: number;
 }
 

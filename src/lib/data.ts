@@ -486,7 +486,7 @@ export const projects: Project[] = [
     imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Sneakerx-promo.mp4",
     repoUrl: "https://github.com/adeeteya/sneakerx",
-    year: 2022,
+    year: 2021,
   },
 ];
 

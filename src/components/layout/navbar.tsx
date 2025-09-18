@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FolderKanban, Home, Briefcase } from 'lucide-react';
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
@@ -17,6 +19,7 @@ export function Navbar() {
   const isMobile = useIsMobile();
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const mobileCollapseTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
 
   const navItems = useMemo(() => [
     { href: "#hero", label: "Home", Icon: Home, isExternal: false },
@@ -96,8 +99,31 @@ export function Navbar() {
 
   const isEffectivelyExpanded = isMobile ? (isMobileExpanded || isAtTop) : (isHovered || isAtTop);
 
+  useGSAP(() => {
+    if (navRef.current) {
+      const mobileExpandedWidth = 240; // w-60
+      const desktopExpandedWidth = 630;
+      const collapsedWidth = 72; // w-[72px]
+
+      const targetWidth = isEffectivelyExpanded 
+        ? (isMobile ? mobileExpandedWidth : desktopExpandedWidth) 
+        : collapsedWidth;
+
+      const targetPadding = isEffectivelyExpanded ? (isMobile ? 12 : 16) : 8;
+
+      gsap.to(navRef.current, {
+        width: targetWidth,
+        paddingLeft: targetPadding,
+        paddingRight: targetPadding,
+        duration: 0.8,
+        ease: "elastic.out(1, 0.75)",
+      });
+    }
+  }, [isEffectivelyExpanded, isMobile], { scope: navRef });
+
   return (
     <div
+      ref={navRef}
       onMouseEnter={() => !isMobile && setIsHovered(true)}
       onMouseLeave={() => !isMobile && setIsHovered(false)}
       className={cn(
@@ -105,11 +131,8 @@ export function Navbar() {
         "flex items-center",
         "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass",
         "border border-white/20 dark:border-white/10",
-        "rounded-full transition-all duration-500 ease-in-out",
-        isEffectivelyExpanded
-          ? "w-60 max-w-[calc(100vw-1.25rem)] px-3 sm:px-4 sm:w-[630px] sm:max-w-none"
-          : "w-[72px] px-2",
-        "h-[60px]"
+        "rounded-full",
+        "h-[60px] w-[72px] px-2"
       )}
     >
       <button
@@ -162,10 +185,10 @@ export function Navbar() {
 
       <nav
         className={cn(
-          "flex items-center justify-center flex-grow overflow-hidden transition-all duration-500 ease-in-out",
+          "flex items-center justify-center flex-grow overflow-hidden transition-opacity duration-300 ease-in-out",
           isEffectivelyExpanded
-            ? "opacity-100 max-w-full mx-1 sm:mx-4"
-            : "opacity-0 max-w-0 mx-0 pointer-events-none"
+            ? "opacity-100 mx-1 sm:mx-4"
+            : "opacity-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
       >

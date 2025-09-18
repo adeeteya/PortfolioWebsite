@@ -96,7 +96,7 @@ export function ProjectsSection() {
                   )}
                 >
                   <Link
-                    href={project.liveUrl || '#'}
+                    href={project.repoUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn("block group", selectedProject.id !== project.id && "pointer-events-none")}

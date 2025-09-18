@@ -58,6 +58,12 @@ function SplashCursor({
     let pointers = [new pointerPrototype()];
 
     const { gl, ext } = getWebGLContext(canvas);
+
+    if (!gl) {
+      console.error("WebGL not supported or context could not be created.");
+      return;
+    }
+
     if (!ext.supportLinearFiltering) {
       config.DYE_RESOLUTION = 256;
       config.SHADING = false;
@@ -77,6 +83,11 @@ function SplashCursor({
         gl =
           canvas.getContext("webgl", params) ||
           canvas.getContext("experimental-webgl", params);
+
+      if (!gl) {
+        return { gl: null, ext: {} };
+      }
+
       let halfFloat;
       let supportLinearFiltering;
       if (isWebGL2) {
@@ -603,6 +614,11 @@ function SplashCursor({
       const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
       gl.disable(gl.BLEND);
 
+      if (!rgba || !rg || !r) {
+        console.error("Failed to get supported texture formats.");
+        return;
+      }
+
       if (!dye)
         dye = createDoubleFBO(
           dyeRes.width,
@@ -797,8 +813,10 @@ function SplashCursor({
       if (resizeCanvas()) initFramebuffers();
       updateColors(dt);
       applyInputs();
-      step(dt);
-      render(null);
+      if (dye && velocity && curl && pressure) {
+        step(dt);
+        render(null);
+      }
       requestAnimationFrame(updateFrame);
     }
 
@@ -1004,6 +1022,7 @@ function SplashCursor({
     }
 
     function splat(x, y, dx, dy, color) {
+      if (!velocity || !dye) return;
       splatProgram.bind();
       gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
       gl.uniform1f(
@@ -1231,7 +1250,11 @@ function SplashCursor({
       }
     });
 
-    updateFrame();
+    let animationFrameId = requestAnimationFrame(updateFrame);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     SIM_RESOLUTION,
@@ -1258,3 +1281,5 @@ function SplashCursor({
 }
 
 export { SplashCursor };
+
+    

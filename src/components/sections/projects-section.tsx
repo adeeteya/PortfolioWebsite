@@ -31,7 +31,7 @@ export function ProjectsSection() {
             } catch (error) {
               console.error(`Error fetching video URL for ${project.videoFileName}:`, error);
               // Return project without videoUrl if fetch fails
-              return { ...project, videoUrl: project.imageUrl }; 
+              return { ...project, videoUrl: undefined }; 
             }
           }
           return project;
@@ -71,7 +71,6 @@ export function ProjectsSection() {
                 {selectedProject && selectedProject.videoUrl && (
                   <video
                     src={selectedProject.videoUrl}
-                    poster={selectedProject.imageUrl}
                     className="max-w-full max-h-full object-contain"
                     autoPlay
                     muted

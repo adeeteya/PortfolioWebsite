@@ -1,18 +1,55 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { projects, type Project } from "@/lib/data";
+import { projects as initialProjects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { Noise } from "@/components/ui/noise";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { storage } from "@/lib/firebase";
+import { ref as storageRef, getDownloadURL } from "firebase/storage";
 
 export function ProjectsSection() {
+  const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+
+  useEffect(() => {
+    const fetchVideoUrl = async () => {
+      if (storage) {
+        try {
+          const fileRef = storageRef(storage, 'Classipod-promo.mp4');
+          const url = await getDownloadURL(fileRef);
+          
+          setProjects(prevProjects => {
+            const updatedProjects = prevProjects.map(p => 
+              p.id === 'project1' ? { ...p, videoUrl: url } : p
+            );
+            // If the currently selected project is the one we just updated, update the selectedProject state as well
+            if (selectedProject.id === 'project1') {
+              setSelectedProject(updatedProjects.find(p => p.id === 'project1')!);
+            }
+            return updatedProjects;
+          });
+
+        } catch (error) {
+          console.error("Error fetching video URL from Firebase Storage:", error);
+        }
+      }
+    };
+
+    fetchVideoUrl();
+  }, []); // Run only on mount
+
+
+  const handleProjectSelect = (project: Project) => {
+    // Find the project from the potentially updated state
+    const projectWithLatestUrl = projects.find(p => p.id === project.id);
+    setSelectedProject(projectWithLatestUrl || project);
+  };
 
   return (
     <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
@@ -47,7 +84,7 @@ export function ProjectsSection() {
               {projects.map((project) => (
                 <div
                   key={project.id}
-                  onMouseEnter={() => setSelectedProject(project)}
+                  onMouseEnter={() => handleProjectSelect(project)}
                   className={cn(
                     "transition-all duration-300 ease-in-out",
                     selectedProject.id !== project.id && "filter blur-[1.5px] opacity-40 hover:opacity-100 hover:filter-none"

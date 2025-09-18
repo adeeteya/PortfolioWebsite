@@ -33,7 +33,7 @@ export function HeroSection() {
       const fileRef = storageRef(storage, 'Aditya_Ramesh_Resume.pdf');
       getDownloadURL(fileRef)
         .then((url) => {
-          setResumeUrl(`${url}?utm_source=resume`);
+          setResumeUrl(url);
         })
         .catch((error) => {
           console.error("Error fetching resume URL from Firebase Storage:", error);

@@ -450,6 +450,7 @@ export interface Project {
   technologies: string[];
   imageUrl: string;
   videoUrl?: string;
+  videoFileName?: string; // New field for Firebase Storage filename
   liveUrl?: string;
   repoUrl?: string;
   year: number;
@@ -462,18 +463,18 @@ export const projects: Project[] = [
     description: "A local music player app designed to capture the nostalgic essence of the iconic iPod Classic.",
     technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
     imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "/project-recording-1.mp4",
+    videoFileName: "Classipod-promo.mp4",
     liveUrl: "#",
     repoUrl: "#",
     year: 2024,
   },
   {
     id: "project2",
-    title: "Task Management App",
-    description: "A collaborative task management app built with Flutter and Firebase.",
+    title: "Awake",
+    description: "Awake is a customizable alarm application built with Flutter. Set repeating alarms, choose fun ways to dismiss them and fine‑tune every aspect of how they ring",
     technologies: ["Flutter", "Firebase", "Dart"],
     imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "/project-recording-2.mp4",
+    videoFileName: "Awake-promo.mp4",
     liveUrl: "#",
     year: 2023,
   },

@@ -18,31 +18,36 @@ export function ProjectsSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   useEffect(() => {
-    const fetchVideoUrl = async () => {
-      if (storage) {
-        try {
-          const fileRef = storageRef(storage, 'Classipod-promo.mp4');
-          const url = await getDownloadURL(fileRef);
-          
-          setProjects(prevProjects => {
-            const updatedProjects = prevProjects.map(p => 
-              p.id === 'project1' ? { ...p, videoUrl: url } : p
-            );
-            // If the currently selected project is the one we just updated, update the selectedProject state as well
-            if (selectedProject.id === 'project1') {
-              setSelectedProject(updatedProjects.find(p => p.id === 'project1')!);
-            }
-            return updatedProjects;
-          });
+    const fetchVideoUrls = async () => {
+      if (!storage) return;
 
-        } catch (error) {
-          console.error("Error fetching video URL from Firebase Storage:", error);
-        }
+      const updatedProjects = await Promise.all(
+        initialProjects.map(async (project) => {
+          if (project.videoFileName) {
+            try {
+              const fileRef = storageRef(storage, project.videoFileName);
+              const url = await getDownloadURL(fileRef);
+              return { ...project, videoUrl: url };
+            } catch (error) {
+              console.error(`Error fetching video URL for ${project.videoFileName}:`, error);
+              // Return project without videoUrl if fetch fails
+              return { ...project, videoUrl: project.imageUrl }; 
+            }
+          }
+          return project;
+        })
+      );
+      
+      setProjects(updatedProjects);
+      // Ensure the initially selected project also has the fetched URL
+      const initialSelectedProject = updatedProjects.find(p => p.id === initialProjects[0].id);
+      if (initialSelectedProject) {
+        setSelectedProject(initialSelectedProject);
       }
     };
 
-    fetchVideoUrl();
-  }, []); // Run only on mount
+    fetchVideoUrls();
+  }, []); 
 
 
   const handleProjectSelect = (project: Project) => {
@@ -54,7 +59,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <Noise patternAlpha={20} />
-      <div className="container mx-auto">
+      <div className="container mx-auto px-0">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary">Projects</span>
         </h2>

@@ -66,7 +66,7 @@ export function isOrganizationEvent(event: TimelineEvent): event is Organization
 }
 
 export function isVolunteeringEvent(event: TimelineEvent): event is VolunteeringEvent {
-  return 'organization' in event && 'role' in event && 'cause' in event; 
+  return 'organization' in event && 'role' in event && 'cause' in event;
 }
 
 
@@ -78,7 +78,7 @@ const experienceEntries: ExperienceEvent[] = [
     startDate: new Date(Date.UTC(2024, 7, 1)),
     endDate: null,
     location: "New York, United States",
-    skills: ["Flutter", "Java","PostgreSQL", "Firebase", "Figma", "CI/CD", "Google Cloud", "UI/UX", "Agile", "JIRA"],
+    skills: ["Flutter", "Java", "PostgreSQL", "Firebase", "Figma", "CI/CD", "Google Cloud", "UI/UX", "Agile", "JIRA"],
     description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
 
 🔧 Technical Leadership & Architecture
@@ -111,7 +111,7 @@ const experienceEntries: ExperienceEvent[] = [
     startDate: new Date(Date.UTC(2022, 8, 1)),
     endDate: new Date(Date.UTC(2022, 9, 1)),
     location: "London, United Kingdom",
-    skills: ["Flutter","Firebase", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
+    skills: ["Flutter", "Firebase", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
     description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
 
 🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
@@ -128,7 +128,7 @@ const experienceEntries: ExperienceEvent[] = [
     startDate: new Date(Date.UTC(2022, 6, 1)),
     endDate: new Date(Date.UTC(2022, 8, 1)),
     location: "Bengaluru, India",
-    skills: ["Flutter", "Firebase","UI/UX","GitHub", "UPI Integration", "Figma"],
+    skills: ["Flutter", "Firebase", "UI/UX", "GitHub", "UPI Integration", "Figma"],
     description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
 
 🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
@@ -461,22 +461,22 @@ export const projects: Project[] = [
     id: "project1",
     title: "ClassiPod",
     description: "A local music player app designed to capture the nostalgic essence of the iconic iPod Classic.",
-    technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
+    technologies: ["Flutter", "Kotlin", "C++", "Linux", "Dart", "CI/CD"],
     imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Classipod-promo.mp4",
-    liveUrl: "#",
-    repoUrl: "#",
+    liveUrl: "https://adeeteya.github.io/Classipod/",
+    repoUrl: "https://github.com/adeeteya/Classipod",
     year: 2024,
   },
   {
     id: "project2",
     title: "Awake",
     description: "Awake is a customizable alarm application built with Flutter. Set repeating alarms, choose fun ways to dismiss them and fine‑tune every aspect of how they ring",
-    technologies: ["Flutter", "Firebase", "Dart"],
+    technologies: ["Flutter", "Kotlin", "Dart"],
     imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Awake-promo.mp4",
-    liveUrl: "#",
-    year: 2023,
+    repoUrl: "https://github.com/adeeteya/Awake-AlarmApp",
+    year: 2025,
   },
   {
     id: "project3",
@@ -485,7 +485,7 @@ export const projects: Project[] = [
     technologies: ["Flutter", "Firebase", "Dart"],
     imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Sneakerx-promo.mp4",
-    repoUrl: "#",
+    repoUrl: "https://github.com/adeeteya/sneakerx",
     year: 2022,
   },
 ];
@@ -542,4 +542,4 @@ export const externalLinks: ExternalLinkInfo[] = [
 ];
 
 
-    
+

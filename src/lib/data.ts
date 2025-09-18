@@ -486,7 +486,17 @@ export const projects: Project[] = [
     imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Sneakerx-promo.mp4",
     repoUrl: "https://github.com/adeeteya/sneakerx",
-    year: 2021,
+    year: 2022,
+  },
+  {
+    id: "project4",
+    title: "Tennis Serve Analysis",
+    description: "The Tennis Serve Analysis App is a mobile application designed to revolutionize the way tennis players analyze and improve their serves. Leveraging machine learning algorithms and computer vision techniques, the app provides users with personalized feedback of their serves.",
+    technologies: ["Flutter", "Python", "Computer Vision", "Machine Learning"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Tennis-Serve-Analysis-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/Tennis-Serve-Analysis",
+    year: 2024,
   },
 ];
 
@@ -540,9 +550,3 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
 ];
-
-
-
-
-
-    

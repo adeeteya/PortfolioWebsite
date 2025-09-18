@@ -530,7 +530,7 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Patreon", url: "https://patreon.com/adeeteya", iconSlug: "patreon" },
   { name: "Buy Me a Coffee", url: "https://buymeacoffee.com/adeeteya", iconSlug: "buymeacoffee" },
   { name: "Goodreads", url: "https://goodreads.com/adeeteya", iconSlug: "goodreads" },
-  { name: "Tumblr", url: "https://www.tumblr.com/blog/adeeteya", iconSlug: "tumblr" },
+  { name: "Tumblr", url: "https://www.tumblr.com/adeeteya", iconSlug: "tumblr" },
   { name: "Gumroad", url: "https://adeeteya.gumroad.com/", iconSlug: "gumroad" },
   { name: "Steam", url: "https://steamcommunity.com/id/adeeteya", iconSlug: "steam" },
   { name: "Calendly", url: "https://calendly.com/adeeteya", iconSlug: "calendly" },

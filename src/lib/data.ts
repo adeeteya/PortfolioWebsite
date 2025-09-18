@@ -517,7 +517,7 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "YouTube", url: "https://www.youtube.com/@adeeteya", iconSlug: "youtube" },
   { name: "Product Hunt", url: "https://www.producthunt.com/@adeeteya", iconSlug: "producthunt" },
   { name: "Telegram", url: "https://t.me/adeeteya", iconSlug: "telegram" },
-  { name: "TikTok", url: "https://tiktok.com/adeeteya", iconSlug: "tiktok" },
+  { name: "TikTok", url: "https://www.tiktok.com/@adeeteya", iconSlug: "tiktok" },
   { name: "Substack", url: "https://adeeteya.substack.com/", iconSlug: "substack" },
   { name: "Threads", url: "https://www.threads.net/@adeeteya", iconSlug: "threads" },
   { name: "Dribbble", url: "https://dribbble.com/adeeteya", iconSlug: "dribbble" },

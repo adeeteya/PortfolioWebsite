@@ -115,7 +115,7 @@ export function Navbar() {
         width: targetWidth,
         paddingLeft: targetPadding,
         paddingRight: targetPadding,
-        duration: 2,
+        duration: 1,
         ease: "elastic.out(1, 0.8)",
       });
     }
@@ -230,7 +230,7 @@ export function Navbar() {
       </nav>
 
       <div className={cn(
-        "flex-shrink-0 transition-opacity duration-500 ease-in-out",
+        "flex-shrink-0 transition-opacity duration-150 ease-in-out",
         isEffectivelyExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
       )}>
         <ThemeToggle />

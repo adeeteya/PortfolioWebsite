@@ -488,17 +488,6 @@ export const projects: Project[] = [
     repoUrl: "#",
     year: 2022,
   },
-  {
-    id: "project4",
-    title: "Personal Portfolio",
-    description: "Designing the path to a successful financial life.",
-    technologies: ["Next.js", "Tailwind", "Framer Motion"],
-    imageUrl: "https://placehold.co/1080x1920.png",
-    videoUrl: "/project-recording-4.mp4",
-    liveUrl: "#",
-    repoUrl: "#",
-    year: 2024,
-  },
 ];
 
 

@@ -62,7 +62,7 @@ export function ProjectsSection() {
         <div className="grid grid-cols-2 gap-4 md:gap-8 items-start">
           {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-start">
-            <div className="relative w-[180px] h-[360px] md:w-[280px] md:h-[560px] lg:w-[320px] lg:h-[640px] bg-card/50 rounded-2xl shadow-lg overflow-hidden border">
+            <div className="overflow-hidden">
                 {selectedProject && selectedProject.videoUrl && (
                   <video
                     src={selectedProject.videoUrl}

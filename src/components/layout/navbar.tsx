@@ -115,8 +115,8 @@ export function Navbar() {
         width: targetWidth,
         paddingLeft: targetPadding,
         paddingRight: targetPadding,
-        duration: 0.8,
-        ease: "elastic.out(1, 0.75)",
+        duration: 1.2,
+        ease: "elastic.out(1, 0.8)",
       });
     }
   }, [isEffectivelyExpanded, isMobile], { scope: navRef });

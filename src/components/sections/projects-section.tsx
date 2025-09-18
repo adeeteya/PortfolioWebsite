@@ -59,7 +59,7 @@ export function ProjectsSection() {
           My <span className="text-primary">Projects</span>
         </h2>
         
-        <div className="grid grid-cols-2 gap-4 md:gap-8 items-start">
+        <div className="grid grid-cols-2 gap-4 md:gap-8 items-center">
           {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-center">
             <div className="overflow-hidden">

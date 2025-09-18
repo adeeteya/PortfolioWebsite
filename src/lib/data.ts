@@ -458,8 +458,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "project1",
-    title: "E-commerce Platform",
-    description: "Celebrating a couple's financial journey together.",
+    title: "ClassiPod",
+    description: "A local music player app designed to capture the nostalgic essence of the iconic iPod Classic.",
     technologies: ["Next.js", "Stripe", "Tailwind CSS", "Supabase"],
     imageUrl: "https://placehold.co/1080x1920.png",
     videoUrl: "/project-recording-1.mp4",
@@ -550,3 +550,6 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
 ];
+
+
+    

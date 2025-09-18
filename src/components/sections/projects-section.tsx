@@ -61,13 +61,13 @@ export function ProjectsSection() {
         
         <div className="grid grid-cols-2 gap-4 md:gap-8 items-center">
           {/* Left Side: Media Display - Sticky on all screens */}
-          <div className="sticky top-24 flex justify-center items-center">
-            <div className="overflow-hidden">
+          <div className="sticky top-24 flex justify-center items-center h-[360px] md:h-[560px] lg:h-[640px]">
+            <div className="overflow-hidden w-full h-full flex items-center justify-center">
                 {selectedProject && selectedProject.videoUrl && (
                   <video
                     src={selectedProject.videoUrl}
                     poster={selectedProject.imageUrl}
-                    className="w-full h-full object-contain"
+                    className="max-w-full max-h-full object-contain"
                     autoPlay
                     muted
                     loop

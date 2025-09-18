@@ -30,7 +30,7 @@ export function HeroSection() {
     setIsMounted(true);
 
     if (storage) {
-      const fileRef = storageRef(storage, 'Aditya-Resume.pdf');
+      const fileRef = storageRef(storage, 'Aditya_Ramesh_Resume.pdf');
       getDownloadURL(fileRef)
         .then((url) => {
           setResumeUrl(`${url}?utm_source=resume`);

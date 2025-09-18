@@ -423,7 +423,7 @@ export const socialLinks = {
   github: "https://github.com/adeeteya?utm_source=portfolio",
   email: "mailto:adeeteya@gmail.com",
   phone: "tel:+12603872299",
-  resume: "/Aditya-Resume.pdf",
+  resume: "/Aditya_Ramesh_Resume.pdf",
 };
 
 export interface TechStackItem {

@@ -54,7 +54,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       <Noise patternAlpha={20} />
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary">Projects</span>
         </h2>

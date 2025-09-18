@@ -115,7 +115,7 @@ export function Navbar() {
         width: targetWidth,
         paddingLeft: targetPadding,
         paddingRight: targetPadding,
-        duration: 1.2,
+        duration: 2,
         ease: "elastic.out(1, 0.8)",
       });
     }

@@ -528,6 +528,16 @@ export const projects: Project[] = [
     repoUrl: "http://github.com/adeeteya/Ssn-bt",
     year: 2022,
   },
+  {
+    id: "project8",
+    title: "Smart Plant Irrigation System",
+    description: "An IoT-based automatic plant watering system that monitors soil moisture and waters plants as needed. The system includes a mobile app that enables remote monitoring and manual control of watering operations.",
+    technologies: ["IoT", "Flutter", "Firebase"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Smart-Plant-Watering-System-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/SmartPlantIrrigationSystem",
+    year: 2022,
+  },
 ];
 
 

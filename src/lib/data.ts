@@ -498,6 +498,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/Tennis-Serve-Analysis",
     year: 2024,
   },
+  {
+    id: "project5",
+    title: "Timberr",
+    description: "A fully functional Furniture App Clone made using Flutter, Supabase and Getx State Management.",
+    technologies: ["Flutter", "Supabase", "GetX"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Timberr-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/FlutterFurnitureApp",
+    year: 2022,
+  },
 ];
 
 

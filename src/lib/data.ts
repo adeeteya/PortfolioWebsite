@@ -508,6 +508,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/FlutterFurnitureApp",
     year: 2022,
   },
+  {
+    id: "project6",
+    title: "Cupertino Height Picker",
+    description: "A seamless Cupertino-style height picker widget for Flutter. Supports height selection in both centimeters (metric) and feet/inches (imperial).",
+    technologies: ["Flutter", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Cupertino-Height-Picker.mp4",
+    repoUrl: "https://github.com/adeeteya/cupertino_height_picker",
+    year: 2024,
+  },
 ];
 
 

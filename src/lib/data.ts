@@ -518,6 +518,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/cupertino_height_picker",
     year: 2024,
   },
+  {
+    id: "project7",
+    title: "Bus Tracking System",
+    description: "Two Bus Tracking Apps for Drivers/Users of SSN college of engineering",
+    technologies: ["Flutter", "Firebase"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Bus-Tracking-App-promo.mp4",
+    repoUrl: "http://github.com/adeeteya/Ssn-bt",
+    year: 2022,
+  },
 ];
 
 

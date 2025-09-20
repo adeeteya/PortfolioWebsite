@@ -538,6 +538,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/SmartPlantIrrigationSystem",
     year: 2022,
   },
+  {
+    id: "project9",
+    title: "Digital Calculator",
+    description: "A neumorphic themed digital calculator which has keyboard support (external bluetooth keyboard) and a few useful shortcuts for quick and easy access.",
+    technologies: ["Flutter", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Digital-Calculator-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/DigitalCalculator",
+    year: 2021,
+  },
 ];
 
 

@@ -558,6 +558,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/Hopon",
     year: 2022,
   },
+  {
+    id: "project11",
+    title: "Font Gallery",
+    description: "Font Gallery app showcases how different Font Families with their different variations (Style, Weight and Size) look. You could switch between light and dark modes and also compare different font families.",
+    technologies: ["Flutter", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Font-Gallery-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/FontGallery",
+    year: 2022,
+  },
 ];
 
 

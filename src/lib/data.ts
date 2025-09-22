@@ -608,6 +608,15 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/FlutterMarkdownEditor",
     year: 2023,
   },
+  {
+    id: "project16",
+    title: "Personal Finance Tracker",
+    description: "Developed as part of the Nalaiya Thiran initiative by the Government of Tamil Nadu, India, in collaboration with IBM, this full-stack, containerized web application enables seamless tracking of personal income and expenses with a user-defined budget cycle.",
+    technologies: ["Docker", "Kubernetes", "Flask", "React", "PostgreSQL", "IBM Cloud", "Red Hat OpenShift"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Personal-Finance-Tracker-promo.mp4",
+    year: 2023,
+  },
 ];
 
 

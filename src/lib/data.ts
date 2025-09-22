@@ -598,6 +598,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/FlutterTodoList",
     year: 2022,
   },
+  {
+    id: "project15",
+    title: "Markdown Editor",
+    description: "It opens \".md\" files directly from explorer, provides text styling options, effortless link addition, Light and Dark Theme Modes, Multiple View Modes.",
+    technologies: ["Flutter", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Markdown-Editor-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/FlutterMarkdownEditor",
+    year: 2023,
+  },
 ];
 
 

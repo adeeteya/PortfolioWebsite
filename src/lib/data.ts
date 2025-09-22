@@ -450,7 +450,9 @@ export interface Project {
   technologies: string[];
   imageUrl: string;
   videoUrl?: string;
-  videoFileName?: string; // New field for Firebase Storage filename
+  videoFileName?: string;
+  pdfUrl?: string;
+  pdfFileName?: string;
   liveUrl?: string;
   repoUrl?: string;
   year: number;
@@ -617,6 +619,16 @@ export const projects: Project[] = [
     videoFileName: "Personal-Finance-Tracker-promo.mp4",
     year: 2023,
   },
+  {
+    id: "project17",
+    title: "GistTerms",
+    description: "Advanced Natural Language Processing (NLP) project designed to analyze Terms of Service (ToS) documents. It identifies and categorizes sentences based on their content and risk level",
+    technologies: ["Python", "NLP", "Machine Learning"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    pdfFileName: "Gist-Terms-Research-Paper.pdf",
+    repoUrl: "https://github.com/adeeteya/CS-59000-NLP-Final-Project",
+    year: 2024,
+  },
 ];
 
 
@@ -669,3 +681,5 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
 ];
+
+    

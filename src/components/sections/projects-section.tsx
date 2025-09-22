@@ -18,40 +18,48 @@ export function ProjectsSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   useEffect(() => {
-    const fetchVideoUrls = async () => {
+    const fetchMediaUrls = async () => {
       if (!storage) return;
 
       const updatedProjects = await Promise.all(
         initialProjects.map(async (project) => {
+          let videoUrl: string | undefined;
+          let pdfUrl: string | undefined;
+
           if (project.videoFileName) {
             try {
               const fileRef = storageRef(storage, project.videoFileName);
-              const url = await getDownloadURL(fileRef);
-              return { ...project, videoUrl: url };
+              videoUrl = await getDownloadURL(fileRef);
             } catch (error) {
               console.error(`Error fetching video URL for ${project.videoFileName}:`, error);
-              // Return project without videoUrl if fetch fails
-              return { ...project, videoUrl: undefined }; 
             }
           }
-          return project;
+          
+          if (project.pdfFileName) {
+            try {
+              const fileRef = storageRef(storage, project.pdfFileName);
+              pdfUrl = await getDownloadURL(fileRef);
+            } catch (error) {
+              console.error(`Error fetching PDF URL for ${project.pdfFileName}:`, error);
+            }
+          }
+
+          return { ...project, videoUrl, pdfUrl };
         })
       );
       
       setProjects(updatedProjects);
-      // Ensure the initially selected project also has the fetched URL
       const initialSelectedProject = updatedProjects.find(p => p.id === initialProjects[0].id);
       if (initialSelectedProject) {
         setSelectedProject(initialSelectedProject);
       }
     };
 
-    fetchVideoUrls();
+    fetchMediaUrls();
   }, []); 
 
 
   const handleProjectSelect = (project: Project) => {
-    // Find the project from the potentially updated state
     const projectWithLatestUrl = projects.find(p => p.id === project.id);
     setSelectedProject(projectWithLatestUrl || project);
   };
@@ -68,7 +76,13 @@ export function ProjectsSection() {
           {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-center h-[360px] md:h-[560px] lg:h-[640px]">
             <div className="overflow-hidden w-full h-full flex items-center justify-center">
-                {selectedProject && selectedProject.videoUrl && (
+                {selectedProject && selectedProject.pdfUrl ? (
+                  <iframe
+                    src={selectedProject.pdfUrl}
+                    className="w-full h-full border-0"
+                    title={selectedProject.title}
+                  />
+                ) : selectedProject && selectedProject.videoUrl ? (
                   <video
                     src={selectedProject.videoUrl}
                     className="max-w-full max-h-full object-contain"
@@ -78,6 +92,10 @@ export function ProjectsSection() {
                     playsInline
                     key={selectedProject.id} // Re-renders the video element when the project changes
                   />
+                ) : (
+                  <div className="w-full h-full bg-muted/30 flex items-center justify-center">
+                    <p className="text-muted-foreground">Media loading...</p>
+                  </div>
                 )}
             </div>
           </div>
@@ -142,3 +160,5 @@ export function ProjectsSection() {
     </section>
   );
 }
+
+    

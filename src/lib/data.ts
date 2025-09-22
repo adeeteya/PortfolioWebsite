@@ -578,6 +578,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/EasyPong",
     year: 2022,
   },
+  {
+    id: "project13",
+    title: "Random Face Generator",
+    description: "A flutter app to generate random faces. The Generated faces do not actually exist in real life.",
+    technologies: ["Flutter", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Random-Face-Generator-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/Random-Face-Generator",
+    year: 2021,
+  },
 ];
 
 

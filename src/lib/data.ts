@@ -639,6 +639,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/Eventure",
     year: 2023,
   },
+  {
+    id: "project19",
+    title: "SAA Chatbot",
+    description: "SAA is an innovative, AI-powered chatbot designed to transform academic workflows for students and professors alike.",
+    technologies: ["AI", "NLP", "Machine Learning"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    pdfFileName: "SAA-Chatbot-Project-Report.pdf",
+    repoUrl: "https://adeeteya.wixsite.com/pfw-chatbot",
+    year: 2023,
+  },
 ];
 
 

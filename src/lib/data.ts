@@ -548,6 +548,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/DigitalCalculator",
     year: 2021,
   },
+  {
+    id: "project10",
+    title: "Hop On",
+    description: "The project combines a physical rollable mat with LED lighting and sensors, providing a unique and interactive indoor gaming experience. The mobile app serves as the interface to control and enhance the gameplay.",
+    technologies: ["IoT", "Flutter"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Hop-On-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/Hopon",
+    year: 2022,
+  },
 ];
 
 

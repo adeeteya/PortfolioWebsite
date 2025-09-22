@@ -588,6 +588,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/Random-Face-Generator",
     year: 2021,
   },
+  {
+    id: "project14",
+    title: "Todo List",
+    description: "Todo List is a simple cross-platform Todo App Built using Flutter and Firebase, designed to keep you productive on Android, Web, and Windows. The app is responsive, follows Material3 guidelines and is rich with animations.",
+    technologies: ["Flutter", "Firebase"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Todo-List-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/FlutterTodoList",
+    year: 2022,
+  },
 ];
 
 

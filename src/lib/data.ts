@@ -568,6 +568,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/FontGallery",
     year: 2022,
   },
+  {
+    id: "project12",
+    title: "Easy Pong",
+    description: "A classic Pong game built using Flutter and the Flame game engine! Easy Pong provides a smooth and engaging experience with modern UI and simple controls.",
+    technologies: ["Flutter", "Flame Engine"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Easy-Pong-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/EasyPong",
+    year: 2022,
+  },
 ];
 
 

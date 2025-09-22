@@ -649,6 +649,16 @@ export const projects: Project[] = [
     repoUrl: "https://adeeteya.wixsite.com/pfw-chatbot",
     year: 2023,
   },
+  {
+    id: "project20",
+    title: "Meta Music",
+    description: "MetaMusic is a comprehensive open-source music database project aimed at creating a centralized platform for storing, organizing, and accessing music-related information.",
+    technologies: [],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    pdfFileName: "Meta-Music-Project-Report.pdf",
+    repoUrl: "https://github.com/adeeteya/MetaMusic",
+    year: 2023,
+  },
 ];
 
 

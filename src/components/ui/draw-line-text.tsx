@@ -59,7 +59,7 @@ export const DrawLineText = ({
             const tl = gsap.timeline();
             tl.to(textChildren, {
                 strokeDashoffset: 0,
-                duration: 2.5,
+                duration: 1.5,
                 ease: "linear",
                 stagger: oneByOne ? 0.8 : 0,
             });

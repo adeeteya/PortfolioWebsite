@@ -629,6 +629,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/CS-59000-NLP-Final-Project",
     year: 2024,
   },
+  {
+    id: "project18",
+    title: "Eventure",
+    description: "Eventure is a modern Community Event Management Platform designed to bring people together through meaningful events and activities.",
+    technologies: ["Flutter", "Firebase", "Dart"],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    pdfFileName: "Eventure-Project-Report.pdf",
+    repoUrl: "https://github.com/adeeteya/Eventure",
+    year: 2023,
+  },
 ];
 
 

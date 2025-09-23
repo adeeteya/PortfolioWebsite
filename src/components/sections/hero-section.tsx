@@ -82,7 +82,11 @@ export function HeroSection() {
               </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
-              A passionate <RotatingText texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "AI/ML"]} /> Developer transforming ideas into innovative solutions.
+              A passionate <RotatingText 
+                texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "AI/ML"]} 
+                rotationInterval={2000}
+                className="bg-primary text-primary-foreground px-2 rounded-md"
+              /> Developer transforming ideas into innovative solutions.
             </p>
             <TooltipProvider>
               <div className="flex flex-row gap-4 justify-center md:justify-start">

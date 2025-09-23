@@ -63,7 +63,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
       auto = true,
       splitBy = 'characters',
       onNext,
-      mainClassName,
+      className, // Changed from mainClassName
       splitLevelClassName,
       elementLevelClassName,
       ...rest
@@ -183,7 +183,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
 
     return (
       <motion.span
-        className={cn('flex flex-wrap whitespace-pre-wrap relative', mainClassName)}
+        className={cn('inline-flex flex-wrap whitespace-pre-wrap relative', className)}
         {...rest}
         layout
         transition={transition}
@@ -192,7 +192,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
         <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
           <motion.span
             key={currentTextIndex}
-            className={cn(splitBy === 'lines' ? 'flex flex-col w-full' : 'flex flex-wrap whitespace-pre-wrap relative')}
+            className={cn(splitBy === 'lines' ? 'flex flex-col w-full' : 'inline-flex flex-wrap whitespace-pre-wrap relative')}
             layout
             aria-hidden="true"
           >

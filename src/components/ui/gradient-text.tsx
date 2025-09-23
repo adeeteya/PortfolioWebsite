@@ -14,7 +14,7 @@ interface GradientTextProps {
 export default function GradientText({
   children,
   className = '',
-  colors = ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--primary))'],
+  colors = ['#40ffaa', '#4079ff', '#40ffaa', '#4079ff', '#40ffaa'],
   animationSpeed = 8,
   showBorder = false
 }: GradientTextProps) {

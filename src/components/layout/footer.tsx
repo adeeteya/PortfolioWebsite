@@ -132,7 +132,7 @@ export function Footer() {
         <CurvedLoop 
           marqueeText={loopText} 
           className="text-foreground/50" 
-          curveAmount={75} 
+          curveAmount={100} 
           speed={0.5} 
         />
       </div>

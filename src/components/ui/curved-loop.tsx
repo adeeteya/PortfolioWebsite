@@ -120,7 +120,7 @@ const CurvedLoop = ({
       onPointerLeave={endDrag}
     >
       <svg
-        className="select-none w-full overflow-visible block aspect-[100/6] text-sm font-medium tracking-[1px] uppercase leading-none"
+        className="select-none w-full overflow-visible block aspect-[100/6] text-base font-medium tracking-[1px] uppercase leading-none"
         viewBox="0 0 1440 80"
       >
         <text

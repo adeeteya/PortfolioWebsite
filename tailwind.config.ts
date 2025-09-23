@@ -101,12 +101,18 @@ export default {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-100%)" },
         },
+        gradient: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
       },
       animation: {
         'shine': 'shine 5s linear infinite',
         'float': 'float 3s ease-in-out infinite',
         orbit: "orbit calc(var(--duration)*1s) linear infinite",
         marquee: "marquee var(--duration, 30s) linear infinite",
+        gradient: 'gradient 8s linear infinite'
       },
     },
   },

@@ -11,7 +11,7 @@ import {
   siGumroad, siSteam, siCalendly, siDeviantart, siMyanimelist, siWakatime, siDevdotto, siBento
 } from 'simple-icons/icons';
 import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes";
-import { ShinyText } from "@/components/ui/shiny-text";
+import GradientText from "@/components/ui/gradient-text";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   github: siGithub,
@@ -65,7 +65,9 @@ export function Footer() {
 
         {/* Contact Info - Priority */}
         <div className="mb-12 text-center">
-          <ShinyText text="Connect With Me" speed={2} className="text-2xl font-headline font-semibold mb-6" />
+          <GradientText className="text-2xl font-headline font-semibold mb-6">
+            Connect With Me
+          </GradientText>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8">
             {socialLinks.email && (
               <Link

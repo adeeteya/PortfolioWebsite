@@ -20,6 +20,7 @@ import { DrawLineText } from "@/components/ui/draw-line-text";
 import { storage } from "@/lib/firebase";
 import { ref as storageRef, getDownloadURL } from "firebase/storage";
 import SplitText from "@/components/ui/split-text";
+import RotatingText from "@/components/ui/rotating-text";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -81,7 +82,7 @@ export function HeroSection() {
               </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
-              A passionate Full Stack Developer transforming ideas into innovative solutions.
+              A passionate <RotatingText texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "AI/ML"]} /> Developer transforming ideas into innovative solutions.
             </p>
             <TooltipProvider>
               <div className="flex flex-row gap-4 justify-center md:justify-start">
@@ -168,5 +169,3 @@ export function HeroSection() {
     </section>
   );
 }
-
-    

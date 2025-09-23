@@ -19,6 +19,7 @@ import { useTheme } from "next-themes";
 import { DrawLineText } from "@/components/ui/draw-line-text";
 import { storage } from "@/lib/firebase";
 import { ref as storageRef, getDownloadURL } from "firebase/storage";
+import SplitText from "@/components/ui/split-text";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -63,7 +64,7 @@ export function HeroSection() {
                   className="mr-2 inline-block" 
                   data-ai-hint="emoji hand"
                 />
-                Howdy, I&apos;m
+                 <SplitText text="Howdy, I'm" tag="span" />
               </span>
               <div className="inline-flex items-center align-bottom ml-2 h-[62px]">
                 {isMounted ? (

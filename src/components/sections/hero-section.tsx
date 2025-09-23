@@ -84,7 +84,7 @@ export function HeroSection() {
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate <RotatingText 
                 texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "AI/ML"]} 
-                rotationInterval={2000}
+                rotationInterval={5000}
                 className="bg-primary text-primary-foreground px-2 rounded-md"
               /> Developer transforming ideas into innovative solutions.
             </p>

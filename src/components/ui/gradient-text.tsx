@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { ReactNode } from 'react';
@@ -14,7 +13,7 @@ interface GradientTextProps {
 export default function GradientText({
   children,
   className = '',
-  colors = ['#7F00FF', '#E100FF', '#7F00FF', '#E100FF', '#7F00FF'],
+  colors = ['#833ab4', '#fd1d1d', '#fcb045', '#833ab4', '#fd1d1d', '#fcb045', '#833ab4'],
   animationSpeed = 8,
   showBorder = false
 }: GradientTextProps) {

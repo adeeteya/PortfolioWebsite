@@ -83,8 +83,15 @@ export function HeroSection() {
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate <RotatingText 
-                texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "AI/ML"]} 
+                texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "Machine Learning"]} 
                 rotationInterval={5000}
+                staggerFrom={"last"}
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                exit={{ y: "-120%" }}
+                staggerDuration={0.025}
+                splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
+                transition={{ type: "spring", damping: 30, stiffness: 400 }}
                 className="bg-primary text-primary-foreground px-2 rounded-md"
               /> Developer transforming ideas into innovative solutions.
             </p>

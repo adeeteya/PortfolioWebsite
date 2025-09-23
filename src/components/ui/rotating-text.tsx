@@ -63,7 +63,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
       auto = true,
       splitBy = 'characters',
       onNext,
-      className, // Changed from mainClassName
+      className,
       splitLevelClassName,
       elementLevelClassName,
       ...rest

@@ -82,8 +82,8 @@ export function HeroSection() {
               </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
-              A passionate <RotatingText 
-                texts={["Flutter", "MERN Stack", "Arduino", "Full Stack", "Machine Learning"]} 
+              A passionate developer turning complex challenges into real-world solutions with <RotatingText 
+                texts={["Flutter.", "the MERN Stack.", "Arduino.", "Full Stack.", "Machine Learning."]} 
                 rotationInterval={5000}
                 staggerFrom={"last"}
                 initial={{ y: "100%" }}
@@ -92,8 +92,8 @@ export function HeroSection() {
                 staggerDuration={0.025}
                 splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
                 transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                className="bg-primary text-primary-foreground px-2 rounded-md"
-              /> Developer transforming ideas into innovative solutions.
+                className="text-primary dark:text-accent"
+              />
             </p>
             <TooltipProvider>
               <div className="flex flex-row gap-4 justify-center md:justify-start">
@@ -180,3 +180,5 @@ export function HeroSection() {
     </section>
   );
 }
+
+    

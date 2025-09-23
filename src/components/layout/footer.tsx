@@ -57,7 +57,7 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 };
 
 export function Footer() {
-  const loopText = "Listening to: Run it Up ✦ Learning: Data Structures & Algorithm ✦ Playing: Paladins ✦ Reading: System Design";
+  const loopText = "  ✦  Listening to: Run it Up  ✦  Learning: Data Structures & Algorithm  ✦  Playing: Paladins  ✦  Reading: System Design";
   
   return (
     <footer className="bg-muted/50 dark:bg-muted/20 pt-16 border-t overflow-hidden">
@@ -95,8 +95,7 @@ export function Footer() {
         </div>
 
         {/* External Links Grid */}
-        <div className="mb-12">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl mx-auto">
             {externalLinks.map((linkInfo: ExternalLinkInfo) => {
               const SimpleIcon = linkInfo.iconSlug ? simpleIconMap[linkInfo.iconSlug] : null;
               const LucideIconComponent = linkInfo.IconComponent;
@@ -125,14 +124,13 @@ export function Footer() {
               );
             })}
           </div>
-        </div>
       </div>
 
-      <div className="w-full mb-12">
+      <div className="w-full mb-16 md:mb-24">
         <CurvedLoop 
           marqueeText={loopText} 
           className="text-foreground/50" 
-          curveAmount={200} 
+          curveAmount={300} 
           speed={0.5} 
         />
       </div>

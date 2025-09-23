@@ -81,7 +81,7 @@ export function HeroSection() {
               </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
-              A passionate Full Stack Developer transforming ideas into innovative web and mobile applications.
+              A passionate Full Stack Developer transforming ideas into innovative solutions.
             </p>
             <TooltipProvider>
               <div className="flex flex-row gap-4 justify-center md:justify-start">

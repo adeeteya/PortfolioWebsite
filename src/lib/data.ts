@@ -659,6 +659,16 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/adeeteya/MetaMusic",
     year: 2023,
   },
+  {
+    id: "project21",
+    title: "Sycon App",
+    description: "This app is designed to enhance the ticketing experience for both users and organizers, ensuring a smooth and efficient process throughout SSN Sycon Event 2022",
+    technologies: [],
+    imageUrl: "https://placehold.co/1080x1920.png",
+    videoFileName: "Sycon-Ticketing-App-promo.mp4",
+    repoUrl: "https://github.com/adeeteya/Sycon-Ticketing-App",
+    year: 2022,
+  },
 ];
 
 

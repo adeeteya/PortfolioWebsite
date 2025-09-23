@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
-import { Marquee } from "@/components/ui/marquee";
 import {
   siGithub, siLinkedin, siLeetcode, siGoogleplay, siX, siMedium, siInstagram, siWhatsapp, siBluesky,
   siMastodon, siFacebook, siSnapchat, siSpotify, siDiscord, siReddit, siYoutube, siProducthunt,
@@ -12,6 +11,7 @@ import {
 } from 'simple-icons/icons';
 import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes";
 import GradientText from "@/components/ui/gradient-text";
+import CurvedLoop from "@/components/ui/curved-loop";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   github: siGithub,
@@ -57,8 +57,10 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 };
 
 export function Footer() {
+  const loopText = "Listening to: Run it Up ✦ Learning: Data Structures & Algorithm ✦ Playing: Paladins ✦ Reading: System Design";
+  
   return (
-    <footer className="bg-muted/50 dark:bg-muted/20 py-16 border-t">
+    <footer className="bg-muted/50 dark:bg-muted/20 pt-16 border-t overflow-hidden">
       <div className="container mx-auto px-4">
         
         <MouseFollowingEyes />
@@ -124,22 +126,15 @@ export function Footer() {
             })}
           </div>
         </div>
+      </div>
 
-        <div className="w-full overflow-hidden mb-12">
-          <Marquee pauseOnHover className="text-xs text-muted-foreground [--duration:40s]">
-              <span className="mx-4">Listening to: Run it Up</span>
-              <span className="text-primary mx-4">•</span>
-              <span className="mx-4">Learning: Data Structures & Algorithm</span>
-              <span className="text-primary mx-4">•</span>
-              <span className="mx-4">Playing: Paladins</span>
-              <span className="text-primary mx-4">•</span>
-              <span className="mx-4">Reading: System Design</span>
-              <span className="text-primary mx-4">•</span>
-            </Marquee>
-        </div>
-
+      <div className="w-full mb-12">
+        <CurvedLoop marqueeText={loopText} className="text-foreground/50"/>
+      </div>
+      
+      <div className="container mx-auto px-4">
         {/* Copyright & Attribution */}
-        <div className="text-center border-t border-border/50 pt-8">
+        <div className="text-center border-t border-border/50 pt-8 pb-8">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Aditya. Thanks for stopping by :)
           </p>

@@ -615,8 +615,8 @@ function SplashCursor({
       gl.disable(gl.BLEND);
 
       if (!rgba || !rg || !r) {
-        console.error("Failed to get supported texture formats.");
-        return;
+        console.warn("WebGL texture formats not supported, disabling splash cursor.");
+        return false; // Return false to indicate failure
       }
 
       if (!dye)
@@ -683,6 +683,8 @@ function SplashCursor({
         texType,
         gl.NEAREST
       );
+      
+      return true; // Return true on success
     }
 
     function createFBO(w, h, internalFormat, format, type, param) {
@@ -804,20 +806,27 @@ function SplashCursor({
     }
 
     updateKeywords();
-    initFramebuffers();
+    if (!initFramebuffers()) return; // Stop if initialization fails
+
     let lastUpdateTime = Date.now();
     let colorUpdateTimer = 0.0;
+    let animationFrameId;
 
     function updateFrame() {
       const dt = calcDeltaTime();
-      if (resizeCanvas()) initFramebuffers();
+      if (resizeCanvas()) {
+        if (!initFramebuffers()) {
+            if(animationFrameId) cancelAnimationFrame(animationFrameId);
+            return; // Stop animation loop if resize fails
+        }
+      }
       updateColors(dt);
       applyInputs();
       if (dye && velocity && curl && pressure) {
         step(dt);
         render(null);
       }
-      requestAnimationFrame(updateFrame);
+      animationFrameId = requestAnimationFrame(updateFrame);
     }
 
     function calcDeltaTime() {
@@ -1173,6 +1182,14 @@ function SplashCursor({
       }
       return hash;
     }
+    
+    let hasStarted = false;
+
+    function startAnimation() {
+        if (hasStarted) return;
+        hasStarted = true;
+        animationFrameId = requestAnimationFrame(updateFrame);
+    }
 
     window.addEventListener("mousedown", (e) => {
       let pointer = pointers[0];
@@ -1189,7 +1206,7 @@ function SplashCursor({
         let posX = scaleByPixelRatio(e.clientX);
         let posY = scaleByPixelRatio(e.clientY);
         let color = generateColor();
-        updateFrame(); // start animation loop
+        startAnimation();
         updatePointerMoveData(pointer, posX, posY, color);
         document.body.removeEventListener("mousemove", handleFirstMouseMove);
       }
@@ -1211,7 +1228,7 @@ function SplashCursor({
         for (let i = 0; i < touches.length; i++) {
           let posX = scaleByPixelRatio(touches[i].clientX);
           let posY = scaleByPixelRatio(touches[i].clientY);
-          updateFrame(); // start animation loop
+          startAnimation();
           updatePointerDownData(pointer, touches[i].identifier, posX, posY);
         }
         document.body.removeEventListener("touchstart", handleFirstTouchStart);
@@ -1250,10 +1267,8 @@ function SplashCursor({
       }
     });
 
-    let animationFrameId = requestAnimationFrame(updateFrame);
-
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if(animationFrameId) cancelAnimationFrame(animationFrameId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

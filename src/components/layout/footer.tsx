@@ -126,7 +126,7 @@ export function Footer() {
           </div>
       </div>
 
-      <div className="w-full mb-16 md:mb-24">
+      <div className="w-full mb-16 md:mb-24 lg:mb-32">
         <CurvedLoop 
           marqueeText={loopText} 
           className="text-foreground/50" 

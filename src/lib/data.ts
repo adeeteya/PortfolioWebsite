@@ -448,7 +448,7 @@ export interface Project {
   title: string;
   description: string;
   technologies: string[];
-  imageUrl: string;
+  imageUrl?: string;
   videoUrl?: string;
   videoFileName?: string;
   pdfUrl?: string;
@@ -464,7 +464,6 @@ export const projects: Project[] = [
     title: "ClassiPod",
     description: "A local music player app designed to capture the nostalgic essence of the iconic iPod Classic.",
     technologies: ["Flutter", "Kotlin", "C++", "Linux", "Dart", "CI/CD"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Classipod-promo.mp4",
     liveUrl: "https://adeeteya.github.io/Classipod/",
     repoUrl: "https://github.com/adeeteya/Classipod",
@@ -475,7 +474,6 @@ export const projects: Project[] = [
     title: "Awake",
     description: "Awake is a customizable alarm application built with Flutter. Set repeating alarms, choose fun ways to dismiss them and fine‑tune every aspect of how they ring",
     technologies: ["Flutter", "Kotlin", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Awake-promo.mp4",
     repoUrl: "https://github.com/adeeteya/Awake-AlarmApp",
     year: 2025,
@@ -485,7 +483,6 @@ export const projects: Project[] = [
     title: "Sneakerx",
     description: "A sneaker shopping store made using flutter",
     technologies: ["Flutter", "Firebase", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Sneakerx-promo.mp4",
     repoUrl: "https://github.com/adeeteya/sneakerx",
     year: 2022,
@@ -495,7 +492,6 @@ export const projects: Project[] = [
     title: "Tennis Serve Analysis",
     description: "The Tennis Serve Analysis App is a mobile application designed to revolutionize the way tennis players analyze and improve their serves. Leveraging machine learning algorithms and computer vision techniques, the app provides users with personalized feedback of their serves.",
     technologies: ["Flutter", "Python", "Computer Vision", "Machine Learning"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Tennis-Serve-Analysis-promo.mp4",
     repoUrl: "https://github.com/adeeteya/Tennis-Serve-Analysis",
     year: 2024,
@@ -505,7 +501,6 @@ export const projects: Project[] = [
     title: "Timberr",
     description: "A fully functional Furniture App Clone made using Flutter, Supabase and Getx State Management.",
     technologies: ["Flutter", "Supabase", "GetX"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Timberr-promo.mp4",
     repoUrl: "https://github.com/adeeteya/FlutterFurnitureApp",
     year: 2022,
@@ -515,7 +510,6 @@ export const projects: Project[] = [
     title: "Cupertino Height Picker",
     description: "A seamless Cupertino-style height picker widget for Flutter. Supports height selection in both centimeters (metric) and feet/inches (imperial).",
     technologies: ["Flutter", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Cupertino-Height-Picker-promo.mp4",
     repoUrl: "https://github.com/adeeteya/cupertino_height_picker",
     year: 2024,
@@ -525,7 +519,6 @@ export const projects: Project[] = [
     title: "Bus Tracking System",
     description: "Two Bus Tracking Apps for Drivers/Users of SSN college of engineering",
     technologies: ["Flutter", "Firebase"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Bus-Tracking-App-promo.mp4",
     repoUrl: "http://github.com/adeeteya/Ssn-bt",
     year: 2022,
@@ -535,7 +528,6 @@ export const projects: Project[] = [
     title: "Smart Plant Irrigation System",
     description: "An IoT-based automatic plant watering system that monitors soil moisture and waters plants as needed. The system includes a mobile app that enables remote monitoring and manual control of watering operations.",
     technologies: ["IoT", "Flutter", "Firebase"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Smart-Plant-Watering-System-promo.mp4",
     repoUrl: "https://github.com/adeeteya/SmartPlantIrrigationSystem",
     year: 2022,
@@ -545,7 +537,6 @@ export const projects: Project[] = [
     title: "Digital Calculator",
     description: "A neumorphic themed digital calculator which has keyboard support (external bluetooth keyboard) and a few useful shortcuts for quick and easy access.",
     technologies: ["Flutter", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Digital-Calculator-promo.mp4",
     repoUrl: "https://github.com/adeeteya/DigitalCalculator",
     year: 2021,
@@ -555,7 +546,6 @@ export const projects: Project[] = [
     title: "Hop On",
     description: "The project combines a physical rollable mat with LED lighting and sensors, providing a unique and interactive indoor gaming experience. The mobile app serves as the interface to control and enhance the gameplay.",
     technologies: ["IoT", "Flutter"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Hop-On-promo.mp4",
     repoUrl: "https://github.com/adeeteya/Hopon",
     year: 2022,
@@ -565,7 +555,6 @@ export const projects: Project[] = [
     title: "Font Gallery",
     description: "Font Gallery app showcases how different Font Families with their different variations (Style, Weight and Size) look. You could switch between light and dark modes and also compare different font families.",
     technologies: ["Flutter", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Font-Gallery-promo.mp4",
     repoUrl: "https://github.com/adeeteya/FontGallery",
     year: 2022,
@@ -575,7 +564,6 @@ export const projects: Project[] = [
     title: "Easy Pong",
     description: "A classic Pong game built using Flutter and the Flame game engine! Easy Pong provides a smooth and engaging experience with modern UI and simple controls.",
     technologies: ["Flutter", "Flame Engine"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Easy-Pong-promo.mp4",
     repoUrl: "https://github.com/adeeteya/EasyPong",
     year: 2022,
@@ -585,7 +573,6 @@ export const projects: Project[] = [
     title: "Random Face Generator",
     description: "A flutter app to generate random faces. The Generated faces do not actually exist in real life.",
     technologies: ["Flutter", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Random-Face-Generator-promo.mp4",
     repoUrl: "https://github.com/adeeteya/Random-Face-Generator",
     year: 2021,
@@ -595,7 +582,6 @@ export const projects: Project[] = [
     title: "Todo List",
     description: "Todo List is a simple cross-platform Todo App Built using Flutter and Firebase, designed to keep you productive on Android, Web, and Windows. The app is responsive, follows Material3 guidelines and is rich with animations.",
     technologies: ["Flutter", "Firebase"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Todo-List-promo.mp4",
     repoUrl: "https://github.com/adeeteya/FlutterTodoList",
     year: 2022,
@@ -605,7 +591,6 @@ export const projects: Project[] = [
     title: "Markdown Editor",
     description: "It opens \".md\" files directly from explorer, provides text styling options, effortless link addition, Light and Dark Theme Modes, Multiple View Modes.",
     technologies: ["Flutter", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Markdown-Editor-promo.mp4",
     repoUrl: "https://github.com/adeeteya/FlutterMarkdownEditor",
     year: 2023,
@@ -615,7 +600,6 @@ export const projects: Project[] = [
     title: "Personal Finance Tracker",
     description: "Developed as part of the Nalaiya Thiran initiative by the Government of Tamil Nadu, India, in collaboration with IBM, this full-stack, containerized web application enables seamless tracking of personal income and expenses with a user-defined budget cycle.",
     technologies: ["Docker", "Kubernetes", "Flask", "React", "PostgreSQL", "IBM Cloud", "Red Hat OpenShift"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Personal-Finance-Tracker-promo.mp4",
     year: 2023,
   },
@@ -624,7 +608,6 @@ export const projects: Project[] = [
     title: "GistTerms",
     description: "Advanced Natural Language Processing (NLP) project designed to analyze Terms of Service (ToS) documents. It identifies and categorizes sentences based on their content and risk level",
     technologies: ["Python", "NLP", "Machine Learning"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     pdfFileName: "Gist-Terms-Research-Paper.pdf",
     repoUrl: "https://github.com/adeeteya/CS-59000-NLP-Final-Project",
     year: 2024,
@@ -634,7 +617,6 @@ export const projects: Project[] = [
     title: "Eventure",
     description: "Eventure is a modern Community Event Management Platform designed to bring people together through meaningful events and activities.",
     technologies: ["Flutter", "Firebase", "Dart"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     pdfFileName: "Eventure-Project-Report.pdf",
     repoUrl: "https://github.com/adeeteya/Eventure",
     year: 2023,
@@ -644,7 +626,6 @@ export const projects: Project[] = [
     title: "SAA Chatbot",
     description: "SAA is an innovative, AI-powered chatbot designed to transform academic workflows for students and professors alike.",
     technologies: ["AI", "NLP", "Machine Learning"],
-    imageUrl: "https://placehold.co/1080x1920.png",
     pdfFileName: "SAA-Chatbot-Project-Report.pdf",
     repoUrl: "https://adeeteya.wixsite.com/pfw-chatbot",
     year: 2023,
@@ -654,7 +635,6 @@ export const projects: Project[] = [
     title: "Meta Music",
     description: "MetaMusic is a comprehensive open-source music database project aimed at creating a centralized platform for storing, organizing, and accessing music-related information.",
     technologies: [],
-    imageUrl: "https://placehold.co/1080x1920.png",
     pdfFileName: "Meta-Music-Project-Report.pdf",
     repoUrl: "https://github.com/adeeteya/MetaMusic",
     year: 2023,
@@ -664,7 +644,6 @@ export const projects: Project[] = [
     title: "Sycon App",
     description: "This app is designed to enhance the ticketing experience for both users and organizers, ensuring a smooth and efficient process throughout SSN Sycon Event 2022",
     technologies: [],
-    imageUrl: "https://placehold.co/1080x1920.png",
     videoFileName: "Sycon-Ticketing-App-promo.mp4",
     repoUrl: "https://github.com/adeeteya/Sycon-Ticketing-App",
     year: 2022,
@@ -721,6 +700,8 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Dev.to", url: "https://dev.to/adeeteya", iconSlug: "devdotto" },
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
 ];
+
+    
 
     
 

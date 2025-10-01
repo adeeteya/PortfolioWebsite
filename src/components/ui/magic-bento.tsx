@@ -10,6 +10,7 @@ import { Globe as CobeGlobe } from "@/components/ui/globe";
 import ProfileCard from "@/components/ui/profile-card";
 import { Globe, GraduationCap } from 'lucide-react';
 import { awards, techStack } from "@/lib/data";
+import { useTheme } from 'next-themes';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
     flutter: siFlutter,
@@ -132,7 +133,7 @@ const ProfileCardDescription = () => (
 )
 
 const cardData: BentoCardProps[] = [
-    { id: 'profile', title: '', description: <ProfileCardDescription />, className: "md:col-span-2 md:row-span-2 !p-0" },
+    { id: 'profile', title: '', description: <ProfileCardDescription />, className: "md:col-span-2 md:row-span-2 profile-card-bento-item" },
     { id: 'location', title: 'Location', description: <LocationDescription /> },
     { id: 'tech', title: 'Tech Stack', description: <TechStackDescription /> },
     { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-2" },
@@ -597,7 +598,24 @@ const MagicBento: React.FC<BentoProps> = ({
 }) => {
   const gridRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobileDetection();
+  const { resolvedTheme } = useTheme();
   const shouldDisableAnimations = disableAnimations || isMobile;
+
+  const [cardBackgroundColor, setCardBackgroundColor] = useState<string | undefined>();
+  const [profileCardBackgroundColor, setProfileCardBackgroundColor] = useState('transparent');
+
+  useEffect(() => {
+    if (resolvedTheme) {
+      if (resolvedTheme === 'dark') {
+        setCardBackgroundColor('#060010');
+      } else {
+        // This will fetch the color from CSS variables, which is theme-aware
+        const cardColor = getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
+        setCardBackgroundColor(`hsl(${cardColor})`);
+      }
+    }
+  }, [resolvedTheme]);
+
 
   return (
     <>
@@ -613,16 +631,18 @@ const MagicBento: React.FC<BentoProps> = ({
 
       <BentoCardGrid gridRef={gridRef}>
         {cardData.map((card, index) => {
+          const isProfileCard = card.id === 'profile';
           const baseClassName = `card ${textAutoHide ? 'card--text-autohide' : ''} ${enableBorderGlow ? 'card--border-glow' : ''} ${card.className || ''}`;
+          
           const cardProps = {
             className: baseClassName,
             style: {
-              backgroundColor: "#060010",
+              backgroundColor: isProfileCard ? profileCardBackgroundColor : cardBackgroundColor,
               '--glow-color': glowColor,
             } as React.CSSProperties
           };
 
-          if (enableStars) {
+          if (enableStars && !isProfileCard) {
             return (
               <ParticleCard
                 key={index}
@@ -664,3 +684,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+    

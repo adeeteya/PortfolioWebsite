@@ -768,6 +768,11 @@ button,
     }
 }
 
+.profile-card-bento-item {
+  padding: 0 !important;
+  background-color: transparent !important;
+}
+
 
 .card {
   position: relative;
@@ -830,3 +835,5 @@ button,
 .card:hover {
   transform: translateY(-5px);
 }
+
+    

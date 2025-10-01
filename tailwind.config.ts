@@ -79,10 +79,6 @@ export default {
         'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
       },
       keyframes: {
-        'shine': {
-          '0%': { 'background-position': '100%' },
-          '100%': { 'background-position': '-100%' },
-        },
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
@@ -97,10 +93,6 @@ export default {
               "rotate(360deg) translateY(calc(var(--radius) * 1px)) rotate(-360deg)",
           },
         },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-100%)" },
-        },
         gradient: {
           '0%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
@@ -108,10 +100,8 @@ export default {
         },
       },
       animation: {
-        'shine': 'shine 5s linear infinite',
         'float': 'float 3s ease-in-out infinite',
         orbit: "orbit calc(var(--duration)*1s) linear infinite",
-        marquee: "marquee var(--duration, 30s) linear infinite",
         gradient: 'gradient 8s linear infinite'
       },
     },

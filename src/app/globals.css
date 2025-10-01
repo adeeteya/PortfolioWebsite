@@ -216,7 +216,7 @@ button,
 
 .pc-card {
   height: 80svh;
-  max-height: 540px;
+  max-height: 480px;
   display: grid;
   aspect-ratio: 0.718;
   border-radius: var(--card-radius);
@@ -838,5 +838,7 @@ button,
 .card:hover {
   transform: translateY(-5px);
 }
+
+    
 
     

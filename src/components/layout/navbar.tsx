@@ -69,8 +69,7 @@ export function Navbar() {
     if (!isMobile && isMobileExpanded) {
       setIsMobileExpanded(false);
       if (mobileCollapseTimerRef.current) {
-        clearTimeout(mobileCollapseapstimerRef.current);
-        mobileCollapseTimerRef.current = null;
+        clearTimeout(mobileCollapseTimerRef.current);
       }
     }
   }, [isMobile, isMobileExpanded]);
@@ -117,6 +116,14 @@ export function Navbar() {
         paddingRight: targetPadding,
         duration: 0.8,
         ease: isMobile ? "elastic.out(1, 0.8)" : "elastic.out(0.7, 0.8)",
+        onUpdate: function() {
+            if (navRef.current && !isEffectivelyExpanded) {
+                const currentWidth = navRef.current.offsetWidth;
+                if (currentWidth < collapsedWidth) {
+                    gsap.set(navRef.current, { width: collapsedWidth });
+                }
+            }
+        }
       });
     }
   }, [isEffectivelyExpanded, isMobile], { scope: navRef });

@@ -32,7 +32,7 @@ export function AboutSection() {
     const timer = setInterval(() => {
       const date = new Date();
       const timeString = date.toLocaleTimeString("en-US", {
-        timeZone: "America/New_York",
+        timeZone: "America/Chicago",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true,
@@ -68,10 +68,10 @@ export function AboutSection() {
         <div className="flex flex-col justify-center h-full">
             <div className="flex items-center">
                 <Globe className="h-4 w-4 mr-2 text-primary" />
-                <p className="text-sm text-foreground">New York, USA</p>
+                <p className="text-sm text-foreground">Chicago, USA</p>
             </div>
             <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
-            <p className="text-xs text-muted-foreground">Eastern Time (ET)</p>
+            <p className="text-xs text-muted-foreground">Central Time (CT)</p>
         </div>
       ),
       className: "md:col-span-1",

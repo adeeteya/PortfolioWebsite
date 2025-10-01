@@ -771,14 +771,16 @@ button,
 .profile-card-bento-item {
   padding: 0 !important;
   background-color: transparent !important;
+  border: none !important;
 }
 
 
 .card {
   position: relative;
+  border: 1px solid hsl(var(--border));
   border-radius: 12px;
   padding: 24px;
-  color: white;
+  color: hsl(var(--card-foreground));
   transition: all 0.3s ease;
   overflow: hidden;
   min-height: 200px;
@@ -809,7 +811,7 @@ button,
 .card__header {
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: hsl(var(--muted-foreground));
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -818,11 +820,12 @@ button,
   font-size: 24px;
   font-weight: 600;
   margin: 8px 0;
+  color: hsl(var(--card-foreground));
 }
 
 .card__description {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: hsl(var(--muted-foreground));
 }
 
 .card--text-autohide:hover .card__header,

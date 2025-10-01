@@ -11,6 +11,7 @@ import ProfileCard from "@/components/ui/profile-card";
 import { Globe, GraduationCap } from 'lucide-react';
 import { awards, techStack } from "@/lib/data";
 import { useTheme } from 'next-themes';
+import { cn } from '@/lib/utils';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
     flutter: siFlutter,
@@ -601,22 +602,6 @@ const MagicBento: React.FC<BentoProps> = ({
   const { resolvedTheme } = useTheme();
   const shouldDisableAnimations = disableAnimations || isMobile;
 
-  const [cardBackgroundColor, setCardBackgroundColor] = useState<string | undefined>();
-  const [profileCardBackgroundColor, setProfileCardBackgroundColor] = useState('transparent');
-
-  useEffect(() => {
-    if (resolvedTheme) {
-      if (resolvedTheme === 'dark') {
-        setCardBackgroundColor('#060010');
-      } else {
-        // This will fetch the color from CSS variables, which is theme-aware
-        const cardColor = getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
-        setCardBackgroundColor(`hsl(${cardColor})`);
-      }
-    }
-  }, [resolvedTheme]);
-
-
   return (
     <>
       {enableSpotlight && (
@@ -632,15 +617,23 @@ const MagicBento: React.FC<BentoProps> = ({
       <BentoCardGrid gridRef={gridRef}>
         {cardData.map((card, index) => {
           const isProfileCard = card.id === 'profile';
-          const baseClassName = `card ${textAutoHide ? 'card--text-autohide' : ''} ${enableBorderGlow ? 'card--border-glow' : ''} ${card.className || ''}`;
-          
+          const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
+
           const cardProps = {
-            className: baseClassName,
+            className: cn(
+              'card',
+              {
+                'card--text-autohide': textAutoHide,
+                'card--border-glow': enableBorderGlow,
+                [cardBgClass]: !isProfileCard,
+              },
+              card.className
+            ),
             style: {
-              backgroundColor: isProfileCard ? profileCardBackgroundColor : cardBackgroundColor,
               '--glow-color': glowColor,
             } as React.CSSProperties
           };
+          
 
           if (enableStars && !isProfileCard) {
             return (
@@ -684,5 +677,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-    

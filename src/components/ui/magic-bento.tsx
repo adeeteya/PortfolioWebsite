@@ -601,6 +601,16 @@ const MagicBento: React.FC<BentoProps> = ({
   const isMobile = useMobileDetection();
   const { resolvedTheme } = useTheme();
   const shouldDisableAnimations = disableAnimations || isMobile;
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+
+  if (!isMounted) {
+    return null; 
+  }
 
   return (
     <>
@@ -677,3 +687,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+    

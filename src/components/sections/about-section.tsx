@@ -125,20 +125,16 @@ export function AboutSection() {
           About <span className="text-primary">Me</span>
         </h2>
         <BentoGrid className="max-w-4xl mx-auto md:auto-rows-[18rem]">
-          <BentoGridItem
-            className="md:col-span-2 md:row-span-2 p-0 flex items-center justify-center"
-            title=""
-            description=""
-            header={
+          <div className="md:col-span-2 md:row-span-2 flex items-center justify-center">
               <ProfileCard
                 avatarUrl="/aditya_professional.webp"
                 name="Aditya Ramesh"
                 title="Software Engineer"
                 handle="adeeteya"
                 status="Coding..."
+                showUserInfo={false}
               />
-            }
-          />
+          </div>
           {items.map((item, i) => (
             <BentoGridItem
               key={i}

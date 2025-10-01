@@ -69,7 +69,7 @@ export function Navbar() {
     if (!isMobile && isMobileExpanded) {
       setIsMobileExpanded(false);
       if (mobileCollapseTimerRef.current) {
-        clearTimeout(mobileCollapseTimerRef.current);
+        clearTimeout(mobileCollapseapstimerRef.current);
         mobileCollapseTimerRef.current = null;
       }
     }
@@ -210,7 +210,7 @@ export function Navbar() {
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
               onClick={() => {
-                if (isMobile && isMobileExpanded) { 
+                if (link.label !== "Home" && isMobile && isMobileExpanded) {
                   setIsMobileExpanded(false);
                   if (mobileCollapseTimerRef.current) {
                     clearTimeout(mobileCollapseTimerRef.current);

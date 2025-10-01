@@ -12,6 +12,7 @@ import {
 } from 'simple-icons/icons';
 import Image from "next/image";
 import { Globe, GraduationCap } from "lucide-react";
+import { Globe as CobeGlobe } from "@/components/ui/globe";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
@@ -63,20 +64,26 @@ export function AboutSection() {
       icon: <Image src="/aditya_professional.webp" alt="Aditya" width={120} height={120} className="rounded-full" />,
     },
     {
-      title: "Location",
-      description: (
-        <div className="flex flex-col justify-center h-full">
-            <div className="flex items-center">
-                <Globe className="h-4 w-4 mr-2 text-primary" />
-                <p className="text-sm text-foreground">Chicago, USA</p>
-            </div>
-            <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
-            <p className="text-xs text-muted-foreground">Central Time (CT)</p>
-        </div>
-      ),
-      className: "md:col-span-1",
-      icon: <Globe className="h-4 w-4 text-neutral-500" />,
-    },
+        title: "Location",
+        description: (
+          <div className="relative flex flex-col justify-start h-full p-4">
+              <div className="absolute inset-0 z-0">
+                  <CobeGlobe className="top-0" />
+                  <div className="pointer-events-none absolute inset-0 size-full bg-[radial-gradient(circle_at_50%_120%,transparent,hsl(var(--background)))]" />
+              </div>
+              <div className="relative z-10">
+                  <div className="flex items-center">
+                      <Globe className="h-4 w-4 mr-2 text-primary" />
+                      <p className="text-sm text-foreground">Chicago, USA</p>
+                  </div>
+                  <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
+                  <p className="text-xs text-muted-foreground">Central Time (CT)</p>
+              </div>
+          </div>
+        ),
+        className: "md:col-span-1 overflow-hidden",
+        icon: <Globe className="h-4 w-4 text-neutral-500" />,
+      },
     {
       title: "Tech Stack",
       description: (
@@ -141,7 +148,7 @@ export function AboutSection() {
               key={i}
               title={item.title}
               description={item.description}
-              className={cn(item.className, "p-6")}
+              className={cn(item.className, "p-0 md:p-6")}
               icon={item.icon}
             />
           ))}

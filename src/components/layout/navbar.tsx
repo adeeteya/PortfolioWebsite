@@ -115,7 +115,7 @@ export function Navbar() {
         paddingLeft: targetPadding,
         paddingRight: targetPadding,
         duration: 1.2,
-        ease: isMobile ? "elastic.out(1, 0.5)" : "elastic.out(0.6, 0.4)",
+        ease: "elastic.out(1, 0.5)",
         onUpdate: function() {
             if (navRef.current && !isEffectivelyExpanded) {
                 const currentWidth = navRef.current.offsetWidth;

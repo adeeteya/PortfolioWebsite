@@ -21,12 +21,14 @@ import { storage } from "@/lib/firebase";
 import { ref as storageRef, getDownloadURL } from "firebase/storage";
 import SplitText from "@/components/ui/split-text";
 import RotatingText from "@/components/ui/rotating-text";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
   const [isMounted, setIsMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const [resumeUrl, setResumeUrl] = useState<string | null>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     setIsMounted(true);
@@ -50,7 +52,7 @@ export function HeroSection() {
 
   return (
     <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30", isVisible ? "section-animate visible" : "section-animate")}>
-      <SplashCursor />
+      {isMounted && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
           {/* Text Side */}

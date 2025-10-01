@@ -22,7 +22,7 @@ export function AboutSection() {
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
           About <span className="text-primary">Me</span>
         </h2>
-        <MagicBento />
+        <MagicBento textAutoHide={false} enableTilt={true} />
       </div>
     </section>
   );

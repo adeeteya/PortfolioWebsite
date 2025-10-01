@@ -786,7 +786,7 @@ button,
   content: '';
   position: absolute;
   inset: 0;
-  padding: 2px;
+  padding: 6px;
   background: radial-gradient(
     var(--glow-radius, 300px) circle at var(--glow-x, 50%) var(--glow-y, 50%),
     hsla(var(--primary), calc(var(--glow-intensity) * 0.8)),

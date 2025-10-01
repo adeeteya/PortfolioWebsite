@@ -110,13 +110,18 @@ export function Navbar() {
 
       const targetPadding = isEffectivelyExpanded ? (isMobile ? 12 : 16) : 8;
 
+      // Use a bouncy animation for expansion and a smoother one for contraction
+      const easeType = isEffectivelyExpanded ? "elastic.out(0.5, 0.4)" : "power4.out";
+      const duration = isEffectivelyExpanded ? 1.2 : 0.5;
+
       gsap.to(navRef.current, {
         width: targetWidth,
         paddingLeft: targetPadding,
         paddingRight: targetPadding,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.5)",
+        duration: duration,
+        ease: easeType,
         onUpdate: function() {
+            // This prevents the weird bounce on contraction
             if (navRef.current && !isEffectivelyExpanded) {
                 const currentWidth = navRef.current.offsetWidth;
                 if (currentWidth < collapsedWidth) {

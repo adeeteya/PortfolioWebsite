@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -34,7 +35,17 @@ export function AboutSection() {
                 />
             </div>
             <div className="lg:col-span-2">
-                <MagicBento textAutoHide={false} enableTilt={true} />
+                <MagicBento 
+                    textAutoHide={false} 
+                    enableTilt={true}
+                    enableStars={true}
+                    enableSpotlight={true}
+                    enableBorderGlow={true}
+                    enableMagnetism={true}
+                    clickEffect={true}
+                    spotlightRadius={400}
+                    particleCount={12}
+                />
             </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
-
 "use client";
 
 import React from "react";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import MagicBento from "@/components/ui/magic-bento";
+import ProfileCard from "../ui/profile-card";
 
 export function AboutSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -22,7 +22,21 @@ export function AboutSection() {
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
           About <span className="text-primary">Me</span>
         </h2>
-        <MagicBento textAutoHide={false} enableTilt={true} />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div className="lg:col-span-1 flex justify-center items-center">
+                 <ProfileCard
+                    avatarUrl="/aditya_professional.webp"
+                    name="Aditya Ramesh"
+                    title="Software Engineer"
+                    handle="adeeteya"
+                    status="Coding..."
+                    showUserInfo={false}
+                />
+            </div>
+            <div className="lg:col-span-2">
+                <MagicBento textAutoHide={false} enableTilt={true} />
+            </div>
+        </div>
       </div>
     </section>
   );

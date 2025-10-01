@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState } from 'react';
@@ -120,24 +119,10 @@ const AwardsDescription = () => (
     </ul>
 );
 
-const ProfileCardDescription = () => (
-    <div className="w-full h-full flex items-center justify-center">
-        <ProfileCard
-            avatarUrl="/aditya_professional.webp"
-            name="Aditya Ramesh"
-            title="Software Engineer"
-            handle="adeeteya"
-            status="Coding..."
-            showUserInfo={false}
-        />
-    </div>
-)
-
 const cardData: BentoCardProps[] = [
-    { id: 'profile', title: '', description: <ProfileCardDescription />, className: "md:col-span-2 md:row-span-2 profile-card-bento-item" },
-    { id: 'location', title: 'Location', description: <LocationDescription /> },
-    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription /> },
-    { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-2" },
+    { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
+    { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-1" },
+    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "md:col-span-2" },
 ];
 
 
@@ -564,7 +549,7 @@ const BentoCardGrid: React.FC<{
   children: React.ReactNode;
   gridRef?: React.RefObject<HTMLDivElement | null>;
 }> = ({ children, gridRef }) => (
-  <div className="card-grid bento-section" ref={gridRef}>
+  <div className="grid md:grid-cols-2 gap-4" ref={gridRef}>
     {children}
   </div>
 );
@@ -626,7 +611,6 @@ const MagicBento: React.FC<BentoProps> = ({
 
       <BentoCardGrid gridRef={gridRef}>
         {cardData.map((card, index) => {
-          const isProfileCard = card.id === 'profile';
           const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
 
           const cardProps = {
@@ -635,7 +619,7 @@ const MagicBento: React.FC<BentoProps> = ({
               {
                 'card--text-autohide': textAutoHide,
                 'card--border-glow': enableBorderGlow,
-                [cardBgClass]: !isProfileCard,
+                [cardBgClass]: true,
               },
               card.className
             ),
@@ -645,7 +629,7 @@ const MagicBento: React.FC<BentoProps> = ({
           };
           
 
-          if (enableStars && !isProfileCard) {
+          if (enableStars) {
             return (
               <ParticleCard
                 key={index}
@@ -687,5 +671,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-    

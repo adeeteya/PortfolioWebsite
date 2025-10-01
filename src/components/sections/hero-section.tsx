@@ -11,7 +11,6 @@ import {
 import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { SplashCursor } from "@/components/ui/splash-cursor";
 import { TechArc } from "@/components/ui/tech-arc";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
@@ -22,6 +21,11 @@ import { ref as storageRef, getDownloadURL } from "firebase/storage";
 import SplitText from "@/components/ui/split-text";
 import RotatingText from "@/components/ui/rotating-text";
 import { useIsMobile } from "@/hooks/use-mobile";
+import dynamic from 'next/dynamic';
+
+const SplashCursor = dynamic(() => import('@/components/ui/splash-cursor').then(mod => mod.SplashCursor), {
+  ssr: false,
+});
 
 export function HeroSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -182,5 +186,3 @@ export function HeroSection() {
     </section>
   );
 }
-
-    

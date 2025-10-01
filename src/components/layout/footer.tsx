@@ -11,11 +11,15 @@ import {
   siClubhouse, siPinterest, siSoundcloud, siPatreon, siBuymeacoffee, siGoodreads, siTumblr,
   siGumroad, siSteam, siCalendly, siDeviantart, siMyanimelist, siWakatime, siDevdotto, siBento
 } from 'simple-icons/icons';
-import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes";
 import GradientText from "@/components/ui/gradient-text";
 import CurvedLoop from "@/components/ui/curved-loop";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
+import dynamic from 'next/dynamic';
+
+const MouseFollowingEyes = dynamic(() => import('@/components/ui/mouse-following-eyes').then(mod => mod.MouseFollowingEyes), {
+  ssr: false,
+});
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   github: siGithub,

@@ -701,8 +701,32 @@ export const externalLinks: ExternalLinkInfo[] = [
   { name: "Bento", url: "https://bento.me/adeeteya", iconSlug: "bento" },
 ];
 
+export interface Award {
+    title: string;
+    issuer: string;
+    year: number;
+}
+  
+export const awards: Award[] = [
+    {
+        title: "Dean's List",
+        issuer: "Purdue University",
+        year: 2024,
+    },
+    {
+        title: "Best Outgoing Student",
+        issuer: "SSN College of Engineering",
+        year: 2023,
+    },
+    {
+        title: "FlutterCon Stage Manager",
+        issuer: "FlutterCon",
+        year: 2024,
+    },
+];
     
 
     
 
     
+

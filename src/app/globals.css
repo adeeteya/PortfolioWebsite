@@ -786,7 +786,7 @@ button,
   content: '';
   position: absolute;
   inset: 0;
-  padding: 6px;
+  padding: 2px;
   background: radial-gradient(
     var(--glow-radius, 300px) circle at var(--glow-x, 50%) var(--glow-y, 50%),
     hsla(var(--primary), calc(var(--glow-intensity) * 0.8)),
@@ -799,8 +799,8 @@ button,
   -webkit-mask: 
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
-  mask-composite: xor;
-  -webkit-mask-composite: xor;
+  mask-composite: subtract;
+  -webkit-mask-composite: subtract;
   pointer-events: none;
   transition: opacity 0.3s ease;
   opacity: var(--glow-intensity, 0);
@@ -844,4 +844,5 @@ button,
   z-index: 200 !important;
   pointer-events: none;
 }
+    
     

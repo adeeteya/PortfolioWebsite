@@ -1,4 +1,6 @@
 
+"use client";
+
 import Link from "next/link";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
@@ -12,6 +14,8 @@ import {
 import { MouseFollowingEyes } from "@/components/ui/mouse-following-eyes";
 import GradientText from "@/components/ui/gradient-text";
 import CurvedLoop from "@/components/ui/curved-loop";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useState, useEffect } from "react";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   github: siGithub,
@@ -58,12 +62,18 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
 
 export function Footer() {
   const loopText = "  ✦  Listening to: Run it Up  ✦  Learning: Data Structures & Algorithm  ✦  Playing: Paladins  ✦  Reading: System Design";
-  
+  const isMobile = useIsMobile();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <footer className="bg-muted/50 dark:bg-muted/20 pt-16 border-t overflow-hidden">
       <div className="container mx-auto px-4">
         
-        <MouseFollowingEyes />
+        {isClient && !isMobile && <MouseFollowingEyes />}
 
         {/* Contact Info - Priority */}
         <div className="mb-12 text-center">

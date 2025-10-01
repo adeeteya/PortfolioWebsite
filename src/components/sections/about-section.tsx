@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import { Globe, GraduationCap } from "lucide-react";
 import { Globe as CobeGlobe } from "@/components/ui/globe";
+import ProfileCard from "@/components/ui/profile-card";
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
@@ -44,25 +45,6 @@ export function AboutSection() {
   }, []);
 
   const items = [
-    {
-      title: "About Me",
-      description: (
-        <div className="flex flex-col items-center justify-center h-full text-center">
-            <Image
-              src="/aditya_professional.webp"
-              alt="Aditya Ramesh"
-              width={120}
-              height={120}
-              className="rounded-full mb-4 border-2 border-primary/50"
-              data-ai-hint="professional portrait"
-            />
-            <h3 className="text-xl font-headline font-bold text-foreground">Aditya Ramesh</h3>
-            <p className="text-sm text-muted-foreground">Software Engineer & Innovator</p>
-        </div>
-      ),
-      className: "md:col-span-2",
-      icon: <Image src="/aditya_professional.webp" alt="Aditya" width={120} height={120} className="rounded-full" />,
-    },
     {
         title: "Location",
         description: (
@@ -143,6 +125,20 @@ export function AboutSection() {
           About <span className="text-primary">Me</span>
         </h2>
         <BentoGrid className="max-w-4xl mx-auto md:auto-rows-[18rem]">
+          <BentoGridItem
+            className="md:col-span-2 md:row-span-2 p-0 flex items-center justify-center"
+            title=""
+            description=""
+            header={
+              <ProfileCard
+                avatarUrl="/aditya_professional.webp"
+                name="Aditya Ramesh"
+                title="Software Engineer"
+                handle="adeeteya"
+                status="Coding..."
+              />
+            }
+          />
           {items.map((item, i) => (
             <BentoGridItem
               key={i}

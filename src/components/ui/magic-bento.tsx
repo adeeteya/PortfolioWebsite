@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState } from 'react';
@@ -48,7 +47,7 @@ export interface BentoProps {
 }
 
 const DEFAULT_PARTICLE_COUNT = 12;
-const DEFAULT_SPOTLIGHT_RADIUS = 300;
+const DEFAULT_SPOTLIGHT_RADIUS = 400;
 const DEFAULT_GLOW_COLOR = '132, 0, 255';
 const MOBILE_BREAKPOINT = 768;
 
@@ -95,7 +94,6 @@ const LocationDescription = () => {
         <div className="relative flex flex-col justify-start h-full">
             <div className="absolute inset-0 z-0">
                 <CobeGlobe config={globeConfig} theme={resolvedTheme} />
-                <div className="pointer-events-none absolute inset-0 size-full bg-[radial-gradient(circle_at_50%_120%,transparent,hsl(var(--background)))]" />
             </div>
             <div className="relative z-10">
                 <div className="flex items-center">
@@ -449,7 +447,7 @@ const GlobalSpotlight: React.FC<{
   const isInsideSection = useRef(false);
 
   useEffect(() => {
-    if (disableAnimations || !gridRef?.current || !enabled) return;
+    if (disableAnimations || !enabled) return;
 
     const spotlight = document.createElement('div');
     spotlight.className = 'global-spotlight';
@@ -476,7 +474,7 @@ const GlobalSpotlight: React.FC<{
     spotlightRef.current = spotlight;
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (!spotlightRef.current || !gridRef.current) return;
+      if (!spotlightRef.current || !gridRef?.current) return;
 
       const section = gridRef.current.closest('.bento-section');
       const rect = section?.getBoundingClientRect();
@@ -542,27 +540,11 @@ const GlobalSpotlight: React.FC<{
         ease: 'power2.out'
       });
     };
-
-    const handleMouseLeave = () => {
-      isInsideSection.current = false;
-      gridRef.current?.querySelectorAll('.card').forEach(card => {
-        (card as HTMLElement).style.setProperty('--glow-intensity', '0');
-      });
-      if (spotlightRef.current) {
-        gsap.to(spotlightRef.current, {
-          opacity: 0,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-    };
-
+    
     document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
       spotlightRef.current?.parentNode?.removeChild(spotlightRef.current);
     };
   }, [gridRef, disableAnimations, enabled, spotlightRadius, glowColor]);
@@ -698,6 +680,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-
-    

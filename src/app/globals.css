@@ -772,14 +772,14 @@ button,
   position: relative;
   border: 1px solid hsl(var(--border));
   border-radius: 12px;
-  padding: 24px;
+  padding: 16px 24px 24px 24px;
   color: hsl(var(--card-foreground));
   transition: all 0.3s ease;
   overflow: hidden;
   min-height: 200px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .card--border-glow::after {

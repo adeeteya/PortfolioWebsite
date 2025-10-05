@@ -52,6 +52,7 @@ const DEFAULT_GLOW_COLOR = '132, 0, 255';
 const MOBILE_BREAKPOINT = 768;
 
 const LocationDescription = () => {
+    const { resolvedTheme } = useTheme();
     const [currentTime, setCurrentTime] = useState("");
     useEffect(() => {
         const timer = setInterval(() => {
@@ -67,6 +68,8 @@ const LocationDescription = () => {
         return () => clearInterval(timer);
     }, []);
 
+    const isDark = resolvedTheme === 'dark';
+
     const globeConfig: COBEOptions = {
         markers: [
             { location: [41.8781, -87.6298], size: 0.1 }, // Chicago
@@ -78,13 +81,13 @@ const LocationDescription = () => {
         devicePixelRatio: 2,
         phi: 0,
         theta: 0.3,
-        dark: 1,
+        dark: isDark ? 1 : 0,
         diffuse: 0.4,
         mapSamples: 16000,
         mapBrightness: 1.2,
-        baseColor: [0.3, 0.3, 0.3],
+        baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
         markerColor: [251 / 255, 100 / 255, 21 / 255],
-        glowColor: [1, 1, 1],
+        glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
     };
 
     return (
@@ -633,7 +636,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
       <BentoCardGrid gridRef={gridRef}>
         {cardData.map((card, index) => {
-          const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
+          const cardBgClass = card.id === 'profile' ? 'bg-transparent' : (resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card');
 
           const cardProps = {
             className: cn(
@@ -641,6 +644,7 @@ const MagicBento: React.FC<BentoProps> = ({
               {
                 'card--text-autohide': textAutoHide,
                 'card--border-glow': enableBorderGlow,
+                'profile-card-bento-item': card.id === 'profile',
               },
               card.className
             ),
@@ -693,5 +697,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-    

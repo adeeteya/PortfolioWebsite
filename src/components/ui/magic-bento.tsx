@@ -11,6 +11,7 @@ import { Globe, GraduationCap } from 'lucide-react';
 import { awards, techStack } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
+import { COBEOptions } from 'cobe';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
     flutter: siFlutter,
@@ -66,10 +67,30 @@ const LocationDescription = () => {
         return () => clearInterval(timer);
     }, []);
 
+    const globeConfig: COBEOptions = {
+        markers: [
+            { location: [41.8781, -87.6298], size: 0.1 }, // Chicago
+            { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
+        ],
+        width: 800,
+        height: 800,
+        onRender: () => {},
+        devicePixelRatio: 2,
+        phi: 0,
+        theta: 0.3,
+        dark: 1,
+        diffuse: 0.4,
+        mapSamples: 16000,
+        mapBrightness: 1.2,
+        baseColor: [0.3, 0.3, 0.3],
+        markerColor: [251 / 255, 100 / 255, 21 / 255],
+        glowColor: [1, 1, 1],
+    };
+
     return (
         <div className="relative flex flex-col justify-start h-full">
             <div className="absolute inset-0 z-0">
-                <CobeGlobe className="top-0" />
+                <CobeGlobe className="top-[-100px]" config={globeConfig} />
                 <div className="pointer-events-none absolute inset-0 size-full bg-[radial-gradient(circle_at_50%_120%,transparent,hsl(var(--background)))]" />
             </div>
             <div className="relative z-10">
@@ -550,7 +571,7 @@ const BentoCardGrid: React.FC<{
   children: React.ReactNode;
   gridRef?: React.RefObject<HTMLDivElement | null>;
 }> = ({ children, gridRef }) => (
-  <div className="card-grid" ref={gridRef}>
+  <div className="card-grid" ref={gridRef as React.RefObject<HTMLDivElement>}>
     {children}
   </div>
 );
@@ -672,3 +693,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+    

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState } from 'react';
@@ -93,7 +94,7 @@ const LocationDescription = () => {
     return (
         <div className="relative flex flex-col justify-start h-full">
             <div className="absolute inset-0 z-0">
-                <CobeGlobe className="top-[-100px]" config={globeConfig} />
+                <CobeGlobe config={globeConfig} theme={resolvedTheme} />
                 <div className="pointer-events-none absolute inset-0 size-full bg-[radial-gradient(circle_at_50%_120%,transparent,hsl(var(--background)))]" />
             </div>
             <div className="relative z-10">
@@ -697,3 +698,6 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+
+    

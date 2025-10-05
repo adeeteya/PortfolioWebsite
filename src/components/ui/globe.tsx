@@ -100,7 +100,7 @@ export function Globe({
       }
     })
     return () => globe.destroy()
-  }, [])
+  }, [config])
 
   return (
     <div

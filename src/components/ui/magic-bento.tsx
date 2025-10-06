@@ -117,7 +117,7 @@ const AwardsDescription = () => (
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
     { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-1" },
-    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "md:col-span-2" },
+    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "lg:col-span-2" },
 ];
 
 
@@ -529,7 +529,7 @@ const BentoCardGrid: React.FC<{
   children: React.ReactNode;
   gridRef?: React.RefObject<HTMLDivElement | null>;
 }> = ({ children, gridRef }) => (
-  <div className="card-grid" ref={gridRef as React.RefObject<HTMLDivElement>}>
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" ref={gridRef as React.RefObject<HTMLDivElement>}>
     {children}
   </div>
 );

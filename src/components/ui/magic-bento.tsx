@@ -52,7 +52,6 @@ const DEFAULT_GLOW_COLOR = '132, 0, 255';
 const MOBILE_BREAKPOINT = 768;
 
 const LocationDescription = () => {
-    const { resolvedTheme } = useTheme();
     const [currentTime, setCurrentTime] = useState("");
     useEffect(() => {
         const timer = setInterval(() => {
@@ -68,41 +67,14 @@ const LocationDescription = () => {
         return () => clearInterval(timer);
     }, []);
 
-    const isDark = resolvedTheme === 'dark';
-
-    const globeConfig: COBEOptions = {
-        markers: [
-            { location: [41.8781, -87.6298], size: 0.1 }, // Chicago
-            { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
-        ],
-        width: 800,
-        height: 800,
-        onRender: () => {},
-        devicePixelRatio: 2,
-        phi: 0,
-        theta: 0.3,
-        dark: isDark ? 1 : 0,
-        diffuse: 0.4,
-        mapSamples: 16000,
-        mapBrightness: 1.2,
-        baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
-        markerColor: [251 / 255, 100 / 255, 21 / 255],
-        glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
-    };
-
     return (
-        <div className="relative flex flex-col justify-start h-full">
-            <div className="absolute inset-0 z-0">
-                <CobeGlobe config={globeConfig} theme={resolvedTheme} />
+        <div className="relative z-10">
+            <div className="flex items-center">
+                <Globe className="h-4 w-4 mr-2 text-primary" />
+                <p className="text-sm text-foreground">Chicago, USA</p>
             </div>
-            <div className="relative z-10">
-                <div className="flex items-center">
-                    <Globe className="h-4 w-4 mr-2 text-primary" />
-                    <p className="text-sm text-foreground">Chicago, USA</p>
-                </div>
-                <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
-                <p className="text-xs text-muted-foreground">Central Time (CT)</p>
-            </div>
+            <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
+            <p className="text-xs text-muted-foreground">Central Time (CT)</p>
         </div>
     );
 };
@@ -601,6 +573,28 @@ const MagicBento: React.FC<BentoProps> = ({
   }, []);
 
 
+  const isDark = resolvedTheme === 'dark';
+
+  const globeConfig: COBEOptions = {
+      markers: [
+          { location: [41.8781, -87.6298], size: 0.1 }, // Chicago
+          { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
+      ],
+      width: 800,
+      height: 800,
+      onRender: () => {},
+      devicePixelRatio: 2,
+      phi: 0,
+      theta: 0.3,
+      dark: isDark ? 1 : 0,
+      diffuse: 0.4,
+      mapSamples: 16000,
+      mapBrightness: 1.2,
+      baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
+      markerColor: [251 / 255, 100 / 255, 21 / 255],
+      glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
+  };
+
   if (!isMounted) {
     return null; 
   }
@@ -637,6 +631,32 @@ const MagicBento: React.FC<BentoProps> = ({
           };
           
           if (enableStars) {
+            if (card.id === 'location') {
+              return (
+                <ParticleCard
+                  key={card.id}
+                  {...cardProps}
+                  disableAnimations={shouldDisableAnimations}
+                  particleCount={particleCount}
+                  glowColor={glowColor}
+                  enableTilt={enableTilt}
+                  clickEffect={clickEffect}
+                  enableMagnetism={enableMagnetism}
+                  className={cn(cardProps.className, cardBgClass)}
+                >
+                  <div className="absolute inset-0 z-0">
+                    <CobeGlobe config={globeConfig} theme={resolvedTheme} />
+                  </div>
+                  <div className="relative z-10">
+                    <div className="card__header"></div>
+                    <div className="card__content">
+                      <h2 className="card__title">{card.title}</h2>
+                      <div className="card__description">{card.description}</div>
+                    </div>
+                  </div>
+                </ParticleCard>
+              );
+            }
             return (
               <ParticleCard
                 key={card.id}
@@ -680,3 +700,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+    

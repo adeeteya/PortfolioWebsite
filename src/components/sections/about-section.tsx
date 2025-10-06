@@ -32,7 +32,7 @@ export function AboutSection() {
                     showUserInfo={false}
                 />
             </div>
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 md:col-start-3">
                 <MagicBento 
                     textAutoHide={false} 
                     enableTilt={true}

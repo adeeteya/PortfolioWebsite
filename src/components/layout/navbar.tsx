@@ -120,6 +120,7 @@ export function Navbar() {
         paddingRight: targetPadding,
         duration: duration,
         ease: easeType,
+        overwrite: 'auto',
         onUpdate: function() {
             // This prevents the weird bounce on contraction
             if (navRef.current && !isEffectivelyExpanded) {

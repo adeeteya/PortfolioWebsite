@@ -200,7 +200,7 @@ export function Navbar() {
         className={cn(
           "flex items-center justify-center flex-grow overflow-hidden transition-opacity duration-300 ease-in-out",
           isEffectivelyExpanded
-            ? "opacity-100 mx-1 sm:mx-4"
+            ? "opacity-100 mx-1 md:mx-4"
             : "opacity-0 mx-0 pointer-events-none"
         )}
         aria-hidden={!isEffectivelyExpanded}
@@ -216,7 +216,7 @@ export function Navbar() {
               rel={link.isExternal ? "noopener noreferrer" : undefined}
               className={cn(
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
-                "px-1 sm:px-3",
+                "px-1 sm:px-2 md:px-3",
                 "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
                 (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none" 
               )}
@@ -234,9 +234,9 @@ export function Navbar() {
             >
               <IconComponent className={cn(
                 "block",
-                "h-4 w-4 sm:h-5 sm:w-5"
+                "h-5 w-5"
               )} />
-              <span className="hidden sm:inline-block ml-1 sm:ml-2">{link.label}</span>
+              <span className="hidden md:inline-block ml-1 md:ml-2">{link.label}</span>
             </Link>
           );
         })}

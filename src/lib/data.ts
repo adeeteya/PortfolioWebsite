@@ -709,19 +709,14 @@ export interface Award {
   
 export const awards: Award[] = [
     {
-        title: "Dean's List",
+        title: "Purdue Top 50 Student",
         issuer: "Purdue University",
         year: 2024,
     },
     {
-        title: "Best Outgoing Student",
-        issuer: "SSN College of Engineering",
-        year: 2023,
-    },
-    {
-        title: "FlutterCon Stage Manager",
-        issuer: "FlutterCon",
-        year: 2024,
+        title: "National Tennis Tournament Winner",
+        issuer: "National Tennis Association",
+        year: 2018,
     },
 ];
     
@@ -729,4 +724,5 @@ export const awards: Award[] = [
     
 
     
+
 

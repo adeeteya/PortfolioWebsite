@@ -21,8 +21,8 @@ export function AboutSection() {
     >
       <div className="container mx-auto px-4">
         
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5 items-start">
-            <div className="md:col-span-1 flex justify-center items-center">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-5 items-start">
+            <div className="md:col-span-2 flex justify-center items-center">
                  <ProfileCard
                     avatarUrl="/aditya_professional.webp"
                     name="Aditya Ramesh"
@@ -32,7 +32,7 @@ export function AboutSection() {
                     showUserInfo={false}
                 />
             </div>
-            <div className="md:col-span-2 md:col-start-3">
+            <div className="md:col-span-3">
                 <MagicBento 
                     textAutoHide={false} 
                     enableTilt={true}

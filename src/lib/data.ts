@@ -705,6 +705,7 @@ export interface Award {
     title: string;
     issuer: string;
     year: number;
+    icon?: 'Trophy' | 'GraduationCap';
 }
   
 export const awards: Award[] = [
@@ -712,11 +713,13 @@ export const awards: Award[] = [
         title: "Purdue Top 50 Student",
         issuer: "Purdue University",
         year: 2024,
+        icon: "GraduationCap"
     },
     {
         title: "National Tennis Tournament Winner",
         issuer: "National Tennis Association",
         year: 2018,
+        icon: "Trophy"
     },
 ];
     
@@ -724,5 +727,6 @@ export const awards: Award[] = [
     
 
     
+
 
 

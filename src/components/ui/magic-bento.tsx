@@ -649,7 +649,7 @@ const MagicBento: React.FC<BentoProps> = ({
           return (
             <CardComponent key={card.id} {...cardComponentProps}>
               {card.id === 'location' && (
-                <div className="absolute inset-0 z-0" style={{top: '-50px', left: '25px'}}>
+                <div className="absolute inset-0 z-0">
                   <CobeGlobe config={globeConfig} theme={resolvedTheme} />
                 </div>
               )}

@@ -116,7 +116,7 @@ const AwardsDescription = () => (
 
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
-    { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-1" },
+    { id: 'awards', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
     { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "md:col-span-2" },
 ];
 
@@ -611,7 +611,7 @@ const MagicBento: React.FC<BentoProps> = ({
         />
       )}
 
-      <BentoCardGrid gridRef={gridRef}>
+      <div className="card-grid" ref={gridRef}>
         {cardData.map((card, index) => {
           const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
 
@@ -648,22 +648,32 @@ const MagicBento: React.FC<BentoProps> = ({
 
           return (
             <CardComponent key={card.id} {...cardComponentProps}>
-              {card.id === 'location' && (
-                <div className="absolute inset-0 z-0">
-                  <CobeGlobe config={globeConfig} theme={resolvedTheme} />
-                </div>
+              {card.id === 'location' ? (
+                <>
+                  <div className="absolute inset-0 z-0">
+                    <CobeGlobe config={globeConfig} theme={resolvedTheme} />
+                  </div>
+                  <div className="relative z-10">
+                    <div className="card__header"></div>
+                    <div className="card__content">
+                      <h2 className="card__title">{card.title}</h2>
+                      <div className="card__description">{card.description}</div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="card__header"></div>
+                  <div className="card__content">
+                    <h2 className="card__title">{card.title}</h2>
+                    <div className="card__description">{card.description}</div>
+                  </div>
+                </>
               )}
-              <div className="relative z-10">
-                <div className="card__header"></div>
-                <div className="card__content">
-                  <h2 className="card__title">{card.title}</h2>
-                  <div className="card__description">{card.description}</div>
-                </div>
-              </div>
             </CardComponent>
           );
         })}
-      </BentoCardGrid>
+      </div>
     </div>
   );
 };

@@ -21,7 +21,7 @@ export function AboutSection() {
     >
       <div className="container mx-auto px-4">
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
             <div className="md:col-span-1 flex justify-center items-center">
                  <ProfileCard
                     avatarUrl="/aditya_professional.webp"

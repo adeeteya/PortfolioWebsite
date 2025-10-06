@@ -117,7 +117,7 @@ const AwardsDescription = () => (
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
     { id: 'awards', title: 'Awards & Certificates', description: <AwardsDescription />, className: "md:col-span-1" },
-    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "lg:col-span-2" },
+    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "md:col-span-2" },
 ];
 
 
@@ -529,7 +529,7 @@ const BentoCardGrid: React.FC<{
   children: React.ReactNode;
   gridRef?: React.RefObject<HTMLDivElement | null>;
 }> = ({ children, gridRef }) => (
-  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" ref={gridRef as React.RefObject<HTMLDivElement>}>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4" ref={gridRef as React.RefObject<HTMLDivElement>}>
     {children}
   </div>
 );
@@ -613,7 +613,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
       <BentoCardGrid gridRef={gridRef}>
         {cardData.map((card, index) => {
-          const cardBgClass = card.id === 'profile' ? 'bg-transparent' : (resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card');
+          const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
 
           const cardProps = {
             className: cn(
@@ -621,7 +621,6 @@ const MagicBento: React.FC<BentoProps> = ({
               {
                 'card--text-autohide': textAutoHide,
                 'card--border-glow': enableBorderGlow,
-                'profile-card-bento-item': card.id === 'profile',
               },
               card.className
             ),
@@ -630,68 +629,38 @@ const MagicBento: React.FC<BentoProps> = ({
             } as React.CSSProperties
           };
           
-          if (enableStars) {
-            if (card.id === 'location') {
-              return (
-                <ParticleCard
-                  key={card.id}
-                  {...cardProps}
-                  disableAnimations={shouldDisableAnimations}
-                  particleCount={particleCount}
-                  glowColor={glowColor}
-                  enableTilt={enableTilt}
-                  clickEffect={clickEffect}
-                  enableMagnetism={enableMagnetism}
-                  className={cn(cardProps.className, cardBgClass)}
-                >
-                  <div className="absolute inset-0 z-0">
-                    <CobeGlobe config={globeConfig} theme={resolvedTheme} />
-                  </div>
-                  <div className="relative z-10">
-                    <div className="card__header"></div>
-                    <div className="card__content">
-                      <h2 className="card__title">{card.title}</h2>
-                      <div className="card__description">{card.description}</div>
-                    </div>
-                  </div>
-                </ParticleCard>
-              );
-            }
-            return (
-              <ParticleCard
-                key={card.id}
-                {...cardProps}
-                disableAnimations={shouldDisableAnimations}
-                particleCount={particleCount}
-                glowColor={glowColor}
-                enableTilt={enableTilt}
-                clickEffect={clickEffect}
-                enableMagnetism={enableMagnetism}
-                className={cn(cardProps.className, cardBgClass)}
-              >
-                <div className="card__header">
+          const CardComponent = enableStars ? ParticleCard : 'div';
+          const cardComponentProps = enableStars
+            ? {
+                ...cardProps,
+                disableAnimations: shouldDisableAnimations,
+                particleCount: particleCount,
+                glowColor: glowColor,
+                enableTilt: enableTilt,
+                clickEffect: clickEffect,
+                enableMagnetism: enableMagnetism,
+                className: cn(cardProps.className, cardBgClass),
+              }
+            : {
+                ...cardProps,
+                className: cn(cardProps.className, cardBgClass),
+              };
+
+          return (
+            <CardComponent key={card.id} {...cardComponentProps}>
+              {card.id === 'location' && (
+                <div className="absolute inset-0 z-0" style={{top: '-50px', left: '25px'}}>
+                  <CobeGlobe config={globeConfig} theme={resolvedTheme} />
                 </div>
+              )}
+              <div className="relative z-10">
+                <div className="card__header"></div>
                 <div className="card__content">
                   <h2 className="card__title">{card.title}</h2>
                   <div className="card__description">{card.description}</div>
                 </div>
-              </ParticleCard>
-            );
-          }
-
-          return (
-            <div
-              key={card.id}
-              {...cardProps}
-               className={cn(cardProps.className, cardBgClass)}
-            >
-              <div className="card__header">
               </div>
-              <div className="card__content">
-                <h2 className="card__title">{card.title}</h2>
-                <div className="card__description">{card.description}</div>
-              </div>
-            </div>
+            </CardComponent>
           );
         })}
       </BentoCardGrid>
@@ -700,5 +669,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-    

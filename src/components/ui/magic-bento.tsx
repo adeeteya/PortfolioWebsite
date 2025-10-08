@@ -58,7 +58,7 @@ const LocationDescription = () => {
         const timer = setInterval(() => {
         const date = new Date();
         const timeString = date.toLocaleTimeString("en-US", {
-            timeZone: "America/Chicago",
+            timeZone: "America/Los_Angeles",
             hour: "2-digit",
             minute: "2-digit",
             hour12: true,
@@ -72,10 +72,10 @@ const LocationDescription = () => {
         <div className="relative z-10">
             <div className="flex items-center">
                 <Globe className="h-4 w-4 mr-2 text-primary" />
-                <p className="text-sm text-foreground">Chicago, USA</p>
+                <p className="text-sm text-foreground">San Francisco, USA</p>
             </div>
             <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
-            <p className="text-xs text-muted-foreground">Central Time (CT)</p>
+            <p className="text-xs text-muted-foreground">Pacific Time (PT)</p>
         </div>
     );
 };
@@ -581,7 +581,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
   const globeConfig: COBEOptions = {
       markers: [
-          { location: [41.8781, -87.6298], size: 0.1 }, // Chicago
+          { location: [37.7749, -122.4194], size: 0.1 }, // San Francisco
           { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
       ],
       width: 800,

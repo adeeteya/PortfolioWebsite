@@ -260,7 +260,7 @@ const AwardsDescription = () => {
                     );
                 })}
             </motion.div>
-            <div className="flex w-full justify-center absolute z-20 bottom-0 left-1/2 -translate-x-1/2">
+            <div className="flex w-full justify-center absolute z-20 bottom-2 left-1/2 -translate-x-1/2">
                 <div className="flex w-[150px] justify-center gap-2 px-8">
                     {items.map((_, index) => (
                         <motion.div

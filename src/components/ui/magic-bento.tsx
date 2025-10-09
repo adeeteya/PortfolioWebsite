@@ -137,8 +137,8 @@ const AwardsDescription = () => {
         icon: getIcon(award.icon),
     }));
 
-    const carouselItems = loop ? [...items, items[0]] : items;
-    const [currentIndex, setCurrentIndex] = useState<number>(0);
+    const carouselItems = loop ? [items[items.length - 1], ...items, items[0]] : items;
+    const [currentIndex, setCurrentIndex] = useState<number>(loop ? 1 : 0);
     const x = useMotionValue(0);
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isResetting, setIsResetting] = useState<boolean>(false);
@@ -162,27 +162,25 @@ const AwardsDescription = () => {
     useEffect(() => {
         if (autoplay && (!pauseOnHover || !isHovered)) {
             const timer = setInterval(() => {
-                setCurrentIndex(prev => {
-                    if (prev === items.length - 1 && loop) {
-                        return prev + 1;
-                    }
-                    if (prev === carouselItems.length - 1) {
-                        return loop ? 0 : prev;
-                    }
-                    return prev + 1;
-                });
+                setCurrentIndex(prev => prev + 1);
             }, autoplayDelay);
             return () => clearInterval(timer);
         }
-    }, [autoplay, autoplayDelay, isHovered, loop, items.length, carouselItems.length, pauseOnHover]);
+    }, [autoplay, autoplayDelay, isHovered, pauseOnHover]);
 
     const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
 
     const handleAnimationComplete = () => {
+        if (isResetting) return;
         if (loop && currentIndex === carouselItems.length - 1) {
             setIsResetting(true);
-            x.set(0);
-            setCurrentIndex(0);
+            setCurrentIndex(1);
+            x.set(-trackItemOffset);
+            setTimeout(() => setIsResetting(false), 50);
+        } else if (loop && currentIndex === 0) {
+            setIsResetting(true);
+            setCurrentIndex(items.length);
+            x.set(-trackItemOffset * items.length);
             setTimeout(() => setIsResetting(false), 50);
         }
     };
@@ -191,17 +189,9 @@ const AwardsDescription = () => {
         const offset = info.offset.x;
         const velocity = info.velocity.x;
         if (offset < -DRAG_BUFFER || velocity < -VELOCITY_THRESHOLD) {
-            if (loop && currentIndex === items.length - 1) {
-                setCurrentIndex(currentIndex + 1);
-            } else {
-                setCurrentIndex(prev => Math.min(prev + 1, carouselItems.length - 1));
-            }
+            setCurrentIndex(prev => prev + 1);
         } else if (offset > DRAG_BUFFER || velocity > VELOCITY_THRESHOLD) {
-            if (loop && currentIndex === 0) {
-                setCurrentIndex(items.length - 1);
-            } else {
-                setCurrentIndex(prev => Math.max(prev - 1, 0));
-            }
+            setCurrentIndex(prev => prev - 1);
         }
     };
 
@@ -263,19 +253,21 @@ const AwardsDescription = () => {
             </div>
             <div className="flex w-full justify-center mt-4">
                 <div className="flex w-[150px] justify-center gap-2 px-8">
-                    {items.map((_, index) => (
+                    {items.map((_, index) => {
+                         const activeIndex = loop ? (currentIndex - 1 + items.length) % items.length : currentIndex;
+                        return (
                         <motion.div
                             key={index}
                             className={cn("h-1.5 w-1.5 rounded-full cursor-pointer transition-colors duration-150", 
-                                currentIndex % items.length === index ? 'bg-primary' : 'bg-muted-foreground/30'
+                                activeIndex === index ? 'bg-primary' : 'bg-muted-foreground/30'
                             )}
                             animate={{
-                                scale: currentIndex % items.length === index ? 1.2 : 1
+                                scale: activeIndex === index ? 1.2 : 1
                             }}
-                            onClick={() => setCurrentIndex(index)}
+                            onClick={() => setCurrentIndex(loop ? index + 1 : index)}
                             transition={{ duration: 0.15 }}
                         />
-                    ))}
+                    )})}
                 </div>
             </div>
         </div>
@@ -839,6 +831,7 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 
 
 

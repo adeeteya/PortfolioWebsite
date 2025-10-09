@@ -111,7 +111,7 @@ const GAP = 16;
 const SPRING_OPTIONS = { type: 'spring', stiffness: 300, damping: 30 };
 
 const AwardsDescription = () => {
-    const baseWidth = 260;
+    const baseWidth = 240;
     const autoplay = true;
     const autoplayDelay = 3000;
     const pauseOnHover = true;
@@ -213,53 +213,55 @@ const AwardsDescription = () => {
     };
 
     return (
-        <div ref={containerRef} className="relative overflow-hidden w-full h-full flex items-center justify-center">
-            <motion.div
-                className="flex"
-                drag="x"
-                {...dragProps}
-                style={{
-                    width: itemWidth,
-                    gap: `${GAP}px`,
-                    perspective: 1000,
-                    perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
-                    x
-                }}
-                onDragEnd={handleDragEnd}
-                animate={{ x: -(currentIndex * trackItemOffset) }}
-                transition={effectiveTransition}
-                onAnimationComplete={handleAnimationComplete}
-            >
-                {carouselItems.map((item, index) => {
-                    const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
-                    const outputRange = [45, 0, -45];
-                    const rotateY = useTransform(x, range, outputRange, { clamp: false });
+        <div className="relative w-full h-full flex flex-col items-center justify-center">
+            <div ref={containerRef} className="relative overflow-hidden w-full flex items-center justify-center">
+                <motion.div
+                    className="flex"
+                    drag="x"
+                    {...dragProps}
+                    style={{
+                        width: itemWidth,
+                        gap: `${GAP}px`,
+                        perspective: 1000,
+                        perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
+                        x
+                    }}
+                    onDragEnd={handleDragEnd}
+                    animate={{ x: -(currentIndex * trackItemOffset) }}
+                    transition={effectiveTransition}
+                    onAnimationComplete={handleAnimationComplete}
+                >
+                    {carouselItems.map((item, index) => {
+                        const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
+                        const outputRange = [45, 0, -45];
+                        const rotateY = useTransform(x, range, outputRange, { clamp: false });
 
-                    return (
-                        <motion.div
-                            key={index}
-                            className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-4 bg-card/50 rounded-lg border"
-                            style={{
-                                width: itemWidth,
-                                height: 'auto',
-                                rotateY: rotateY,
-                            }}
-                            transition={effectiveTransition}
-                        >
-                            <div className="mb-2">
-                                <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full">
-                                    {item.icon}
-                                </span>
-                            </div>
-                            <div className="pb-4">
-                                <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
-                                <p className="text-xs text-muted-foreground">{item.description}</p>
-                            </div>
-                        </motion.div>
-                    );
-                })}
-            </motion.div>
-            <div className="flex w-full justify-center absolute z-20 bottom-2 left-1/2 -translate-x-1/2">
+                        return (
+                            <motion.div
+                                key={index}
+                                className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-4 bg-card/50 rounded-lg border"
+                                style={{
+                                    width: itemWidth,
+                                    height: 'auto',
+                                    rotateY: rotateY,
+                                }}
+                                transition={effectiveTransition}
+                            >
+                                <div className="mb-2">
+                                    <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full">
+                                        {item.icon}
+                                    </span>
+                                </div>
+                                <div className="pb-4">
+                                    <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
+                                    <p className="text-xs text-muted-foreground">{item.description}</p>
+                                </div>
+                            </motion.div>
+                        );
+                    })}
+                </motion.div>
+            </div>
+            <div className="flex w-full justify-center mt-4">
                 <div className="flex w-[150px] justify-center gap-2 px-8">
                     {items.map((_, index) => (
                         <motion.div
@@ -279,6 +281,7 @@ const AwardsDescription = () => {
         </div>
     );
 };
+
 
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
@@ -836,5 +839,6 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 
 

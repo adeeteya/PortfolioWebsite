@@ -13,6 +13,7 @@ import { awards, techStack } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
     flutter: siFlutter,
@@ -104,29 +105,51 @@ const TechStackDescription = () => (
     </div>
 );
 
-const AwardsDescription = () => (
-    <ul className="space-y-2">
-        {awards.map(award => {
-            let Icon;
-            switch(award.icon) {
-                case 'Trophy':
-                    Icon = Trophy;
-                    break;
-                case 'Code':
-                    Icon = Code;
-                    break;
-                default:
-                    Icon = GraduationCap;
-            }
-            return (
-                <li key={award.title} className="text-sm text-muted-foreground flex">
-                    <Icon className="h-4 w-4 mr-2 mt-0.5 text-primary flex-shrink-0" />
-                    <span><span className="font-semibold text-foreground/90">{award.title}</span></span>
-                </li>
-            );
-        })}
-    </ul>
-);
+const AwardsDescription = () => {
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+        setIndex((prevIndex) => (prevIndex + 1) % awards.length);
+        }, 3000); // Change every 3 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const currentAward = awards[index];
+    let Icon;
+    switch (currentAward.icon) {
+        case 'Trophy':
+        Icon = Trophy;
+        break;
+        case 'Code':
+        Icon = Code;
+        break;
+        default:
+        Icon = GraduationCap;
+    }
+
+    return (
+        <div className="relative h-24 overflow-hidden">
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: 50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -50 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    className="absolute w-full h-full flex items-center"
+                >
+                    <Icon className="h-8 w-8 mr-4 text-primary flex-shrink-0" />
+                    <span className="text-md font-semibold text-foreground/90">
+                        {currentAward.title}
+                    </span>
+                </motion.div>
+            </AnimatePresence>
+        </div>
+    );
+};
+
 
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
@@ -693,3 +716,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
+    

@@ -291,7 +291,7 @@ const AwardsDescription = () => {
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
     { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-    { id: 'tech', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
+    { id: 'skills', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
 ];
 
 
@@ -778,7 +778,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
       <div className="card-grid" ref={gridRef}>
         {cardData.map((card, index) => {
-          const cardBgClass = resolvedTheme === 'dark' ? 'bg-[#060010]' : 'bg-card';
+          const cardBgClass = 'bg-card';
 
           const cardProps = {
             className: cn(
@@ -844,6 +844,7 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 
 
 

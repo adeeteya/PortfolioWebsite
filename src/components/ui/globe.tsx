@@ -3,7 +3,7 @@
 "use client"
 
 import createGlobe, { COBEOptions } from "cobe"
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useSpring } from "framer-motion"
 import { cn } from "@/lib/utils"
 
@@ -17,10 +17,11 @@ export function Globe({
   theme?: string
 }) {
   let phi = 0
-  let width = 0
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointerInteracting = useRef<number | null>(null)
   const pointerInteractionMovement = useRef(0)
+  const [size, setSize] = useState(0)
+
   const r = useSpring(0, {
     stiffness: 100,
     damping: 20,
@@ -46,36 +47,45 @@ export function Globe({
     (state: Record<string, any>) => {
       if (!pointerInteracting.current) phi += 0.005
       state.phi = phi + r.get()
-      state.width = width * 2
-      state.height = width * 2
+      state.width = size * 2
+      state.height = size * 2
     },
-    [r],
+    [r, size],
   )
 
-  const onResize = () => {
+  const onResize = useCallback(() => {
     if (canvasRef.current) {
-      width = canvasRef.current.offsetWidth
+      const newSize = canvasRef.current.offsetWidth
+      if (newSize !== size) {
+        setSize(newSize)
+      }
     }
-  }
+  }, [size])
 
   useEffect(() => {
+    onResize() // Initial size
     window.addEventListener("resize", onResize)
-    onResize()
 
-    const globe = createGlobe(canvasRef.current!, {
-      ...config,
-      width: width * 2,
-      height: width * 2,
-      onRender,
-    })
+    let globe: ReturnType<typeof createGlobe> | undefined;
+    if (canvasRef.current) {
+        globe = createGlobe(canvasRef.current, {
+            ...config,
+            width: size * 2,
+            height: size * 2,
+            onRender,
+        })
+        setTimeout(() => {
+          if (canvasRef.current) {
+            canvasRef.current.style.opacity = "1"
+          }
+        })
+    }
 
-    setTimeout(() => {
-      if (canvasRef.current) {
-        canvasRef.current.style.opacity = "1"
-      }
-    })
-    return () => globe.destroy()
-  }, [config, theme])
+    return () => {
+        if(globe) globe.destroy();
+        window.removeEventListener("resize", onResize);
+    }
+  }, [size, config, onRender, onResize])
 
   return (
     <div

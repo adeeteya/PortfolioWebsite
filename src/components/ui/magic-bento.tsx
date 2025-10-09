@@ -81,7 +81,7 @@ const LocationDescription = () => {
     );
 };
 
-const TechStackDescription = () => (
+const SkillsDescription = () => (
     <div className="grid grid-cols-4 gap-4">
         {techStack.map(tech => {
             const IconData = tech.Icon ? simpleIconMap[tech.Icon as string] : null;
@@ -291,7 +291,7 @@ const AwardsDescription = () => {
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
     { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-    { id: 'tech', title: 'Tech Stack', description: <TechStackDescription />, className: "md:col-span-2" },
+    { id: 'tech', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
 ];
 
 
@@ -844,6 +844,7 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 
 
 

@@ -2,18 +2,18 @@
 
 "use client";
 
-import React, { useRef, useEffect, useCallback, useState } from 'react';
+import React, { useRef, useEffect, useCallback, useState, JSX } from 'react';
 import { gsap } from 'gsap';
 import {
   siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
 } from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
-import { awards, techStack } from "@/lib/data";
+import { awards, techStack, Award } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion, PanInfo, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
     flutter: siFlutter,
@@ -51,7 +51,7 @@ export interface BentoProps {
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 400;
 const DEFAULT_GLOW_COLOR = '132, 0, 255';
-const MOBILE_BREAKPOINT = 640;
+const MOBILE_BREAKPOINT = 768;
 
 const LocationDescription = () => {
     const [currentTime, setCurrentTime] = useState("");
@@ -105,54 +105,181 @@ const TechStackDescription = () => (
     </div>
 );
 
+const DRAG_BUFFER = 0;
+const VELOCITY_THRESHOLD = 500;
+const GAP = 16;
+const SPRING_OPTIONS = { type: 'spring', stiffness: 300, damping: 30 };
+
 const AwardsDescription = () => {
-    const [index, setIndex] = useState(0);
+    const baseWidth = 260;
+    const autoplay = true;
+    const autoplayDelay = 3000;
+    const pauseOnHover = true;
+    const loop = true;
+    const round = false;
+    const itemWidth = baseWidth - 16 * 2;
+    const trackItemOffset = itemWidth + GAP;
+
+    const getIcon = (iconName?: 'Trophy' | 'GraduationCap' | 'Code') => {
+        const className = "h-[24px] w-[24px] text-primary";
+        switch (iconName) {
+            case 'Trophy': return <Trophy className={className} />;
+            case 'Code': return <Code className={className} />;
+            case 'GraduationCap':
+            default:
+                return <GraduationCap className={className} />;
+        }
+    };
+
+    const items = awards.map((award, index) => ({
+        id: index,
+        title: award.title,
+        description: award.issuer,
+        icon: getIcon(award.icon),
+    }));
+
+    const carouselItems = loop ? [...items, items[0]] : items;
+    const [currentIndex, setCurrentIndex] = useState<number>(0);
+    const x = useMotionValue(0);
+    const [isHovered, setIsHovered] = useState<boolean>(false);
+    const [isResetting, setIsResetting] = useState<boolean>(false);
+
+    const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-        setIndex((prevIndex) => (prevIndex + 1) % awards.length);
-        }, 3000); // Change every 3 seconds
+        if (pauseOnHover && containerRef.current) {
+            const container = containerRef.current;
+            const handleMouseEnter = () => setIsHovered(true);
+            const handleMouseLeave = () => setIsHovered(false);
+            container.addEventListener('mouseenter', handleMouseEnter);
+            container.addEventListener('mouseleave', handleMouseLeave);
+            return () => {
+                container.removeEventListener('mouseenter', handleMouseEnter);
+                container.removeEventListener('mouseleave', handleMouseLeave);
+            };
+        }
+    }, [pauseOnHover]);
 
-        return () => clearInterval(interval);
-    }, []);
+    useEffect(() => {
+        if (autoplay && (!pauseOnHover || !isHovered)) {
+            const timer = setInterval(() => {
+                setCurrentIndex(prev => {
+                    if (prev === items.length - 1 && loop) {
+                        return prev + 1;
+                    }
+                    if (prev === carouselItems.length - 1) {
+                        return loop ? 0 : prev;
+                    }
+                    return prev + 1;
+                });
+            }, autoplayDelay);
+            return () => clearInterval(timer);
+        }
+    }, [autoplay, autoplayDelay, isHovered, loop, items.length, carouselItems.length, pauseOnHover]);
 
-    const currentAward = awards[index];
-    let Icon;
-    switch (currentAward.icon) {
-        case 'Trophy':
-        Icon = Trophy;
-        break;
-        case 'Code':
-        Icon = Code;
-        break;
-        default:
-        Icon = GraduationCap;
-    }
+    const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
+
+    const handleAnimationComplete = () => {
+        if (loop && currentIndex === carouselItems.length - 1) {
+            setIsResetting(true);
+            x.set(0);
+            setCurrentIndex(0);
+            setTimeout(() => setIsResetting(false), 50);
+        }
+    };
+
+    const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo): void => {
+        const offset = info.offset.x;
+        const velocity = info.velocity.x;
+        if (offset < -DRAG_BUFFER || velocity < -VELOCITY_THRESHOLD) {
+            if (loop && currentIndex === items.length - 1) {
+                setCurrentIndex(currentIndex + 1);
+            } else {
+                setCurrentIndex(prev => Math.min(prev + 1, carouselItems.length - 1));
+            }
+        } else if (offset > DRAG_BUFFER || velocity > VELOCITY_THRESHOLD) {
+            if (loop && currentIndex === 0) {
+                setCurrentIndex(items.length - 1);
+            } else {
+                setCurrentIndex(prev => Math.max(prev - 1, 0));
+            }
+        }
+    };
+
+    const dragProps = loop ? {} : {
+        dragConstraints: {
+            left: -trackItemOffset * (carouselItems.length - 1),
+            right: 0
+        }
+    };
 
     return (
-        <div className="relative h-24 overflow-hidden">
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="absolute w-full h-full flex flex-col items-center justify-center text-center"
-                >
-                    <Icon className="h-8 w-8 mb-2 text-primary flex-shrink-0" />
-                    <span className="text-md font-semibold text-foreground/90">
-                        {currentAward.title}
-                    </span>
-                     <span className="text-xs text-muted-foreground mt-1">
-                        {currentAward.issuer}
-                    </span>
-                </motion.div>
-            </AnimatePresence>
+        <div ref={containerRef} className="relative overflow-hidden w-full h-full flex items-center justify-center">
+            <motion.div
+                className="flex"
+                drag="x"
+                {...dragProps}
+                style={{
+                    width: itemWidth,
+                    gap: `${GAP}px`,
+                    perspective: 1000,
+                    perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
+                    x
+                }}
+                onDragEnd={handleDragEnd}
+                animate={{ x: -(currentIndex * trackItemOffset) }}
+                transition={effectiveTransition}
+                onAnimationComplete={handleAnimationComplete}
+            >
+                {carouselItems.map((item, index) => {
+                    const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
+                    const outputRange = [45, 0, -45];
+                    const rotateY = useTransform(x, range, outputRange, { clamp: false });
+
+                    return (
+                        <motion.div
+                            key={index}
+                            className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-4"
+                            style={{
+                                width: itemWidth,
+                                height: 'auto',
+                                rotateY: rotateY,
+                            }}
+                            transition={effectiveTransition}
+                        >
+                            <div className="mb-2">
+                                <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full">
+                                    {item.icon}
+                                </span>
+                            </div>
+                            <div>
+                                <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
+                                <p className="text-xs text-muted-foreground">{item.description}</p>
+                            </div>
+                        </motion.div>
+                    );
+                })}
+            </motion.div>
+            <div className="flex w-full justify-center absolute z-20 bottom-0 left-1/2 -translate-x-1/2">
+                <div className="flex w-[150px] justify-center gap-2 px-8">
+                    {items.map((_, index) => (
+                        <motion.div
+                            key={index}
+                            className={cn("h-1.5 w-1.5 rounded-full cursor-pointer transition-colors duration-150", 
+                                currentIndex % items.length === index ? 'bg-primary' : 'bg-muted-foreground/30'
+                            )}
+                            animate={{
+                                scale: currentIndex % items.length === index ? 1.2 : 1
+                            }}
+                            onClick={() => setCurrentIndex(index)}
+                            transition={{ duration: 0.15 }}
+                        />
+                    ))}
+                </div>
+            </div>
         </div>
     );
 };
-
 
 const cardData: BentoCardProps[] = [
     { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
@@ -710,3 +837,4 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+

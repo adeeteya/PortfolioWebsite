@@ -772,7 +772,7 @@ button,
   position: relative;
   border: 1px solid hsl(var(--border));
   border-radius: 12px;
-  padding: 16px 24px 24px 24px;
+  padding: 20px;
   color: hsl(var(--card-foreground));
   transition: all 0.3s ease;
   overflow: hidden;
@@ -845,4 +845,6 @@ button,
   pointer-events: none;
 }
     
+    
+
     

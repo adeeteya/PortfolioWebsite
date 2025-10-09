@@ -699,7 +699,7 @@ export interface Award {
   title: string;
   issuer: string;
   year: number;
-  icon?: 'Trophy' | 'GraduationCap';
+  icon?: 'Trophy' | 'GraduationCap' | 'Code';
 }
 
 export const awards: Award[] = [
@@ -713,13 +713,13 @@ export const awards: Award[] = [
     title: "Finalist at Toycathon 2021",
     issuer: "Ministry of Education (India)",
     year: 2021,
-    icon: "GraduationCap"
+    icon: "Code"
   },
   {
     title: "Top 25 - National Level Programming Contest",
     issuer: "Computer Society of India",
     year: 2020,
-    icon: "GraduationCap"
+    icon: "Code"
   },
   {
     title: "Best Performance in ISC Computer Science",

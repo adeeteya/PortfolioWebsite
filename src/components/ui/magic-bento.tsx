@@ -8,7 +8,7 @@ import {
   siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
 } from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
-import { Globe, GraduationCap, Trophy } from 'lucide-react';
+import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
 import { awards, techStack } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
@@ -107,7 +107,17 @@ const TechStackDescription = () => (
 const AwardsDescription = () => (
     <ul className="space-y-2">
         {awards.map(award => {
-            const Icon = award.icon === 'Trophy' ? Trophy : GraduationCap;
+            let Icon;
+            switch(award.icon) {
+                case 'Trophy':
+                    Icon = Trophy;
+                    break;
+                case 'Code':
+                    Icon = Code;
+                    break;
+                default:
+                    Icon = GraduationCap;
+            }
             return (
                 <li key={award.title} className="text-sm text-muted-foreground flex">
                     <Icon className="h-4 w-4 mr-2 mt-0.5 text-primary flex-shrink-0" />

@@ -134,15 +134,18 @@ const AwardsDescription = () => {
             <AnimatePresence mode="wait">
                 <motion.div
                     key={index}
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="absolute w-full h-full flex items-center"
+                    className="absolute w-full h-full flex flex-col items-center justify-center text-center"
                 >
-                    <Icon className="h-8 w-8 mr-4 text-primary flex-shrink-0" />
+                    <Icon className="h-8 w-8 mb-2 text-primary flex-shrink-0" />
                     <span className="text-md font-semibold text-foreground/90">
                         {currentAward.title}
+                    </span>
+                     <span className="text-xs text-muted-foreground mt-1">
+                        {currentAward.issuer}
                     </span>
                 </motion.div>
             </AnimatePresence>
@@ -562,15 +565,6 @@ const GlobalSpotlight: React.FC<{
 };
 
 
-const BentoCardGrid: React.FC<{
-  children: React.ReactNode;
-  gridRef?: React.RefObject<HTMLDivElement | null>;
-}> = ({ children, gridRef }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4" ref={gridRef as React.RefObject<HTMLDivElement>}>
-    {children}
-  </div>
-);
-
 const useMobileDetection = () => {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -716,5 +710,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-    

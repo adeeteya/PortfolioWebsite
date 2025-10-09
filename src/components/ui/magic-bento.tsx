@@ -238,7 +238,7 @@ const AwardsDescription = () => {
                     return (
                         <motion.div
                             key={index}
-                            className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-4"
+                            className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-4 bg-card/50 rounded-lg border"
                             style={{
                                 width: itemWidth,
                                 height: 'auto',
@@ -836,4 +836,5 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 

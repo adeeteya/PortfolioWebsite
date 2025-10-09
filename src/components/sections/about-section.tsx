@@ -19,16 +19,17 @@ export function AboutSection() {
         isVisible ? "section-animate visible" : "section-animate"
       )}
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-1">
         
-        <div className="grid grid-cols-1 md:grid-cols-7 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-7 gap-8 items-center">
             <div className="md:col-span-3 flex justify-center items-center">
                  <ProfileCard
                     avatarUrl="/aditya_professional.webp"
+                    grainUrl="/grain.webp"
                     name="Aditya Ramesh"
                     title="Software Engineer"
                     handle="adeeteya"
-                    status="Coding..."
+                    status="Making the world a better place, one app a time"
                     showUserInfo={false}
                 />
             </div>

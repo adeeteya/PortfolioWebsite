@@ -59,7 +59,6 @@ export function HeroSection() {
       {isMounted && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
-          {/* Text Side */}
           <div className="text-center md:text-left order-2 md:order-1 md:self-end">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">
@@ -89,7 +88,7 @@ export function HeroSection() {
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate developer turning complex challenges into real-world solutions with <RotatingText 
-                texts={["Flutter.", "the MERN Stack.", "Arduino.", "Full Stack.", "Machine Learning."]} 
+                texts={["Flutter.", "the MERN Stack.", "Arduino.", "Machine Learning."]} 
                 rotationInterval={5000}
                 staggerFrom={"last"}
                 initial={{ y: "100%" }}
@@ -166,7 +165,6 @@ export function HeroSection() {
             </TooltipProvider>
           </div>
 
-          {/* Image Side */}
           <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[20px]">
               <Image

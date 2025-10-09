@@ -55,15 +55,16 @@ export function Globe({
 
   const onResize = useCallback(() => {
     if (canvasRef.current) {
-      const newSize = canvasRef.current.offsetWidth
-      if (newSize !== size) {
-        setSize(newSize)
-      }
+        const newSize = canvasRef.current.offsetWidth;
+        if (newSize !== size) {
+            setSize(newSize);
+        }
     }
-  }, [size])
+  }, [size]);
+
 
   useEffect(() => {
-    onResize() // Initial size
+    onResize(); 
     window.addEventListener("resize", onResize)
 
     let globe: ReturnType<typeof createGlobe> | undefined;
@@ -90,7 +91,8 @@ export function Globe({
   return (
     <div
       className={cn(
-        "absolute inset-0 mx-auto aspect-[1/1] w-full max-w-[600px]",
+        "absolute mx-auto aspect-[1/1] w-full max-w-[600px]",
+        "inset-0 md:inset-auto md:bottom-[-120px]",
         className,
       )}
     >

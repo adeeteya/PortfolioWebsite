@@ -116,7 +116,6 @@ const AwardsDescription = () => {
     const autoplayDelay = 3000;
     const pauseOnHover = true;
     const loop = true;
-    const round = false;
     const itemWidth = baseWidth - 16 * 2;
     const trackItemOffset = itemWidth + GAP;
 
@@ -252,7 +251,7 @@ const AwardsDescription = () => {
                                     {item.icon}
                                 </span>
                             </div>
-                            <div>
+                            <div className="pb-4">
                                 <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
                                 <p className="text-xs text-muted-foreground">{item.description}</p>
                             </div>

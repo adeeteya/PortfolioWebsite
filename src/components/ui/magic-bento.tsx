@@ -162,11 +162,28 @@ const AwardsDescription = () => {
     useEffect(() => {
         if (autoplay && (!pauseOnHover || !isHovered)) {
             const timer = setInterval(() => {
-                setCurrentIndex(prev => prev + 1);
+                setCurrentIndex(prev => {
+                    if (prev === carouselItems.length - 1) {
+                         // After reaching the cloned first item, wait for transition then jump to the real first item
+                         setTimeout(() => {
+                            setIsResetting(true);
+                            setCurrentIndex(1);
+                        }, (SPRING_OPTIONS.stiffness)); // A bit less than transition time
+                        return prev + 1; // This will trigger the animation to the end
+                    }
+                    return prev + 1;
+                });
             }, autoplayDelay);
             return () => clearInterval(timer);
         }
-    }, [autoplay, autoplayDelay, isHovered, pauseOnHover]);
+    }, [autoplay, autoplayDelay, isHovered, pauseOnHover, carouselItems.length]);
+
+    useEffect(() => {
+        if (isResetting) {
+            const timer = setTimeout(() => setIsResetting(false), 50); // a small delay to allow react to render with the new index
+            return () => clearTimeout(timer);
+        }
+    }, [isResetting])
 
     const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
 
@@ -175,13 +192,9 @@ const AwardsDescription = () => {
         if (loop && currentIndex === carouselItems.length - 1) {
             setIsResetting(true);
             setCurrentIndex(1);
-            x.set(-trackItemOffset);
-            setTimeout(() => setIsResetting(false), 50);
         } else if (loop && currentIndex === 0) {
             setIsResetting(true);
             setCurrentIndex(items.length);
-            x.set(-trackItemOffset * items.length);
-            setTimeout(() => setIsResetting(false), 50);
         }
     };
 
@@ -831,6 +844,7 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
+
 
 
 

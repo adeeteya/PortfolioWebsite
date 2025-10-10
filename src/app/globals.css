@@ -49,6 +49,7 @@ body {
     --cursor-pointer-url: url('/cursor-pointer-light.svg');
     --cursor-normal-url: url('/cursor-normal-light.svg');
     --cursor-grab-url: url('/cursor-grab-light.svg');
+    --cursor-grabbing-url: url('/cursor-grabbing-light.svg');
   }
   .dark {
     --background: 0 0% 4%; /* #0A0A0A */
@@ -96,6 +97,7 @@ body {
     --cursor-pointer-url: url('/cursor-pointer-dark.svg');
     --cursor-normal-url: url('/cursor-normal-dark.svg');
     --cursor-grab-url: url('/cursor-grab-dark.svg');
+    --cursor-grabbing-url: url('/cursor-grabbing-dark.svg');
   }
 }
 
@@ -158,6 +160,10 @@ button,
 
 .cursor-grab {
     cursor: var(--cursor-grab-url), grab;
+}
+
+.cursor-grabbing {
+    cursor: var(--cursor-grabbing-url), grabbing;
 }
 
 :root {
@@ -865,3 +871,6 @@ button,
 
     
 
+
+
+    

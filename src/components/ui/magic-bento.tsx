@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState, JSX } from 'react';
@@ -9,21 +7,21 @@ import {
 } from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
-import { awards, techStack, Award } from "@/lib/data";
+import { awards, techStack } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
 import { motion, PanInfo, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
-    flutter: siFlutter,
-    react: siReact,
-    spring: siSpring,
-    python: siPython,
-    cplusplus: siCplusplus,
-    github: siGithub,
-    firebase: siFirebase,
-    nodedotjs: siNodedotjs,
+  flutter: siFlutter,
+  react: siReact,
+  spring: siSpring,
+  python: siPython,
+  cplusplus: siCplusplus,
+  github: siGithub,
+  firebase: siFirebase,
+  nodedotjs: siNodedotjs,
 };
 
 export interface BentoCardProps {
@@ -32,6 +30,9 @@ export interface BentoCardProps {
   description: React.ReactNode;
   className?: string;
   disableAnimations?: boolean;
+  color?: string;
+  label?: string;
+  textAutoHide?: boolean;
 }
 
 export interface BentoProps {
@@ -54,55 +55,55 @@ const DEFAULT_GLOW_COLOR = '132, 0, 255';
 const MOBILE_BREAKPOINT = 768;
 
 const LocationDescription = () => {
-    const [currentTime, setCurrentTime] = useState("");
-    useEffect(() => {
-        const timer = setInterval(() => {
-        const date = new Date();
-        const timeString = date.toLocaleTimeString("en-US", {
-            timeZone: "America/Los_Angeles",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true,
-        });
-        setCurrentTime(timeString);
-        }, 1000);
-        return () => clearInterval(timer);
-    }, []);
+  const [currentTime, setCurrentTime] = useState("");
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const date = new Date();
+      const timeString = date.toLocaleTimeString("en-US", {
+        timeZone: "America/Los_Angeles",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      setCurrentTime(timeString);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-    return (
-        <div className="relative z-10">
-            <div className="flex items-center">
-                <Globe className="h-4 w-4 mr-2 text-primary" />
-                <p className="text-sm text-foreground">San Francisco, USA</p>
-            </div>
-            <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
-            <p className="text-xs text-muted-foreground">Pacific Time (PT)</p>
-        </div>
-    );
+  return (
+    <div className="relative z-10">
+      <div className="flex items-center">
+        <Globe className="h-4 w-4 mr-2 text-primary" />
+        <p className="text-sm text-foreground">San Francisco, USA</p>
+      </div>
+      <p className="text-4xl font-bold font-mono text-foreground mt-2">{currentTime || "..."}</p>
+      <p className="text-xs text-muted-foreground">Pacific Time (PT)</p>
+    </div>
+  );
 };
 
 const SkillsDescription = () => (
-    <div className="grid grid-cols-4 gap-4">
-        {techStack.map(tech => {
-            const IconData = tech.Icon ? simpleIconMap[tech.Icon as string] : null;
-            return(
-                <div key={tech.name} className="flex flex-col items-center justify-center">
-                        {IconData ? (
-                        <svg
-                            role="img"
-                            viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-8 w-8 text-foreground/80"
-                            fill={tech.color ?? "currentColor"}
-                            >
-                            <path d={IconData.path} />
-                        </svg>
-                        ) : tech.name}
-                    <span className="text-xs mt-1 text-muted-foreground">{tech.name}</span>
-                </div>
-            )
-        })}
-    </div>
+  <div className="grid grid-cols-4 gap-4">
+    {techStack.map(tech => {
+      const IconData = tech.Icon ? simpleIconMap[tech.Icon as string] : null;
+      return (
+        <div key={tech.name} className="flex flex-col items-center justify-center">
+          {IconData ? (
+            <svg
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-8 w-8 text-foreground/80"
+              fill={tech.color ?? "currentColor"}
+            >
+              <path d={IconData.path} />
+            </svg>
+          ) : tech.name}
+          <span className="text-xs mt-1 text-muted-foreground">{tech.name}</span>
+        </div>
+      )
+    })}
+  </div>
 );
 
 const DRAG_BUFFER = 0;
@@ -111,199 +112,199 @@ const GAP = 16;
 const SPRING_OPTIONS = { type: 'spring', stiffness: 300, damping: 30 };
 
 const AwardsDescription = () => {
-    const baseWidth = 240;
-    const autoplay = true;
-    const autoplayDelay = 3000;
-    const pauseOnHover = true;
-    const loop = true;
-    const itemWidth = baseWidth - 16 * 2;
-    const trackItemOffset = itemWidth + GAP;
+  const baseWidth = 240;
+  const autoplay = true;
+  const autoplayDelay = 3000;
+  const pauseOnHover = true;
+  const loop = true;
+  const itemWidth = baseWidth - 16 * 2;
+  const trackItemOffset = itemWidth + GAP;
 
-    const getIcon = (iconName?: 'Trophy' | 'GraduationCap' | 'Code') => {
-        const className = "h-[24px] w-[24px] text-primary";
-        switch (iconName) {
-            case 'Trophy': return <Trophy className={className} />;
-            case 'Code': return <Code className={className} />;
-            case 'GraduationCap':
-            default:
-                return <GraduationCap className={className} />;
-        }
-    };
+  const getIcon = (iconName?: 'Trophy' | 'GraduationCap' | 'Code') => {
+    const className = "h-[24px] w-[24px] text-primary";
+    switch (iconName) {
+      case 'Trophy': return <Trophy className={className} />;
+      case 'Code': return <Code className={className} />;
+      case 'GraduationCap':
+      default:
+        return <GraduationCap className={className} />;
+    }
+  };
 
-    const items = awards.map((award, index) => ({
-        id: index,
-        title: award.title,
-        description: award.issuer,
-        icon: getIcon(award.icon),
-    }));
+  const items = awards.map((award, index) => ({
+    id: index,
+    title: award.title,
+    description: award.issuer,
+    icon: getIcon(award.icon),
+  }));
 
-    const carouselItems = loop ? [items[items.length - 1], ...items, items[0]] : items;
-    const [currentIndex, setCurrentIndex] = useState<number>(loop ? 1 : 0);
-    const x = useMotionValue(0);
-    const [isHovered, setIsHovered] = useState<boolean>(false);
-    const [isResetting, setIsResetting] = useState<boolean>(false);
-    const [isDragging, setIsDragging] = useState(false);
+  const carouselItems = loop ? [items[items.length - 1], ...items, items[0]] : items;
+  const [currentIndex, setCurrentIndex] = useState<number>(loop ? 1 : 0);
+  const x = useMotionValue(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isResetting, setIsResetting] = useState<boolean>(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-    const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (pauseOnHover && containerRef.current) {
-            const container = containerRef.current;
-            const handleMouseEnter = () => setIsHovered(true);
-            const handleMouseLeave = () => setIsHovered(false);
-            container.addEventListener('mouseenter', handleMouseEnter);
-            container.addEventListener('mouseleave', handleMouseLeave);
-            return () => {
-                container.removeEventListener('mouseenter', handleMouseEnter);
-                container.removeEventListener('mouseleave', handleMouseLeave);
-            };
-        }
-    }, [pauseOnHover]);
+  useEffect(() => {
+    if (pauseOnHover && containerRef.current) {
+      const container = containerRef.current;
+      const handleMouseEnter = () => setIsHovered(true);
+      const handleMouseLeave = () => setIsHovered(false);
+      container.addEventListener('mouseenter', handleMouseEnter);
+      container.addEventListener('mouseleave', handleMouseLeave);
+      return () => {
+        container.removeEventListener('mouseenter', handleMouseEnter);
+        container.removeEventListener('mouseleave', handleMouseLeave);
+      };
+    }
+  }, [pauseOnHover]);
 
-    useEffect(() => {
-        if (autoplay && (!pauseOnHover || !isHovered)) {
-            const timer = setInterval(() => {
-                setCurrentIndex(prev => {
-                    if (prev === carouselItems.length - 1) {
-                         // After reaching the cloned first item, wait for transition then jump to the real first item
-                         setTimeout(() => {
-                            setIsResetting(true);
-                            setCurrentIndex(1);
-                        }, (SPRING_OPTIONS.stiffness)); // A bit less than transition time
-                        return prev + 1; // This will trigger the animation to the end
-                    }
-                    return prev + 1;
-                });
-            }, autoplayDelay);
-            return () => clearInterval(timer);
-        }
-    }, [autoplay, autoplayDelay, isHovered, pauseOnHover, carouselItems.length]);
+  useEffect(() => {
+    if (autoplay && (!pauseOnHover || !isHovered)) {
+      const timer = setInterval(() => {
+        setCurrentIndex(prev => {
+          if (prev === carouselItems.length - 1) {
+            // After reaching the cloned first item, wait for transition then jump to the real first item
+            setTimeout(() => {
+              setIsResetting(true);
+              setCurrentIndex(1);
+            }, (SPRING_OPTIONS.stiffness)); // A bit less than transition time
+            return prev + 1; // This will trigger the animation to the end
+          }
+          return prev + 1;
+        });
+      }, autoplayDelay);
+      return () => clearInterval(timer);
+    }
+  }, [autoplay, autoplayDelay, isHovered, pauseOnHover, carouselItems.length]);
 
-    useEffect(() => {
-        if (isResetting) {
-            const timer = setTimeout(() => setIsResetting(false), 50); // a small delay to allow react to render with the new index
-            return () => clearTimeout(timer);
-        }
-    }, [isResetting])
+  useEffect(() => {
+    if (isResetting) {
+      const timer = setTimeout(() => setIsResetting(false), 50); // a small delay to allow react to render with the new index
+      return () => clearTimeout(timer);
+    }
+  }, [isResetting])
 
-    const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
+  const effectiveTransition = isResetting ? { duration: 0 } : SPRING_OPTIONS;
 
-    const handleAnimationComplete = () => {
-        if (isResetting) return;
-        if (loop && currentIndex === carouselItems.length - 1) {
-            setIsResetting(true);
-            setCurrentIndex(1);
-        } else if (loop && currentIndex === 0) {
-            setIsResetting(true);
-            setCurrentIndex(items.length);
-        }
-    };
+  const handleAnimationComplete = () => {
+    if (isResetting) return;
+    if (loop && currentIndex === carouselItems.length - 1) {
+      setIsResetting(true);
+      setCurrentIndex(1);
+    } else if (loop && currentIndex === 0) {
+      setIsResetting(true);
+      setCurrentIndex(items.length);
+    }
+  };
 
-    const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo): void => {
-        setIsDragging(false);
-        const offset = info.offset.x;
-        const velocity = info.velocity.x;
-        if (offset < -DRAG_BUFFER || velocity < -VELOCITY_THRESHOLD) {
-            setCurrentIndex(prev => prev + 1);
-        } else if (offset > DRAG_BUFFER || velocity > VELOCITY_THRESHOLD) {
-            setCurrentIndex(prev => prev - 1);
-        }
-    };
-    
-    const handleDragStart = () => {
-        setIsDragging(true);
-    };
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo): void => {
+    setIsDragging(false);
+    const offset = info.offset.x;
+    const velocity = info.velocity.x;
+    if (offset < -DRAG_BUFFER || velocity < -VELOCITY_THRESHOLD) {
+      setCurrentIndex(prev => prev + 1);
+    } else if (offset > DRAG_BUFFER || velocity > VELOCITY_THRESHOLD) {
+      setCurrentIndex(prev => prev - 1);
+    }
+  };
 
-    const dragProps = loop ? {} : {
-        dragConstraints: {
-            left: -trackItemOffset * (carouselItems.length - 1),
-            right: 0
-        }
-    };
+  const handleDragStart = () => {
+    setIsDragging(true);
+  };
 
-    return (
-        <div className="relative w-full h-full flex flex-col items-center justify-center">
-            <div ref={containerRef} className="relative overflow-hidden w-full flex items-center justify-center">
-                <motion.div
-                    className="flex"
-                    drag="x"
-                    {...dragProps}
-                    style={{
-                        width: itemWidth,
-                        gap: `${GAP}px`,
-                        perspective: 1000,
-                        perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
-                        x
-                    }}
-                    onDragStart={handleDragStart}
-                    onDragEnd={handleDragEnd}
-                    animate={{ x: -(currentIndex * trackItemOffset) }}
-                    transition={effectiveTransition}
-                    onAnimationComplete={handleAnimationComplete}
-                >
-                    {carouselItems.map((item, index) => {
-                        const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
-                        const outputRange = [45, 0, -45];
-                        const rotateY = useTransform(x, range, outputRange, { clamp: false });
+  const dragProps = loop ? {} : {
+    dragConstraints: {
+      left: -trackItemOffset * (carouselItems.length - 1),
+      right: 0
+    }
+  };
 
-                        return (
-                            <motion.div
-                                key={index}
-                                className={cn(
-                                    "relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden p-2 bg-card/50 rounded-lg border",
-                                    isDragging ? 'cursor-grabbing' : 'cursor-grab'
-                                )}
-                                style={{
-                                    width: itemWidth,
-                                    height: 'auto',
-                                    rotateY: rotateY,
-                                }}
-                                transition={effectiveTransition}
-                            >
-                                <div className="mb-2">
-                                    <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full">
-                                        {item.icon}
-                                    </span>
-                                </div>
-                                <div className="pb-4">
-                                    <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
-                                    <p className="text-xs text-muted-foreground">{item.description}</p>
-                                </div>
-                            </motion.div>
-                        );
-                    })}
-                </motion.div>
-            </div>
-            <div className="flex w-full justify-center mt-4">
-                <div className="flex w-[150px] justify-center gap-2 px-8">
-                    {items.map((_, index) => {
-                         const activeIndex = loop ? (currentIndex - 1 + items.length) % items.length : currentIndex;
-                        return (
-                        <motion.div
-                            key={index}
-                            className={cn("h-1.5 w-1.5 rounded-full cursor-pointer transition-colors duration-150", 
-                                activeIndex === index ? 'bg-primary' : 'bg-muted-foreground/30'
-                            )}
-                            animate={{
-                                scale: activeIndex === index ? 1.2 : 1
-                            }}
-                            onClick={() => setCurrentIndex(loop ? index + 1 : index)}
-                            transition={{ duration: 0.15 }}
-                        />
-                    )})}
+  return (
+    <div className="relative w-full h-full flex flex-col items-center justify-center">
+      <div ref={containerRef} className="relative overflow-hidden w-full flex items-center justify-center">
+        <motion.div
+          className="flex"
+          drag="x"
+          {...dragProps}
+          style={{
+            width: itemWidth,
+            gap: `${GAP}px`,
+            perspective: 1000,
+            perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
+            x
+          }}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+          animate={{ x: -(currentIndex * trackItemOffset) }}
+          transition={effectiveTransition}
+          onAnimationComplete={handleAnimationComplete}
+        >
+          {carouselItems.map((item, index) => {
+            const range = [-(index + 1) * trackItemOffset, -index * trackItemOffset, -(index - 1) * trackItemOffset];
+            const outputRange = [45, 0, -45];
+            const rotateY = useTransform(x, range, outputRange, { clamp: false });
+
+            return (
+              <motion.div
+                key={index}
+                className={cn(
+                  "relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden p-2 bg-card/50 rounded-lg border",
+                  isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                )}
+                style={{
+                  width: itemWidth,
+                  height: 'auto',
+                  rotateY: rotateY,
+                }}
+                transition={effectiveTransition}
+              >
+                <div className="mb-2">
+                  <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full">
+                    {item.icon}
+                  </span>
                 </div>
-            </div>
+                <div className="pb-4">
+                  <div className="mb-1 font-semibold text-md text-foreground">{item.title}</div>
+                  <p className="text-xs text-muted-foreground">{item.description}</p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
+      <div className="flex w-full justify-center mt-4">
+        <div className="flex w-[150px] justify-center gap-2 px-8">
+          {items.map((_, index) => {
+            const activeIndex = loop ? (currentIndex - 1 + items.length) % items.length : currentIndex;
+            return (
+              <motion.div
+                key={index}
+                className={cn("h-1.5 w-1.5 rounded-full cursor-pointer transition-colors duration-150",
+                  activeIndex === index ? 'bg-primary' : 'bg-muted-foreground/30'
+                )}
+                animate={{
+                  scale: activeIndex === index ? 1.2 : 1
+                }}
+                onClick={() => setCurrentIndex(loop ? index + 1 : index)}
+                transition={{ duration: 0.15 }}
+              />
+            )
+          })}
         </div>
-    );
+      </div>
+    </div>
+  );
 };
 
 
 const cardData: BentoCardProps[] = [
-    { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
-    { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-    { id: 'skills', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
+  { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
+  { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
+  { id: 'skills', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
 ];
-
 
 const createParticleElement = (x: number, y: number, color: string = DEFAULT_GLOW_COLOR): HTMLDivElement => {
   const el = document.createElement('div');
@@ -360,177 +361,177 @@ const ParticleCard: React.FC<{
   clickEffect = false,
   enableMagnetism = false
 }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const particlesRef = useRef<HTMLDivElement[]>([]);
-  const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
-  const isHoveredRef = useRef(false);
-  const memoizedParticles = useRef<HTMLDivElement[]>([]);
-  const particlesInitialized = useRef(false);
-  const magnetismAnimationRef = useRef<gsap.core.Tween | null>(null);
+    const cardRef = useRef<HTMLDivElement>(null);
+    const particlesRef = useRef<HTMLDivElement[]>([]);
+    const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
+    const isHoveredRef = useRef(false);
+    const memoizedParticles = useRef<HTMLDivElement[]>([]);
+    const particlesInitialized = useRef(false);
+    const magnetismAnimationRef = useRef<gsap.core.Tween | null>(null);
 
-  const initializeParticles = useCallback(() => {
-    if (particlesInitialized.current || !cardRef.current) return;
+    const initializeParticles = useCallback(() => {
+      if (particlesInitialized.current || !cardRef.current) return;
 
-    const { width, height } = cardRef.current.getBoundingClientRect();
-    memoizedParticles.current = Array.from({ length: particleCount }, () =>
-      createParticleElement(Math.random() * width, Math.random() * height, glowColor)
-    );
-    particlesInitialized.current = true;
-  }, [particleCount, glowColor]);
-
-  const clearAllParticles = useCallback(() => {
-    timeoutsRef.current.forEach(clearTimeout);
-    timeoutsRef.current = [];
-    magnetismAnimationRef.current?.kill();
-
-    particlesRef.current.forEach(particle => {
-      gsap.to(particle, {
-        scale: 0,
-        opacity: 0,
-        duration: 0.3,
-        ease: 'back.in(1.7)',
-        onComplete: () => {
-          particle.parentNode?.removeChild(particle);
-        }
-      });
-    });
-    particlesRef.current = [];
-  }, []);
-
-  const animateParticles = useCallback(() => {
-    if (!cardRef.current || !isHoveredRef.current) return;
-
-    if (!particlesInitialized.current) {
-      initializeParticles();
-    }
-
-    memoizedParticles.current.forEach((particle, index) => {
-      const timeoutId = setTimeout(() => {
-        if (!isHoveredRef.current || !cardRef.current) return;
-
-        const clone = particle.cloneNode(true) as HTMLDivElement;
-        cardRef.current.appendChild(clone);
-        particlesRef.current.push(clone);
-
-        gsap.fromTo(clone, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.7)' });
-
-        gsap.to(clone, {
-          x: (Math.random() - 0.5) * 100,
-          y: (Math.random() - 0.5) * 100,
-          rotation: Math.random() * 360,
-          duration: 2 + Math.random() * 2,
-          ease: 'none',
-          repeat: -1,
-          yoyo: true
-        });
-
-        gsap.to(clone, {
-          opacity: 0.3,
-          duration: 1.5,
-          ease: 'power2.inOut',
-          repeat: -1,
-          yoyo: true
-        });
-      }, index * 100);
-
-      timeoutsRef.current.push(timeoutId);
-    });
-  }, [initializeParticles]);
-
-  useEffect(() => {
-    if (disableAnimations || !cardRef.current) return;
-
-    const element = cardRef.current;
-
-    const handleMouseEnter = () => {
-      isHoveredRef.current = true;
-      animateParticles();
-
-      if (enableTilt) {
-        gsap.to(element, {
-          rotateX: 5,
-          rotateY: 5,
-          duration: 0.3,
-          ease: 'power2.out',
-          transformPerspective: 1000
-        });
-      }
-    };
-
-    const handleMouseLeave = () => {
-      isHoveredRef.current = false;
-      clearAllParticles();
-
-      if (enableTilt) {
-        gsap.to(element, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-
-      if (enableMagnetism) {
-        gsap.to(element, {
-          x: 0,
-          y: 0,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!enableTilt && !enableMagnetism) return;
-
-      const rect = element.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      if (enableTilt) {
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
-
-        gsap.to(element, {
-          rotateX,
-          rotateY,
-          duration: 0.1,
-          ease: 'power2.out',
-          transformPerspective: 1000
-        });
-      }
-
-      if (enableMagnetism) {
-        const magnetX = (x - centerX) * 0.05;
-        const magnetY = (y - centerY) * 0.05;
-
-        magnetismAnimationRef.current = gsap.to(element, {
-          x: magnetX,
-          y: magnetY,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      }
-    };
-
-    const handleClick = (e: MouseEvent) => {
-      if (!clickEffect) return;
-
-      const rect = element.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const maxDistance = Math.max(
-        Math.hypot(x, y),
-        Math.hypot(x - rect.width, y),
-        Math.hypot(x, y - rect.height),
-        Math.hypot(x - rect.width, y - rect.height)
+      const { width, height } = cardRef.current.getBoundingClientRect();
+      memoizedParticles.current = Array.from({ length: particleCount }, () =>
+        createParticleElement(Math.random() * width, Math.random() * height, glowColor)
       );
+      particlesInitialized.current = true;
+    }, [particleCount, glowColor]);
 
-      const ripple = document.createElement('div');
-      ripple.style.cssText = `
+    const clearAllParticles = useCallback(() => {
+      timeoutsRef.current.forEach(clearTimeout);
+      timeoutsRef.current = [];
+      magnetismAnimationRef.current?.kill();
+
+      particlesRef.current.forEach(particle => {
+        gsap.to(particle, {
+          scale: 0,
+          opacity: 0,
+          duration: 0.3,
+          ease: 'back.in(1.7)',
+          onComplete: () => {
+            particle.parentNode?.removeChild(particle);
+          }
+        });
+      });
+      particlesRef.current = [];
+    }, []);
+
+    const animateParticles = useCallback(() => {
+      if (!cardRef.current || !isHoveredRef.current) return;
+
+      if (!particlesInitialized.current) {
+        initializeParticles();
+      }
+
+      memoizedParticles.current.forEach((particle, index) => {
+        const timeoutId = setTimeout(() => {
+          if (!isHoveredRef.current || !cardRef.current) return;
+
+          const clone = particle.cloneNode(true) as HTMLDivElement;
+          cardRef.current.appendChild(clone);
+          particlesRef.current.push(clone);
+
+          gsap.fromTo(clone, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.7)' });
+
+          gsap.to(clone, {
+            x: (Math.random() - 0.5) * 100,
+            y: (Math.random() - 0.5) * 100,
+            rotation: Math.random() * 360,
+            duration: 2 + Math.random() * 2,
+            ease: 'none',
+            repeat: -1,
+            yoyo: true
+          });
+
+          gsap.to(clone, {
+            opacity: 0.3,
+            duration: 1.5,
+            ease: 'power2.inOut',
+            repeat: -1,
+            yoyo: true
+          });
+        }, index * 100);
+
+        timeoutsRef.current.push(timeoutId);
+      });
+    }, [initializeParticles]);
+
+    useEffect(() => {
+      if (disableAnimations || !cardRef.current) return;
+
+      const element = cardRef.current;
+
+      const handleMouseEnter = () => {
+        isHoveredRef.current = true;
+        animateParticles();
+
+        if (enableTilt) {
+          gsap.to(element, {
+            rotateX: 5,
+            rotateY: 5,
+            duration: 0.3,
+            ease: 'power2.out',
+            transformPerspective: 1000
+          });
+        }
+      };
+
+      const handleMouseLeave = () => {
+        isHoveredRef.current = false;
+        clearAllParticles();
+
+        if (enableTilt) {
+          gsap.to(element, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        }
+
+        if (enableMagnetism) {
+          gsap.to(element, {
+            x: 0,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        }
+      };
+
+      const handleMouseMove = (e: MouseEvent) => {
+        if (!enableTilt && !enableMagnetism) return;
+
+        const rect = element.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        if (enableTilt) {
+          const rotateX = ((y - centerY) / centerY) * -10;
+          const rotateY = ((x - centerX) / centerX) * 10;
+
+          gsap.to(element, {
+            rotateX,
+            rotateY,
+            duration: 0.1,
+            ease: 'power2.out',
+            transformPerspective: 1000
+          });
+        }
+
+        if (enableMagnetism) {
+          const magnetX = (x - centerX) * 0.05;
+          const magnetY = (y - centerY) * 0.05;
+
+          magnetismAnimationRef.current = gsap.to(element, {
+            x: magnetX,
+            y: magnetY,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        }
+      };
+
+      const handleClick = (e: MouseEvent) => {
+        if (!clickEffect) return;
+
+        const rect = element.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const maxDistance = Math.max(
+          Math.hypot(x, y),
+          Math.hypot(x - rect.width, y),
+          Math.hypot(x, y - rect.height),
+          Math.hypot(x - rect.width, y - rect.height)
+        );
+
+        const ripple = document.createElement('div');
+        ripple.style.cssText = `
         position: absolute;
         width: ${maxDistance * 2}px;
         height: ${maxDistance * 2}px;
@@ -542,49 +543,49 @@ const ParticleCard: React.FC<{
         z-index: 1000;
       `;
 
-      element.appendChild(ripple);
+        element.appendChild(ripple);
 
-      gsap.fromTo(
-        ripple,
-        {
-          scale: 0,
-          opacity: 1
-        },
-        {
-          scale: 1,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          onComplete: () => ripple.remove()
-        }
-      );
-    };
+        gsap.fromTo(
+          ripple,
+          {
+            scale: 0,
+            opacity: 1
+          },
+          {
+            scale: 1,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            onComplete: () => ripple.remove()
+          }
+        );
+      };
 
-    element.addEventListener('mouseenter', handleMouseEnter);
-    element.addEventListener('mouseleave', handleMouseLeave);
-    element.addEventListener('mousemove', handleMouseMove);
-    element.addEventListener('click', handleClick);
+      element.addEventListener('mouseenter', handleMouseEnter);
+      element.addEventListener('mouseleave', handleMouseLeave);
+      element.addEventListener('mousemove', handleMouseMove);
+      element.addEventListener('click', handleClick);
 
-    return () => {
-      isHoveredRef.current = false;
-      element.removeEventListener('mouseenter', handleMouseEnter);
-      element.removeEventListener('mouseleave', handleMouseLeave);
-      element.removeEventListener('mousemove', handleMouseMove);
-      element.removeEventListener('click', handleClick);
-      clearAllParticles();
-    };
-  }, [animateParticles, clearAllParticles, disableAnimations, enableTilt, enableMagnetism, clickEffect, glowColor]);
+      return () => {
+        isHoveredRef.current = false;
+        element.removeEventListener('mouseenter', handleMouseEnter);
+        element.removeEventListener('mouseleave', handleMouseLeave);
+        element.removeEventListener('mousemove', handleMouseMove);
+        element.removeEventListener('click', handleClick);
+        clearAllParticles();
+      };
+    }, [animateParticles, clearAllParticles, disableAnimations, enableTilt, enableMagnetism, clickEffect, glowColor]);
 
-  return (
-    <div
-      ref={cardRef}
-      className={`${className} particle-container`}
-      style={{ ...style, position: 'relative', overflow: 'hidden' }}
-    >
-      {children}
-    </div>
-  );
-};
+    return (
+      <div
+        ref={cardRef}
+        className={`${className} particle-container`}
+        style={{ ...style, position: 'relative', overflow: 'hidden' }}
+      >
+        {children}
+      </div>
+    );
+  };
 
 const GlobalSpotlight: React.FC<{
   gridRef: React.RefObject<HTMLDivElement | null>;
@@ -599,15 +600,15 @@ const GlobalSpotlight: React.FC<{
   spotlightRadius = DEFAULT_SPOTLIGHT_RADIUS,
   glowColor = DEFAULT_GLOW_COLOR
 }) => {
-  const spotlightRef = useRef<HTMLDivElement | null>(null);
-  const isInsideSection = useRef(false);
+    const spotlightRef = useRef<HTMLDivElement | null>(null);
+    const isInsideSection = useRef(false);
 
-  useEffect(() => {
-    if (disableAnimations || !enabled) return;
+    useEffect(() => {
+      if (disableAnimations || !gridRef?.current || !enabled) return;
 
-    const spotlight = document.createElement('div');
-    spotlight.className = 'global-spotlight';
-    spotlight.style.cssText = `
+      const spotlight = document.createElement('div');
+      spotlight.className = 'global-spotlight';
+      spotlight.style.cssText = `
       position: fixed;
       width: 800px;
       height: 800px;
@@ -626,88 +627,103 @@ const GlobalSpotlight: React.FC<{
       transform: translate(-50%, -50%);
       mix-blend-mode: screen;
     `;
-    document.body.appendChild(spotlight);
-    spotlightRef.current = spotlight;
+      document.body.appendChild(spotlight);
+      spotlightRef.current = spotlight;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!spotlightRef.current || !gridRef?.current) return;
+      const handleMouseMove = (e: MouseEvent) => {
+        if (!spotlightRef.current || !gridRef?.current) return;
 
-      const section = gridRef.current.closest('.bento-section');
-      const rect = section?.getBoundingClientRect();
-      const mouseInside =
-        rect && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        const section = gridRef.current.closest('.bento-section');
+        const rect = section?.getBoundingClientRect();
+        const mouseInside =
+          rect && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
 
-      isInsideSection.current = mouseInside || false;
-      const cards = gridRef.current.querySelectorAll('.card');
+        isInsideSection.current = mouseInside || false;
+        const cards = gridRef.current.querySelectorAll('.card');
 
-      if (!mouseInside) {
-        gsap.to(spotlightRef.current, {
-          opacity: 0,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-        cards.forEach(card => {
-          (card as HTMLElement).style.setProperty('--glow-intensity', '0');
-        });
-        return;
-      }
-
-      const { proximity, fadeDistance } = calculateSpotlightValues(spotlightRadius);
-      let minDistance = Infinity;
-
-      cards.forEach(card => {
-        const cardElement = card as HTMLElement;
-        const cardRect = cardElement.getBoundingClientRect();
-        const centerX = cardRect.left + cardRect.width / 2;
-        const centerY = cardRect.top + cardRect.height / 2;
-        const distance =
-          Math.hypot(e.clientX - centerX, e.clientY - centerY) - Math.max(cardRect.width, cardRect.height) / 2;
-        const effectiveDistance = Math.max(0, distance);
-
-        minDistance = Math.min(minDistance, effectiveDistance);
-
-        let glowIntensity = 0;
-        if (effectiveDistance <= proximity) {
-          glowIntensity = 1;
-        } else if (effectiveDistance <= fadeDistance) {
-          glowIntensity = (fadeDistance - effectiveDistance) / (fadeDistance - proximity);
+        if (!mouseInside) {
+          gsap.to(spotlightRef.current, {
+            opacity: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+          cards.forEach(card => {
+            (card as HTMLElement).style.setProperty('--glow-intensity', '0');
+          });
+          return;
         }
 
-        updateCardGlowProperties(cardElement, e.clientX, e.clientY, glowIntensity, spotlightRadius);
-      });
+        const { proximity, fadeDistance } = calculateSpotlightValues(spotlightRadius);
+        let minDistance = Infinity;
 
-      gsap.to(spotlightRef.current, {
-        left: e.clientX,
-        top: e.clientY,
-        duration: 0.1,
-        ease: 'power2.out'
-      });
+        cards.forEach(card => {
+          const cardElement = card as HTMLElement;
+          const cardRect = cardElement.getBoundingClientRect();
+          const centerX = cardRect.left + cardRect.width / 2;
+          const centerY = cardRect.top + cardRect.height / 2;
+          const distance =
+            Math.hypot(e.clientX - centerX, e.clientY - centerY) - Math.max(cardRect.width, cardRect.height) / 2;
+          const effectiveDistance = Math.max(0, distance);
 
-      const targetOpacity =
-        minDistance <= proximity
-          ? 0.8
-          : minDistance <= fadeDistance
-            ? ((fadeDistance - minDistance) / (fadeDistance - proximity)) * 0.8
-            : 0;
+          minDistance = Math.min(minDistance, effectiveDistance);
 
-      gsap.to(spotlightRef.current, {
-        opacity: targetOpacity,
-        duration: targetOpacity > 0 ? 0.2 : 0.5,
-        ease: 'power2.out'
-      });
-    };
-    
-    document.addEventListener('mousemove', handleMouseMove);
+          let glowIntensity = 0;
+          if (effectiveDistance <= proximity) {
+            glowIntensity = 1;
+          } else if (effectiveDistance <= fadeDistance) {
+            glowIntensity = (fadeDistance - effectiveDistance) / (fadeDistance - proximity);
+          }
 
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      spotlightRef.current?.parentNode?.removeChild(spotlightRef.current);
-    };
-  }, [gridRef, disableAnimations, enabled, spotlightRadius, glowColor]);
+          updateCardGlowProperties(cardElement, e.clientX, e.clientY, glowIntensity, spotlightRadius);
+        });
 
-  return null;
-};
+        gsap.to(spotlightRef.current, {
+          left: e.clientX,
+          top: e.clientY,
+          duration: 0.1,
+          ease: 'power2.out'
+        });
 
+        const targetOpacity =
+          minDistance <= proximity
+            ? 0.8
+            : minDistance <= fadeDistance
+              ? ((fadeDistance - minDistance) / (fadeDistance - proximity)) * 0.8
+              : 0;
+
+        gsap.to(spotlightRef.current, {
+          opacity: targetOpacity,
+          duration: targetOpacity > 0 ? 0.2 : 0.5,
+          ease: 'power2.out'
+        });
+      };
+
+      const handleMouseLeave = () => {
+        isInsideSection.current = false;
+        gridRef.current?.querySelectorAll('.card').forEach(card => {
+          (card as HTMLElement).style.setProperty('--glow-intensity', '0');
+        });
+        if (spotlightRef.current) {
+          gsap.to(spotlightRef.current, {
+            opacity: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        }
+      };
+
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseleave', handleMouseLeave);
+
+      return () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+        spotlightRef.current?.parentNode?.removeChild(spotlightRef.current);
+      };
+    }, [gridRef, disableAnimations, enabled, spotlightRadius, glowColor]);
+
+    return null;
+  };
 
 const useMobileDetection = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -739,43 +755,148 @@ const MagicBento: React.FC<BentoProps> = ({
 }) => {
   const gridRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobileDetection();
-  const { resolvedTheme } = useTheme();
   const shouldDisableAnimations = disableAnimations || isMobile;
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-
-  const isDark = resolvedTheme === 'dark';
-
   const globeConfig: COBEOptions = {
-      markers: [
-          { location: [37.7749, -122.4194], size: 0.1 }, // San Francisco
-          { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
-      ],
-      width: 800,
-      height: 800,
-      onRender: () => {},
-      devicePixelRatio: 2,
-      phi: 0,
-      theta: 0.3,
-      dark: isDark ? 1 : 0,
-      diffuse: 0.4,
-      mapSamples: 16000,
-      mapBrightness: 1.2,
-      baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
-      markerColor: [251 / 255, 100 / 255, 21 / 255],
-      glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
+    markers: [
+      { location: [37.7749, -122.4194], size: 0.1 }, // San Francisco
+      { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
+    ],
+    width: 800,
+    height: 800,
+    onRender: () => { },
+    devicePixelRatio: 2,
+    phi: 0,
+    theta: 0.3,
+    dark: isDark ? 1 : 0,
+    diffuse: 0.4,
+    mapSamples: 16000,
+    mapBrightness: 1.2,
+    baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
+    markerColor: [251 / 255, 100 / 255, 21 / 255],
+    glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
   };
 
   if (!isMounted) {
-    return null; 
+    return null;
   }
 
   return (
     <div className='bento-section'>
+      <style>
+        {`
+          .bento-section {
+            --glow-x: 50%;
+            --glow-y: 50%;
+            --glow-intensity: 0;
+            --glow-radius: 200px;
+            --glow-color: ${glowColor};
+            --border-color: #392e4e;
+            --background-dark: #060010;
+            --white: hsl(0, 0%, 100%);
+            --purple-primary: rgba(132, 0, 255, 1);
+            --purple-glow: rgba(132, 0, 255, 0.2);
+            --purple-border: rgba(132, 0, 255, 0.8);
+          }
+                     .card-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                        gap: 20px;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                    }
+
+                    @media (min-width: 768px) {
+                        .card-grid {
+                            grid-template-columns: repeat(2, 1fr);
+                            grid-auto-rows: 1fr;
+                        }
+
+                        .card-grid .card.md-col-span-2 {
+                            grid-column: span 2;
+                        }
+
+                        .card-grid .card:nth-child(1) {
+                            grid-column: 1;
+                            grid-row: 1;
+                        }
+
+                        .card-grid .card:nth-child(2) {
+                            grid-column: 2;
+                            grid-row: 1;
+                        }
+
+                        .card-grid .card:nth-child(3) {
+                            grid-column: 1 / span 2;
+                            grid-row: 2;
+                        }
+                    }
+
+          .card--border-glow::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 6px;
+            background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+                rgba(${glowColor}, calc(var(--glow-intensity) * 0.8)) 0%,
+                rgba(${glowColor}, calc(var(--glow-intensity) * 0.4)) 30%,
+                transparent 60%);
+            border-radius: inherit;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: subtract;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+          }
+          .card--border-glow:hover::after {
+            opacity: 1;
+          }
+          .card--border-glow:hover {
+            box-shadow: 0 4px 20px rgba(46, 24, 78, 0.4), 0 0 30px rgba(${glowColor}, 0.2);
+          }
+          .particle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: rgba(${glowColor}, 0.2);
+            border-radius: 50%;
+            z-index: -1;
+          }
+          .particle-container:hover {
+            box-shadow: 0 4px 20px rgba(46, 24, 78, 0.2), 0 0 30px rgba(${glowColor}, 0.2);
+          }
+          .text-clamp-1 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .text-clamp-2 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+        `}
+      </style>
       {enableSpotlight && (
         <GlobalSpotlight
           gridRef={gridRef}
@@ -800,26 +921,30 @@ const MagicBento: React.FC<BentoProps> = ({
               card.className
             ),
             style: {
+              '--glow-x': '50%',
+              '--glow-y': '50%',
+              '--glow-intensity': '0',
+              '--glow-radius': '200px',
               '--glow-color': glowColor,
             } as React.CSSProperties
           };
-          
+
           const CardComponent = enableStars ? ParticleCard : 'div';
           const cardComponentProps = enableStars
             ? {
-                ...cardProps,
-                disableAnimations: shouldDisableAnimations,
-                particleCount: particleCount,
-                glowColor: glowColor,
-                enableTilt: enableTilt,
-                clickEffect: clickEffect,
-                enableMagnetism: enableMagnetism,
-                className: cn(cardProps.className, cardBgClass),
-              }
+              ...cardProps,
+              disableAnimations: shouldDisableAnimations,
+              particleCount: particleCount,
+              glowColor: glowColor,
+              enableTilt: enableTilt,
+              clickEffect: clickEffect,
+              enableMagnetism: enableMagnetism,
+              className: cn(cardProps.className, cardBgClass),
+            }
             : {
-                ...cardProps,
-                className: cn(cardProps.className, cardBgClass),
-              };
+              ...cardProps,
+              className: cn(cardProps.className, cardBgClass),
+            };
 
           return (
             <CardComponent key={card.id} {...cardComponentProps}>
@@ -854,15 +979,3 @@ const MagicBento: React.FC<BentoProps> = ({
 };
 
 export default MagicBento;
-
-
-
-
-
-
-
-
-
-
-
-    

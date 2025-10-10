@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import MagicBento from "@/components/ui/magic-bento";
 import ProfileCard from "../ui/profile-card";
+import { FallingPattern } from "../ui/falling-pattern";
 
 export function AboutSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -15,11 +16,12 @@ export function AboutSection() {
       id="about"
       ref={ref}
       className={cn(
-        "py-8 md:py-12 bg-background",
+        "relative py-8 md:py-12 bg-background overflow-hidden",
         isVisible ? "section-animate visible" : "section-animate"
       )}
     >
-      <div className="container mx-auto px-1">
+      <FallingPattern className="absolute inset-0 w-full h-full -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+      <div className="container mx-auto px-1 relative z-10">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
           More About <span className="text-primary dark:text-accent">Me</span>
         </h2>

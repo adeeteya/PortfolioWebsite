@@ -31,7 +31,13 @@ export function Globe({
   const updatePointerInteraction = (value: number | null) => {
     pointerInteracting.current = value
     if (canvasRef.current) {
-      canvasRef.current.style.cursor = value ? "grabbing" : "grab"
+      if (value !== null) {
+        canvasRef.current.classList.remove("cursor-grab");
+        canvasRef.current.classList.add("cursor-grabbing");
+      } else {
+        canvasRef.current.classList.remove("cursor-grabbing");
+        canvasRef.current.classList.add("cursor-grab");
+      }
     }
   }
 
@@ -69,6 +75,7 @@ export function Globe({
 
     let globe: ReturnType<typeof createGlobe> | undefined;
     if (canvasRef.current) {
+        canvasRef.current.classList.add("cursor-grab");
         globe = createGlobe(canvasRef.current, {
             ...config,
             width: size * 2,
@@ -118,3 +125,4 @@ export function Globe({
 }
 
     
+

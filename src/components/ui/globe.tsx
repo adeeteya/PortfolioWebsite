@@ -99,7 +99,7 @@ export function Globe({
     <div
       className={cn(
         "absolute mx-auto aspect-[1/1] w-full max-w-[600px]",
-        "inset-0 md:inset-auto md:bottom-[-80px] lg:bottom-[-120px]",
+        "inset-0 md:inset-auto lg:bottom-[-120px]",
         className,
       )}
     >
@@ -125,4 +125,5 @@ export function Globe({
 }
 
     
+
 

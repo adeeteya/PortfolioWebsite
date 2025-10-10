@@ -8,6 +8,7 @@ import {
   useMemo,
   useId
 } from "react";
+import { cn } from "@/lib/utils";
 
 const CurvedLoop = ({
   marqueeText = "",
@@ -33,7 +34,7 @@ const CurvedLoop = ({
   const pathId = `curve-${uid}`;
   const pathD = `M-100,40 Q720,${40 + curveAmount} 1540,40`; 
 
-  const dragRef = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
   const lastXRef = useRef(0);
   const dirRef = useRef(direction);
   const velRef = useRef(0);
@@ -54,7 +55,7 @@ const CurvedLoop = ({
       tspansRef.current.forEach((t) => {
         if (!t) return;
         let x = parseFloat(t.getAttribute("x") || "0");
-        if (!dragRef.current) {
+        if (!isDragging) {
           const delta =
             dirRef.current === "right" ? Math.abs(speed) : -Math.abs(speed);
           x += delta;
@@ -68,7 +69,7 @@ const CurvedLoop = ({
     };
     step();
     return () => cancelAnimationFrame(frame);
-  }, [spacing, speed]);
+  }, [spacing, speed, isDragging]);
 
   const repeats =
     pathLength && spacing ? Math.ceil(pathLength / spacing) + 2 : 0;
@@ -76,14 +77,14 @@ const CurvedLoop = ({
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!interactive) return;
-    dragRef.current = true;
+    setIsDragging(true);
     lastXRef.current = e.clientX;
     velRef.current = 0;
     (e.target as HTMLDivElement).setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive || !dragRef.current) return;
+    if (!interactive || !isDragging) return;
     const dx = e.clientX - lastXRef.current;
     lastXRef.current = e.clientX;
     velRef.current = dx;
@@ -100,20 +101,16 @@ const CurvedLoop = ({
 
   const endDrag = () => {
     if (!interactive) return;
-    dragRef.current = false;
+    setIsDragging(false);
     dirRef.current = velRef.current > 0 ? "right" : "left";
   };
-
-  const cursorStyle = interactive
-    ? dragRef.current
-      ? "grabbing"
-      : "grab"
-    : "auto";
+  
+  const cursorClass = interactive ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "";
 
   return (
     <div
-      className="w-full relative"
-      style={{ visibility: ready ? "visible" : "hidden", cursor: cursorStyle }}
+      className={cn("w-full relative", cursorClass)}
+      style={{ visibility: ready ? "visible" : "hidden" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}

@@ -69,7 +69,7 @@ export function ProjectsSection() {
       <Noise patternAlpha={20} />
       <div className="container mx-auto px-0">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
-          My <span className="text-primary">Projects</span>
+          My <span className="text-primary dark:text-accent">Projects</span>
         </h2>
         
         <div className="grid grid-cols-2 gap-4 md:gap-8 items-center">

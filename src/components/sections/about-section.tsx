@@ -20,7 +20,6 @@ export function AboutSection() {
       )}
     >
       <div className="container mx-auto px-1">
-        
         <div className="grid grid-cols-1 md:grid-cols-7 gap-8 items-center">
             <div className="md:col-span-3 flex justify-center items-center">
                  <ProfileCard

@@ -48,6 +48,7 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
     --cursor-pointer-url: url('/cursor-pointer-light.svg');
     --cursor-normal-url: url('/cursor-normal-light.svg');
+    --cursor-grab-url: url('/cursor-grab-light.svg');
   }
   .dark {
     --background: 0 0% 4%; /* #0A0A0A */
@@ -94,6 +95,7 @@ body {
     --sidebar-ring: 249 100% 98%;
     --cursor-pointer-url: url('/cursor-pointer-dark.svg');
     --cursor-normal-url: url('/cursor-normal-dark.svg');
+    --cursor-grab-url: url('/cursor-grab-dark.svg');
   }
 }
 
@@ -152,6 +154,10 @@ button,
 .cursor-pointer,
 [data-radix-collection-item] {
   cursor: var(--cursor-pointer-url) 12 6, pointer;
+}
+
+.cursor-grab {
+    cursor: var(--cursor-grab-url), grab;
 }
 
 :root {
@@ -521,7 +527,7 @@ button,
 .pc-details {
   width: 100%;
   position: absolute;
-  top: 1.5em;
+  top: 1em;
   display: flex;
   flex-direction: column;
 }
@@ -593,7 +599,7 @@ button,
   }
 
   .pc-details {
-    top: 2em;
+    top: 1.5em;
   }
 
   .pc-details h3 {
@@ -858,3 +864,4 @@ button,
     
 
     
+

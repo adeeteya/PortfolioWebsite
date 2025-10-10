@@ -142,6 +142,7 @@ const AwardsDescription = () => {
     const x = useMotionValue(0);
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isResetting, setIsResetting] = useState<boolean>(false);
+    const [isDragging, setIsDragging] = useState(false);
 
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -199,6 +200,7 @@ const AwardsDescription = () => {
     };
 
     const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo): void => {
+        setIsDragging(false);
         const offset = info.offset.x;
         const velocity = info.velocity.x;
         if (offset < -DRAG_BUFFER || velocity < -VELOCITY_THRESHOLD) {
@@ -206,6 +208,10 @@ const AwardsDescription = () => {
         } else if (offset > DRAG_BUFFER || velocity > VELOCITY_THRESHOLD) {
             setCurrentIndex(prev => prev - 1);
         }
+    };
+    
+    const handleDragStart = () => {
+        setIsDragging(true);
     };
 
     const dragProps = loop ? {} : {
@@ -229,6 +235,7 @@ const AwardsDescription = () => {
                         perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
                         x
                     }}
+                    onDragStart={handleDragStart}
                     onDragEnd={handleDragEnd}
                     animate={{ x: -(currentIndex * trackItemOffset) }}
                     transition={effectiveTransition}
@@ -242,7 +249,10 @@ const AwardsDescription = () => {
                         return (
                             <motion.div
                                 key={index}
-                                className="relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden cursor-grab active:cursor-grabbing p-2 bg-card/50 rounded-lg border"
+                                className={cn(
+                                    "relative shrink-0 flex flex-col items-center justify-center text-center overflow-hidden p-2 bg-card/50 rounded-lg border",
+                                    isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                                )}
                                 style={{
                                     width: itemWidth,
                                     height: 'auto',

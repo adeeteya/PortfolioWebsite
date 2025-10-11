@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState, JSX } from 'react';
@@ -938,6 +939,14 @@ const MagicBento: React.FC<BentoProps> = ({
                       <h2 className="card__title">{card.title}</h2>
                       <div className="card__description">{card.description}</div>
                     </div>
+                  </div>
+                </>
+              ) : card.id === 'honors' ? (
+                <>
+                  <div className="card__header"></div>
+                  <div className="card__content flex flex-col h-full">
+                    <h2 className="card__title">{card.title}</h2>
+                    <div className="card__description flex-grow flex items-end">{card.description}</div>
                   </div>
                 </>
               ) : (

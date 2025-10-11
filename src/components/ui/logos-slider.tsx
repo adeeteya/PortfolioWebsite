@@ -91,7 +91,7 @@ export function LogosSlider() {
     <div className="relative mx-auto w-full">
       <Carousel
         opts={{ loop: true, align: "start" }}
-        plugins={[AutoScroll({ playOnInit: true, speed: 1, stopOnInteraction: true, stopOnHover: true })]}
+        plugins={[AutoScroll({ playOnInit: true, speed: 1, stopOnInteraction: false, stopOnHover: true })]}
         className="w-full"
       >
         <CarouselContent className="-ml-4">

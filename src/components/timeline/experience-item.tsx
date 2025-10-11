@@ -38,7 +38,7 @@ const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: 
 };
 
 export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) => {
-  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
+  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
 
   const [clientFormattedDate, setClientFormattedDate] = useState<string>('');
 
@@ -73,7 +73,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
             {item.location}
           </div>
         )}
-         {item.skills && item.skills.length > 0 && (
+        {item.skills && item.skills.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-3">
             {item.skills.slice(0, 5).map((skill) => (
               <Badge key={skill} variant="secondary" className="text-xs">{skill}</Badge>
@@ -115,20 +115,20 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
 
         {/* Icon - Absolutely Positioned for both mobile and desktop */}
         <div className={cn(
-            "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
-            "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
-            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
-            isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
-          )}
+          "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
+          "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
+          "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
+          isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        )}
         >
           <Briefcase className="mx-auto font-semibold text-lg text-primary-foreground w-6 h-6" />
         </div>
-        
+
         {/* Desktop Right Slot (Card or Spacer) */}
         <div
           className={cn(
             "hidden md:block w-[calc(50%-40px)] shrink-0",
-            !isLeft ? "order-3" : "order-1" 
+            !isLeft ? "order-3" : "order-1"
           )}
         >
           {!isLeft && (
@@ -164,14 +164,14 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.title}</p>
             <p className="text-sm text-muted-foreground">
-               {clientFormattedDate || 'Loading date...'}
+              {clientFormattedDate || 'Loading date...'}
             </p>
             {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mt-1">
-                  <MapPin className="mr-1 h-3 w-3" />
-                  {item.location}
-                </div>
-              )}
+              <div className="flex items-center text-xs text-muted-foreground mt-1">
+                <MapPin className="mr-1 h-3 w-3" />
+                {item.location}
+              </div>
+            )}
           </div>
         </DialogHeader>
 
@@ -191,7 +191,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
               {item.description && (
                 <div>
                   <h4 className="font-semibold text-md mb-2 text-foreground">Description</h4>
-                   <p className="text-sm whitespace-pre-wrap text-foreground/90">
+                  <p className="text-sm whitespace-pre-wrap text-foreground/90">
                     {item.description}
                   </p>
                 </div>

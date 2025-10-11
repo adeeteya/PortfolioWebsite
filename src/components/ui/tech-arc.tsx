@@ -42,7 +42,7 @@ export function TechArc() {
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
               className="h-full w-full text-foreground/80"
-              fill={tech.color??"currentColor"}
+              fill={tech.color ?? "currentColor"}
             >
               <path d={IconData.path} />
             </svg>

@@ -75,7 +75,7 @@ export function Footer() {
   return (
     <footer className="bg-muted/50 dark:bg-muted/20 pt-16 border-t overflow-hidden">
       <div className="container mx-auto px-4">
-        
+
         {isClient && !isMobile && <MouseFollowingEyes />}
 
         {/* Contact Info - Priority */}
@@ -109,45 +109,45 @@ export function Footer() {
 
         {/* External Links Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl mx-auto">
-            {externalLinks.map((linkInfo: ExternalLinkInfo) => {
-              const SimpleIcon = linkInfo.iconSlug ? simpleIconMap[linkInfo.iconSlug] : null;
-              const LucideIconComponent = linkInfo.IconComponent;
+          {externalLinks.map((linkInfo: ExternalLinkInfo) => {
+            const SimpleIcon = linkInfo.iconSlug ? simpleIconMap[linkInfo.iconSlug] : null;
+            const LucideIconComponent = linkInfo.IconComponent;
 
-              return (
-                <Link
-                  key={linkInfo.name}
-                  href={linkInfo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-sm text-muted-foreground hover:text-primary transition-colors group"
-                  aria-label={`Aditya on ${linkInfo.name}`}
-                >
-                  {SimpleIcon ? (
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="mr-2 h-4 w-4 flex-shrink-0 group-hover:fill-primary transition-colors" fill="currentColor">
-                      <title>{SimpleIcon.title}</title>
-                      <path d={SimpleIcon.path} />
-                    </svg>
-                  ) : LucideIconComponent ? (
-                    <LucideIconComponent className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
-                  ) : (
-                    <GenericExternalLink className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
-                  )}
-                  <span className="truncate">{linkInfo.name}</span>
-                </Link>
-              );
-            })}
-          </div>
+            return (
+              <Link
+                key={linkInfo.name}
+                href={linkInfo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center text-sm text-muted-foreground hover:text-primary transition-colors group"
+                aria-label={`Aditya on ${linkInfo.name}`}
+              >
+                {SimpleIcon ? (
+                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="mr-2 h-4 w-4 flex-shrink-0 group-hover:fill-primary transition-colors" fill="currentColor">
+                    <title>{SimpleIcon.title}</title>
+                    <path d={SimpleIcon.path} />
+                  </svg>
+                ) : LucideIconComponent ? (
+                  <LucideIconComponent className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
+                ) : (
+                  <GenericExternalLink className="mr-2 h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
+                )}
+                <span className="truncate">{linkInfo.name}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
       <div className="w-full mb-16 md:mb-24 lg:mb-32">
-        <CurvedLoop 
-          marqueeText={loopText} 
-          className="text-foreground/50" 
-          curveAmount={300} 
-          speed={0.5} 
+        <CurvedLoop
+          marqueeText={loopText}
+          className="text-foreground/50"
+          curveAmount={300}
+          speed={0.5}
         />
       </div>
-      
+
       <div className="container mx-auto px-4">
         {/* Copyright & Attribution */}
         <div className="text-center border-t border-border/50 pt-8 pb-8">

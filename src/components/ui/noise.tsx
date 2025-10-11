@@ -23,7 +23,7 @@ export function Noise({
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    
+
     let frame = 0;
     let animationFrameId: number;
 
@@ -32,7 +32,7 @@ export function Noise({
     patternCanvas.height = patternSize;
     const patternCtx = patternCanvas.getContext('2d');
     if (!patternCtx) return;
-    
+
     const patternData = patternCtx.createImageData(patternSize, patternSize);
     const patternPixelDataLength = patternSize * patternSize * 4;
 

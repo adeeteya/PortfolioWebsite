@@ -59,37 +59,37 @@ export function Globe({
 
   const onResize = useCallback(() => {
     if (canvasRef.current) {
-        const newSize = canvasRef.current.offsetWidth;
-        if (newSize !== size) {
-            setSize(newSize);
-        }
+      const newSize = canvasRef.current.offsetWidth;
+      if (newSize !== size) {
+        setSize(newSize);
+      }
     }
   }, [size]);
 
 
   useEffect(() => {
-    onResize(); 
+    onResize();
     window.addEventListener("resize", onResize)
 
     let globe: ReturnType<typeof createGlobe> | undefined;
     if (canvasRef.current) {
-        canvasRef.current.classList.add("cursor-grab");
-        globe = createGlobe(canvasRef.current, {
-            ...config,
-            width: size * 2,
-            height: size * 2,
-            onRender,
-        })
-        setTimeout(() => {
-          if (canvasRef.current) {
-            canvasRef.current.style.opacity = "1"
-          }
-        })
+      canvasRef.current.classList.add("cursor-grab");
+      globe = createGlobe(canvasRef.current, {
+        ...config,
+        width: size * 2,
+        height: size * 2,
+        onRender,
+      })
+      setTimeout(() => {
+        if (canvasRef.current) {
+          canvasRef.current.style.opacity = "1"
+        }
+      })
     }
 
     return () => {
-        if(globe) globe.destroy();
-        window.removeEventListener("resize", onResize);
+      if (globe) globe.destroy();
+      window.removeEventListener("resize", onResize);
     }
   }, [size, config, onRender, onResize])
 

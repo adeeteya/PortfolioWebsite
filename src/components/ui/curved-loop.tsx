@@ -31,7 +31,7 @@ const CurvedLoop = ({
   const [spacing, setSpacing] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
-  const pathD = `M-100,40 Q720,${40 + curveAmount} 1540,40`; 
+  const pathD = `M-100,40 Q720,${40 + curveAmount} 1540,40`;
 
   const [isDragging, setIsDragging] = useState(false);
   const lastXRef = useRef(0);
@@ -103,7 +103,7 @@ const CurvedLoop = ({
     setIsDragging(false);
     dirRef.current = velRef.current > 0 ? "right" : "left";
   };
-  
+
   const cursorClass = interactive ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "";
 
   return (

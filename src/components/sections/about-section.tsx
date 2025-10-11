@@ -25,30 +25,30 @@ export function AboutSection() {
           About <span className="text-primary dark:text-accent">Me</span>
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-7 gap-8 items-center">
-            <div className="lg:col-span-3 flex justify-center items-center">
-                 <ProfileCard
-                    avatarUrl="/aditya_professional.webp"
-                    grainUrl="/grain.webp"
-                    name="Aditya Ramesh"
-                    title="Software Engineer"
-                    handle="adeeteya"
-                    status="Making the world a better place, one app a time"
-                    showUserInfo={false}
-                />
-            </div>
-            <div className="lg:col-span-4">
-                <MagicBento 
-                    textAutoHide={false} 
-                    enableTilt={true}
-                    enableStars={true}
-                    enableSpotlight={true}
-                    enableBorderGlow={true}
-                    enableMagnetism={true}
-                    clickEffect={true}
-                    spotlightRadius={400}
-                    particleCount={12}
-                />
-            </div>
+          <div className="lg:col-span-3 flex justify-center items-center">
+            <ProfileCard
+              avatarUrl="/aditya_professional.webp"
+              grainUrl="/grain.webp"
+              name="Aditya Ramesh"
+              title="Software Engineer"
+              handle="adeeteya"
+              status="Making the world a better place, one app a time"
+              showUserInfo={false}
+            />
+          </div>
+          <div className="lg:col-span-4">
+            <MagicBento
+              textAutoHide={false}
+              enableTilt={true}
+              enableStars={true}
+              enableSpotlight={true}
+              enableBorderGlow={true}
+              enableMagnetism={true}
+              clickEffect={true}
+              spotlightRadius={400}
+              particleCount={12}
+            />
+          </div>
         </div>
       </div>
     </section>

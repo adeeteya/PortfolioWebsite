@@ -21,7 +21,7 @@ interface EducationItemProps {
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
-  
+
   if (isNaN(startDate.valueOf())) {
     return 'Date loading...';
   }
@@ -53,8 +53,8 @@ const MediaDisplayIcon: React.FC<{ type: Media['type'] }> = ({ type }) => {
 };
 
 export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) => {
-  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
-  
+  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
+
   const [clientFormattedDate, setClientFormattedDate] = useState<string>('');
 
   useEffect(() => {
@@ -127,15 +127,15 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
 
         {/* Icon - Absolutely Positioned for both mobile and desktop */}
         <div className={cn(
-            "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
-            "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
-            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
-            isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
-          )}
+          "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
+          "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
+          "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
+          isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        )}
         >
           <GraduationCap className="mx-auto font-semibold text-lg text-primary-foreground w-6 h-6" />
         </div>
-        
+
         {/* Desktop Right Slot (Card or Spacer) */}
         <div
           className={cn(
@@ -168,7 +168,7 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
             </button>
           </DialogTrigger>
         </div>
-    </div>
+      </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.school}</DialogTitle>
@@ -176,23 +176,23 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
             <p className="text-lg font-semibold text-foreground">{item.degree}</p>
             <p className="text-md text-foreground/90">{item.fieldOfStudy}</p>
             <p className="text-sm text-muted-foreground mt-1">
-               {clientFormattedDate || 'Loading date...'}
+              {clientFormattedDate || 'Loading date...'}
             </p>
             {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mt-1">
-                  <MapPin className="mr-1 h-3 w-3" />
-                  {item.location}
-                </div>
-              )}
-             {item.grade && (
-                <div className="flex items-center text-xs text-muted-foreground mt-1">
-                  <Award className="mr-1 h-3 w-3" />
-                  Grade: {item.grade}
-                </div>
-              )}
+              <div className="flex items-center text-xs text-muted-foreground mt-1">
+                <MapPin className="mr-1 h-3 w-3" />
+                {item.location}
+              </div>
+            )}
+            {item.grade && (
+              <div className="flex items-center text-xs text-muted-foreground mt-1">
+                <Award className="mr-1 h-3 w-3" />
+                Grade: {item.grade}
+              </div>
+            )}
           </div>
         </DialogHeader>
-        
+
         <div className="flex-grow min-h-0 overflow-y-auto">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
@@ -214,7 +214,7 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
                     {item.media.map((mediaItem) => (
                       <div key={mediaItem.id} className="p-3 border rounded-md bg-muted/30">
                         <div className="flex items-center mb-1">
-                           <MediaDisplayIcon type={mediaItem.type} />
+                          <MediaDisplayIcon type={mediaItem.type} />
                           <h5 className="font-medium text-sm text-foreground">{mediaItem.title}</h5>
                         </div>
                         {mediaItem.description && (
@@ -222,24 +222,24 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
                         )}
                         {mediaItem.type === 'image' && mediaItem.url && (
                           <div className="relative w-full max-w-xs h-auto rounded-md overflow-hidden my-2">
-                            <Image 
-                              src={mediaItem.url} 
-                              alt={mediaItem.title} 
-                              width={300} 
-                              height={200} 
+                            <Image
+                              src={mediaItem.url}
+                              alt={mediaItem.title}
+                              width={300}
+                              height={200}
                               className="object-contain"
-                              data-ai-hint="document education" 
+                              data-ai-hint="document education"
                             />
                           </div>
                         )}
                         {(mediaItem.type === 'document' || mediaItem.type === 'website' || mediaItem.type === 'presentation') && mediaItem.url && mediaItem.url !== '#' && (
-                           <Link href={mediaItem.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center">
+                          <Link href={mediaItem.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center">
                             View {mediaItem.type} <LinkIcon className="ml-1 h-3 w-3" />
                           </Link>
                         )}
-                         {mediaItem.url === '#' && (
-                           <p className="text-xs text-muted-foreground italic">Link not available</p>
-                         )}
+                        {mediaItem.url === '#' && (
+                          <p className="text-xs text-muted-foreground italic">Link not available</p>
+                        )}
                       </div>
                     ))}
                   </div>

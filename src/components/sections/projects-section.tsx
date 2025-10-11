@@ -33,7 +33,7 @@ export function ProjectsSection() {
               console.error(`Error fetching video URL for ${project.videoFileName}:`, error);
             }
           }
-          
+
           if (project.pdfFileName) {
             try {
               const fileRef = storageRef(storage, project.pdfFileName);
@@ -46,7 +46,7 @@ export function ProjectsSection() {
           return { ...project, videoUrl, pdfUrl };
         })
       );
-      
+
       setProjects(updatedProjects);
       const initialSelectedProject = updatedProjects.find(p => p.id === initialProjects[0].id);
       if (initialSelectedProject) {
@@ -55,7 +55,7 @@ export function ProjectsSection() {
     };
 
     fetchMediaUrls();
-  }, []); 
+  }, []);
 
 
   const handleProjectSelect = (project: Project) => {
@@ -70,32 +70,32 @@ export function ProjectsSection() {
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary dark:text-accent">Projects</span>
         </h2>
-        
+
         <div className="grid grid-cols-2 gap-4 md:gap-8 items-center">
           {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-center h-[360px] md:h-[560px] lg:h-[640px]">
             <div className="overflow-hidden w-full h-full flex items-center justify-center">
-                {selectedProject && selectedProject.pdfUrl ? (
-                  <iframe
-                    src={selectedProject.pdfUrl}
-                    className="w-full h-full border-0"
-                    title={selectedProject.title}
-                  />
-                ) : selectedProject && selectedProject.videoUrl ? (
-                  <video
-                    src={selectedProject.videoUrl}
-                    className="max-w-full max-h-full object-contain"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    key={selectedProject.id} // Re-renders the video element when the project changes
-                  />
-                ) : (
-                  <div className="w-full h-full bg-muted/30 flex items-center justify-center">
-                    <p className="text-muted-foreground">Media loading...</p>
-                  </div>
-                )}
+              {selectedProject && selectedProject.pdfUrl ? (
+                <iframe
+                  src={selectedProject.pdfUrl}
+                  className="w-full h-full border-0"
+                  title={selectedProject.title}
+                />
+              ) : selectedProject && selectedProject.videoUrl ? (
+                <video
+                  src={selectedProject.videoUrl}
+                  className="max-w-full max-h-full object-contain"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  key={selectedProject.id} // Re-renders the video element when the project changes
+                />
+              ) : (
+                <div className="w-full h-full bg-muted/30 flex items-center justify-center">
+                  <p className="text-muted-foreground">Media loading...</p>
+                </div>
+              )}
             </div>
           </div>
 

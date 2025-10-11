@@ -34,7 +34,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn("font-body antialiased", fontInter.variable, fontSpaceGrotesk.variable)}>
         <Suspense fallback={null}>
-            <FirebaseAnalytics />
+          <FirebaseAnalytics />
         </Suspense>
         <ThemeProvider
           attribute="class"

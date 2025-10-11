@@ -284,73 +284,62 @@ const logos1 = [
     id: "python",
     alt: "Python",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "java",
     alt: "Java",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "c",
     alt: "C",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "cplusplus",
     alt: "C++",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "dart",
     alt: "Dart",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "html",
     alt: "HTML",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain-wordmark.svg",
-    className: "h-12 w-auto",
     isInvert: true,
   },
   {
     id: "css",
     alt: "CSS",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg",
-    darkImage: "https://cdn.jsdelivrnet/gh/devicons/devicon@latest/icons/css3/css3-plain-wordmark.svg",
-    className: "h-12 w-auto",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain-wordmark.svg",
     isInvert: true,
   },
   {
     id: "javascript",
     alt: "JavaScript",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "typescript",
     alt: "TypeScript",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "kotlin",
     alt: "Kotlin",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "graphql",
     alt: "GraphQL",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain-wordmark.svg",
-    className: "h-12 w-auto",
   }
 ];
 
@@ -359,33 +348,28 @@ const logos2 = [
     id: "flutter",
     alt: "Flutter",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "react",
     alt: "React",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "angular",
     alt: "Angular",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain-wordmark.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "nodejs",
     alt: "Node.js",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "express",
     alt: "Express.js",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg",
-    className: "h-12 w-auto",
     isInvert: true,
   },
   {
@@ -393,58 +377,49 @@ const logos2 = [
     alt: "MongoDB",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "flask",
     alt: "Flask",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original-wordmark.svg",
-    className: "h-12 w-auto",
     isInvert: true,
   },
   {
     id: "spring",
     alt: "Spring",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "firebase",
     alt: "Firebase",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "supabase",
     alt: "Supabase",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "linux",
     alt: "Linux",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "arduino",
     alt: "Arduino",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "docker",
     alt: "Docker",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "kubernetes",
     alt: "Kubernetes",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
 ];
 
@@ -454,77 +429,65 @@ const logos3 = [
     alt: "Git",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "visualstudiocode",
     alt: "VS Code",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original-wordmark.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "googlecloud",
     alt: "GCP",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "amazonaws",
     alt: "AWS",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "microsoftazure",
     alt: "Azure",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "androidstudio",
     alt: "Android Studio",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-plain-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "figma",
     alt: "Figma",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
-    className: "h-10 w-auto",
   },
   {
     id: "jira",
     alt: "Jira",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "bitbucket",
     alt: "Bitbucket",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "postman",
     alt: "Postman",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original-wordmark.svg",
-    className: "h-12 w-auto",
   },
   {
     id: "vercel",
     alt: "Vercel",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
-    className: "h-10 w-auto",
     isInvert: true,
   },
   {
     id: "jenkins",
     alt: "Jenkins",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
-    className: "h-10 w-auto",
   }
 ];
 
@@ -548,10 +511,10 @@ const SkillsDescription: React.FC = () => {
     }));
 
     return (
-        <div className="flex flex-col gap-4">
-            <LogoLoop logos={mapLogos(logos1)} speed={60} />
-            <LogoLoop logos={mapLogos(logos2)} speed={80} direction="right" />
-            <LogoLoop logos={mapLogos(logos3)} speed={60} />
+        <div className="flex flex-col gap-8">
+            <LogoLoop logos={mapLogos(logos1)} speed={30} logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos2)} speed={40} direction="right" logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos3)} speed={30} logoHeight={40} />
         </div>
     );
 };

@@ -10,6 +10,8 @@ export function FirebaseAnalytics() {
 
   useEffect(() => {
     const logAnalyticsEvent = async () => {
+      if (process.env.NODE_ENV !== 'production') return;
+
       const analyticsInstance = await analytics;
       if (analyticsInstance) {
         logEvent(analyticsInstance, "page_view", {

@@ -160,7 +160,7 @@ const OrbitingSkill = memo(({ config, angle }: OrbitingSkillProps) => {
       >
         <SkillIcon type={iconType} color={color} />
         {isHovered && (
-          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-900/95 backdrop-blur-sm rounded text-xs text-white whitespace-nowrap pointer-events-none">
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-card text-card-foreground backdrop-blur-sm rounded text-xs whitespace-nowrap pointer-events-none">
             {label}
           </div>
         )}

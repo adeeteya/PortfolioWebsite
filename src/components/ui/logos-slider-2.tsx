@@ -12,6 +12,7 @@ interface Logo {
   image: string;
   darkImage?: string;
   className?: string;
+  isInvert?: boolean;
 }
 
 const logos: Logo[] = [
@@ -33,6 +34,7 @@ const logos: Logo[] = [
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain-wordmark.svg",
     className: "h-10 w-auto",
+    isInvert: true,
   },
   {
     id: "nodejs",
@@ -46,6 +48,7 @@ const logos: Logo[] = [
     description: "Express.js",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg",
     className: "h-12 w-auto",
+    isInvert: true,
   },
   {
     id: "mongodb",
@@ -59,6 +62,7 @@ const logos: Logo[] = [
     description: "Flask",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original-wordmark.svg",
     className: "h-12 w-auto",
+    isInvert: true,
   },
   {
     id: "spring",
@@ -85,6 +89,7 @@ const logos: Logo[] = [
     description: "Linux",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
     className: "h-10 w-auto",
+    isInvert: true,
   },
   {
     id: "arduino",
@@ -175,7 +180,7 @@ export function LogosSlider2() {
                 alt={logo.description}
                 width={120}
                 height={48}
-                className={cn("h-10 w-auto px-4", logo.className)}
+                className={cn("h-10 w-auto px-4", logo.className, logo.isInvert && "dark:invert")}
               />
             </div>
           )

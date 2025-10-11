@@ -12,6 +12,7 @@ interface Logo {
   image: string;
   darkImage?: string;
   className?: string;
+  isInvert?: boolean;
 }
 
 const logos: Logo[] = [
@@ -45,6 +46,7 @@ const logos: Logo[] = [
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-plain-wordmark.svg",
     className: "h-12 w-auto",
+    isInvert: true,
   },
   {
     id: "html",
@@ -84,6 +86,7 @@ const logos: Logo[] = [
     description: "GraphQL",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain-wordmark.svg",
     className: "h-12 w-auto",
+    isInvert: true,
   }
 ];
 
@@ -157,7 +160,7 @@ export function LogosSlider() {
                 alt={logo.description}
                 width={120}
                 height={48}
-                className={cn("h-10 w-auto px-4", logo.className)}
+                className={cn("h-10 w-auto px-4", logo.className, logo.isInvert && "dark:invert")}
               />
             </div>
           )

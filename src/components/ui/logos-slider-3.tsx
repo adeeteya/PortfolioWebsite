@@ -13,6 +13,7 @@ interface Logo {
   darkImage?: string;
   path?: string;
   className?: string;
+  isInvert?: boolean;
 }
 
 const logos: Logo[] = [
@@ -85,6 +86,7 @@ const logos: Logo[] = [
         description: "Vercel",
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
         className: "h-10 w-auto",
+        isInvert: true,
     },
     {
         id: "jenkins",
@@ -92,6 +94,7 @@ const logos: Logo[] = [
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-line.svg",
         darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
         className: "h-10 w-auto",
+        isInvert: true,
     }
   ];
 
@@ -160,7 +163,7 @@ export function LogosSlider3() {
                 className="flex shrink-0 items-center justify-center"
                 >
                     {logo.path ? (
-                        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("h-10 w-auto px-4 text-foreground/80", logo.className)} fill="currentColor">
+                        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("h-10 w-auto px-4 text-foreground/80", logo.className, logo.isInvert && "dark:invert")} fill="currentColor">
                         <title>{logo.description}</title>
                         <path d={logo.path} />
                         </svg>
@@ -170,7 +173,7 @@ export function LogosSlider3() {
                         alt={logo.description}
                         width={120}
                         height={48}
-                        className={cn("h-10 w-auto px-4", logo.className)}
+                        className={cn("h-10 w-auto px-4", logo.className, logo.isInvert && "dark:invert")}
                         />
                     )}
                 </div>

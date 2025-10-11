@@ -46,7 +46,6 @@ const logos: Logo[] = [
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-plain-wordmark.svg",
     className: "h-12 w-auto",
-    isInvert: true,
   },
   {
     id: "html",
@@ -86,7 +85,6 @@ const logos: Logo[] = [
     description: "GraphQL",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain-wordmark.svg",
     className: "h-12 w-auto",
-    isInvert: true,
   }
 ];
 

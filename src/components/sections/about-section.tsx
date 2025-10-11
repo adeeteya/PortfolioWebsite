@@ -1,6 +1,7 @@
+
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import MagicBento from "@/components/ui/magic-bento";
@@ -11,6 +12,11 @@ import { useTheme } from "next-themes";
 export function AboutSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
   const { resolvedTheme } = useTheme();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const patternColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 
@@ -23,10 +29,12 @@ export function AboutSection() {
         isVisible ? "section-animate visible" : "section-animate"
       )}
     >
-      <FallingPattern
-        className="absolute inset-0 w-full h-full -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent,var(--background))]"
-        color={patternColor}
-      />
+      {isMounted && (
+        <FallingPattern
+          className="absolute inset-0 w-full h-full -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent,var(--background))]"
+          color={patternColor}
+        />
+      )}
       <div className="container mx-auto px-1 relative z-10">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
           About <span className="text-primary dark:text-accent">Me</span>

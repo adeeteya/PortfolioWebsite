@@ -98,11 +98,16 @@ export default {
           '50%': { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition: '0% 50%' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(calc(-100% - var(--gap)))' },
+        }
       },
       animation: {
         'float': 'float 3s ease-in-out infinite',
         orbit: "orbit calc(var(--duration)*1s) linear infinite",
-        gradient: 'gradient 8s linear infinite'
+        gradient: 'gradient 8s linear infinite',
+        marquee: 'marquee var(--duration) linear infinite',
       },
     },
   },

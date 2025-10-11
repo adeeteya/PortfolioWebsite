@@ -82,30 +82,6 @@ const LocationDescription = () => {
   );
 };
 
-const SkillsDescription = () => (
-  <div className="grid grid-cols-4 gap-4">
-    {techStack.map(tech => {
-      const IconData = tech.Icon ? simpleIconMap[tech.Icon as string] : null;
-      return (
-        <div key={tech.name} className="flex flex-col items-center justify-center">
-          {IconData ? (
-            <svg
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-8 w-8 text-foreground/80"
-              fill={tech.color ?? "currentColor"}
-            >
-              <path d={IconData.path} />
-            </svg>
-          ) : tech.name}
-          <span className="text-xs mt-1 text-muted-foreground">{tech.name}</span>
-        </div>
-      )
-    })}
-  </div>
-);
-
 const DRAG_BUFFER = 0;
 const VELOCITY_THRESHOLD = 500;
 const GAP = 16;
@@ -303,7 +279,7 @@ const AwardsDescription = () => {
 const cardData: BentoCardProps[] = [
   { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
   { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-  { id: 'skills', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
+  { id: 'skills', title: 'Skills', description: null, className: "md:col-span-2" },
 ];
 
 const createParticleElement = (x: number, y: number, color: string = DEFAULT_GLOW_COLOR): HTMLDivElement => {

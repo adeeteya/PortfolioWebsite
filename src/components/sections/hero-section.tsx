@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -57,7 +58,7 @@ export function HeroSection() {
     <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       {isMounted && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-24 items-center">
           <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">

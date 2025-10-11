@@ -39,13 +39,13 @@ const logos: Logo[] = [
     {
       id: "dart",
       description: "Dart",
-      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original-wordmark.svg",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
       id: "html-css",
       description: "HTML/CSS",
-      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original-wordmark.svg",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
@@ -63,14 +63,8 @@ const logos: Logo[] = [
     {
       id: "kotlin",
       description: "Kotlin",
-      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original-wordmark.svg",
-      className: "h-12 w-auto",
-    },
-    {
-      id: "sql",
-      description: "SQL",
-      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg",
-      className: "h-10 w-auto",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original-wordmark.svg",
+      className: "h-12 w-auto dark:invert",
     },
     {
         id: "graphql",

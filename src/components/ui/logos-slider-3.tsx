@@ -94,7 +94,6 @@ const logos: Logo[] = [
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-line.svg",
         darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
         className: "h-10 w-auto",
-        isInvert: true,
     }
   ];
 

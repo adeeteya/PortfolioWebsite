@@ -512,9 +512,9 @@ const SkillsDescription: React.FC = () => {
 
     return (
         <div className="flex flex-col gap-8">
-            <LogoLoop logos={mapLogos(logos1)} speed={30} logoHeight={40} />
-            <LogoLoop logos={mapLogos(logos2)} speed={40} direction="right" logoHeight={40} />
-            <LogoLoop logos={mapLogos(logos3)} speed={30} logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos1)} speed={20} logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos2)} speed={20} direction="right" logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos3)} speed={20} logoHeight={40} />
         </div>
     );
 };

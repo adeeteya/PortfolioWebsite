@@ -1,6 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
 import {
@@ -57,7 +59,7 @@ const simpleIconMap: Record<string, { title: string; path: string; hex?: string 
   steam: siSteam,
   calendly: siCalendly,
   deviantart: siDeviantart,
-  myanimelist: siMyanimelist,
+sianimelist: siMyanimelist,
   wakatime: siWakatime,
   devdotto: siDevdotto,
   bento: siBento,
@@ -156,7 +158,7 @@ export function Footer() {
           </p>
           <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center">
             Developed with
-            <img src="/heart_emoji_animation.png" alt="Red Heart" width="20" height="20" className="mx-1" />
+            <Image src="/heart_emoji_animation.png" alt="Red Heart" width="20" height="20" className="mx-1" loading="lazy" />
             using Next.js & Tailwind CSS.
           </p>
         </div>

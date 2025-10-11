@@ -67,7 +67,7 @@ const logos: Logo[] = [
     {
       id: "figma",
       description: "Figma",
-      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
       className: "h-10 w-auto",
     },
     {
@@ -92,13 +92,13 @@ const logos: Logo[] = [
         id: "vercel",
         description: "Vercel",
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
-        className: "h-10 w-auto text-foreground/80 dark:invert",
+        className: "h-10 w-auto dark:invert",
     },
     {
         id: "jenkins",
         description: "Jenkins",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg",
-        className: "h-10 w-auto",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-line.svg",
+        className: "h-10 w-auto dark:invert",
     }
   ];
 

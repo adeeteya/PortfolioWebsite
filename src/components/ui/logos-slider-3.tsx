@@ -3,20 +3,6 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import {
-    siGit,
-    siVisualstudiocode,
-    siGooglecloud,
-    siAmazonaws,
-    siMicrosoftazure,
-    siAndroidstudio,
-    siFigma,
-    siJira,
-    siBitbucket,
-    siPostman,
-    siVercel,
-    siJenkins
-} from 'simple-icons/icons';
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -34,6 +20,7 @@ const logos: Logo[] = [
       id: "git",
       description: "Git",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original-wordmark.svg",
+      darkImage:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
@@ -46,12 +33,14 @@ const logos: Logo[] = [
       id: "googlecloud",
       description: "GCP",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original-wordmark.svg",
+      darkImage:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-plain-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
       id: "amazonaws",
       description: "AWS",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      darkImage:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
@@ -64,6 +53,7 @@ const logos: Logo[] = [
       id: "androidstudio",
       description: "Android Studio",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original-wordmark.svg",
+      darkImage:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-plain-wordmark.svg",
       className: "h-12 w-auto",
     },
     {
@@ -93,9 +83,8 @@ const logos: Logo[] = [
     {
         id: "vercel",
         description: "Vercel",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",
-        darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
-        className: "h-10 w-auto dark:invert",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
+        className: "h-10 w-auto",
     },
     {
         id: "jenkins",

@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -29,7 +28,7 @@ export function ThemeToggle() {
       className={cn(
         "relative h-[1.2rem] w-[1.2rem] rounded-full flex items-center justify-center overflow-hidden",
         "text-foreground hover:text-accent", // Icon color changes on hover
-        "bg-transparent hover:bg-transparent focus-visible:bg-transparent active:bg-transparent" // No background change
+        "bg-transparent hover:bg-transparent focus-visible:bg-transparent active:bg-transparent", // No background change
       )}
     >
       {/* Sun Icon */}
@@ -43,7 +42,9 @@ export function ThemeToggle() {
         strokeLinejoin="round"
         className={cn(
           "absolute h-full w-full transition-all duration-500 ease-in-out",
-          resolvedTheme === "dark" ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"
+          resolvedTheme === "dark"
+            ? "opacity-0 rotate-90 scale-0"
+            : "opacity-100 rotate-0 scale-100",
         )}
       >
         <circle cx="12" cy="12" r="5"></circle>
@@ -67,7 +68,9 @@ export function ThemeToggle() {
         strokeLinejoin="round"
         className={cn(
           "absolute h-full w-full transition-all duration-500 ease-in-out",
-          resolvedTheme === "light" ? "opacity-0 -rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"
+          resolvedTheme === "light"
+            ? "opacity-0 -rotate-90 scale-0"
+            : "opacity-100 rotate-0 scale-100",
         )}
       >
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>

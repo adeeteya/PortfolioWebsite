@@ -1,11 +1,10 @@
-
 "use client";
 
 import {
   isEducationEvent,
   isVolunteeringEvent,
   isOrganizationEvent,
-  isExperienceEvent
+  isExperienceEvent,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
@@ -19,12 +18,12 @@ export function JourneySection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section 
-      id="journey" 
-      ref={ref} 
+    <section
+      id="journey"
+      ref={ref}
       className={cn(
-        "relative py-16 md:py-24 bg-background", 
-        isVisible ? "section-animate visible" : "section-animate"
+        "relative py-16 md:py-24 bg-background",
+        isVisible ? "section-animate visible" : "section-animate",
       )}
     >
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(hsl(var(--foreground)/0.1)_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -39,22 +38,30 @@ export function JourneySection() {
               "absolute top-0 bottom-0 w-[2px] bg-primary/40 origin-top transition-transform duration-1000 ease-out",
               "left-6 transform-none", // Mobile: aligned left
               "md:left-1/2 md:-translate-x-1/2", // Desktop: centered
-              isVisible ? "scale-y-100" : "scale-y-0"
+              isVisible ? "scale-y-100" : "scale-y-0",
             )}
           />
           {journeyEvents.map((item, index) => {
             const isLeft = index % 2 !== 0; // For desktop staggering
             if (isEducationEvent(item)) {
-              return <EducationItem key={item.id} item={item} isLeft={isLeft} />;
+              return (
+                <EducationItem key={item.id} item={item} isLeft={isLeft} />
+              );
             }
             if (isVolunteeringEvent(item)) {
-              return <VolunteeringItem key={item.id} item={item} isLeft={isLeft} />;
+              return (
+                <VolunteeringItem key={item.id} item={item} isLeft={isLeft} />
+              );
             }
             if (isOrganizationEvent(item)) {
-              return <OrganizationItem key={item.id} item={item} isLeft={isLeft} />;
+              return (
+                <OrganizationItem key={item.id} item={item} isLeft={isLeft} />
+              );
             }
             if (isExperienceEvent(item)) {
-              return <ExperienceItem key={item.id} item={item} isLeft={isLeft} />;
+              return (
+                <ExperienceItem key={item.id} item={item} isLeft={isLeft} />
+              );
             }
             // Fallback or render nothing if type is unknown
             return null;

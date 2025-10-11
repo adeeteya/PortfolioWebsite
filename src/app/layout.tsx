@@ -1,27 +1,35 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Suspense } from 'react';
-import { FirebaseAnalytics } from '@/components/firebase-analytics';
-import { Inter, Space_Grotesk } from 'next/font/google';
-import { cn } from '@/lib/utils';
+import type { Metadata } from "next";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Suspense } from "react";
+import { FirebaseAnalytics } from "@/components/firebase-analytics";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { cn } from "@/lib/utils";
 
 const fontInter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 const fontSpaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
   title: "Aditya's Portfolio",
-  description: "A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.",
-  keywords: ['developer', 'portfolio', 'nextjs', 'tailwindcss', 'react', 'software engineer'],
+  description:
+    "A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.",
+  keywords: [
+    "developer",
+    "portfolio",
+    "nextjs",
+    "tailwindcss",
+    "react",
+    "software engineer",
+  ],
   icons: {
-    icon: '/aditya_logo.webp',
+    icon: "/aditya_logo.webp",
   },
 };
 
@@ -32,15 +40,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("font-body antialiased", fontInter.variable, fontSpaceGrotesk.variable)}>
+      <body
+        className={cn(
+          "font-body antialiased",
+          fontInter.variable,
+          fontSpaceGrotesk.variable,
+        )}
+      >
         <Suspense fallback={null}>
-            <FirebaseAnalytics />
+          <FirebaseAnalytics />
         </Suspense>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
       </body>

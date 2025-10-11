@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
@@ -6,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FolderKanban, Home, Briefcase } from 'lucide-react';
+import { FolderKanban, Home, Briefcase } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -15,19 +14,32 @@ export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isAtTop, setIsAtTop] = useState(true);
-  
+
   const isMobile = useIsMobile();
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const mobileCollapseTimerRef = useRef<NodeJS.Timeout | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
-  const navItems = useMemo(() => [
-    { href: "#hero", label: "Home", Icon: Home, isExternal: false },
-    { href: "#projects", label: "Projects", Icon: FolderKanban, isExternal: false },
-    { href: "#journey", label: "Journey", Icon: Briefcase, isExternal: false },
-  ], []);
+  const navItems = useMemo(
+    () => [
+      { href: "#hero", label: "Home", Icon: Home, isExternal: false },
+      {
+        href: "#projects",
+        label: "Projects",
+        Icon: FolderKanban,
+        isExternal: false,
+      },
+      {
+        href: "#journey",
+        label: "Journey",
+        Icon: Briefcase,
+        isExternal: false,
+      },
+    ],
+    [],
+  );
 
-  const circumference = 2 * Math.PI * 20; 
+  const circumference = 2 * Math.PI * 20;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,7 +60,7 @@ export function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); 
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -74,7 +86,6 @@ export function Navbar() {
     }
   }, [isMobile, isMobileExpanded]);
 
-
   const handleLogoClick = () => {
     if (isMobile) {
       if (isMobileExpanded) {
@@ -91,48 +102,58 @@ export function Navbar() {
         mobileCollapseTimerRef.current = setTimeout(() => {
           setIsMobileExpanded(false);
           mobileCollapseTimerRef.current = null;
-        }, 3000); 
+        }, 3000);
       }
     }
   };
 
-  const isEffectivelyExpanded = isMobile ? (isMobileExpanded || isAtTop) : (isHovered || isAtTop);
+  const isEffectivelyExpanded = isMobile
+    ? isMobileExpanded || isAtTop
+    : isHovered || isAtTop;
 
-  useGSAP(() => {
-    if (navRef.current) {
-      const mobileExpandedWidth = 240; // w-60
-      const desktopExpandedWidth = 630;
-      const collapsedWidth = 72; // w-[72px]
+  useGSAP(
+    () => {
+      if (navRef.current) {
+        const mobileExpandedWidth = 240; // w-60
+        const desktopExpandedWidth = 630;
+        const collapsedWidth = 72; // w-[72px]
 
-      const targetWidth = isEffectivelyExpanded 
-        ? (isMobile ? mobileExpandedWidth : desktopExpandedWidth) 
-        : collapsedWidth;
+        const targetWidth = isEffectivelyExpanded
+          ? isMobile
+            ? mobileExpandedWidth
+            : desktopExpandedWidth
+          : collapsedWidth;
 
-      const targetPadding = isEffectivelyExpanded ? (isMobile ? 12 : 16) : 8;
+        const targetPadding = isEffectivelyExpanded ? (isMobile ? 12 : 16) : 8;
 
-      // Use a bouncy animation for expansion and a smoother one for contraction
-      const easeType = isEffectivelyExpanded ? "elastic.out(0.5, 0.4)" : "power4.out";
-      const duration = isEffectivelyExpanded ? 1.2 : 0.5;
+        // Use a bouncy animation for expansion and a smoother one for contraction
+        const easeType = isEffectivelyExpanded
+          ? "elastic.out(0.5, 0.4)"
+          : "power4.out";
+        const duration = isEffectivelyExpanded ? 1.2 : 0.5;
 
-      gsap.to(navRef.current, {
-        width: targetWidth,
-        paddingLeft: targetPadding,
-        paddingRight: targetPadding,
-        duration: duration,
-        ease: easeType,
-        overwrite: 'auto',
-        onUpdate: function() {
+        gsap.to(navRef.current, {
+          width: targetWidth,
+          paddingLeft: targetPadding,
+          paddingRight: targetPadding,
+          duration: duration,
+          ease: easeType,
+          overwrite: "auto",
+          onUpdate: function () {
             // This prevents the weird bounce on contraction
             if (navRef.current && !isEffectivelyExpanded) {
-                const currentWidth = navRef.current.offsetWidth;
-                if (currentWidth < collapsedWidth) {
-                    gsap.set(navRef.current, { width: collapsedWidth });
-                }
+              const currentWidth = navRef.current.offsetWidth;
+              if (currentWidth < collapsedWidth) {
+                gsap.set(navRef.current, { width: collapsedWidth });
+              }
             }
-        }
-      });
-    }
-  }, [isEffectivelyExpanded, isMobile], { scope: navRef });
+          },
+        });
+      }
+    },
+    [isEffectivelyExpanded, isMobile],
+    { scope: navRef },
+  );
 
   return (
     <div
@@ -145,13 +166,19 @@ export function Navbar() {
         "bg-background/80 dark:bg-background/60 backdrop-blur-xl shadow-glass",
         "border border-white/20 dark:border-white/10",
         "rounded-full",
-        "h-[60px] w-[72px] px-2"
+        "h-[60px] w-[72px] px-2",
       )}
     >
       <button
         onClick={handleLogoClick}
         className="relative flex-shrink-0 p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 focus:outline-none transition-colors"
-        aria-label={isMobile ? (isMobileExpanded ? "Collapse navigation" : "Expand navigation") : "Aditya Logo"}
+        aria-label={
+          isMobile
+            ? isMobileExpanded
+              ? "Collapse navigation"
+              : "Expand navigation"
+            : "Aditya Logo"
+        }
         aria-expanded={isEffectivelyExpanded}
       >
         <svg
@@ -180,9 +207,9 @@ export function Navbar() {
             style={{
               strokeDasharray: circumference,
               strokeDashoffset: dashOffset,
-              transitionProperty: 'stroke-dashoffset, stroke',
-              transitionDuration: '0.1s',
-              transitionTimingFunction: 'linear',
+              transitionProperty: "stroke-dashoffset, stroke",
+              transitionDuration: "0.1s",
+              transitionTimingFunction: "linear",
             }}
           />
         </svg>
@@ -201,7 +228,7 @@ export function Navbar() {
           "flex items-center justify-center flex-grow overflow-hidden transition-opacity duration-300 ease-in-out",
           isEffectivelyExpanded
             ? "opacity-100 mx-1 md:mx-4"
-            : "opacity-0 mx-0 pointer-events-none"
+            : "opacity-0 mx-0 pointer-events-none",
         )}
         aria-hidden={!isEffectivelyExpanded}
       >
@@ -218,7 +245,9 @@ export function Navbar() {
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
                 "px-1 sm:px-2 md:px-3",
                 "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
-                (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none" 
+                (isMobile && isEffectivelyExpanded) || !isMobile
+                  ? "pointer-events-auto"
+                  : "pointer-events-none",
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}
@@ -232,20 +261,23 @@ export function Navbar() {
                 }
               }}
             >
-              <IconComponent className={cn(
-                "block",
-                "h-5 w-5"
-              )} />
-              <span className="hidden md:inline-block ml-1 md:ml-2">{link.label}</span>
+              <IconComponent className={cn("block", "h-5 w-5")} />
+              <span className="hidden md:inline-block ml-1 md:ml-2">
+                {link.label}
+              </span>
             </Link>
           );
         })}
       </nav>
 
-      <div className={cn(
-        "flex-shrink-0 transition-opacity duration-150 ease-in-out",
-        isEffectivelyExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
-      )}>
+      <div
+        className={cn(
+          "flex-shrink-0 transition-opacity duration-150 ease-in-out",
+          isEffectivelyExpanded
+            ? "opacity-100"
+            : "opacity-0 pointer-events-none",
+        )}
+      >
         <ThemeToggle />
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 export function Noise({
   patternSize = 250,
@@ -21,18 +21,18 @@ export function Noise({
     const canvas = grainRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    
+
     let frame = 0;
     let animationFrameId: number;
 
-    const patternCanvas = document.createElement('canvas');
+    const patternCanvas = document.createElement("canvas");
     patternCanvas.width = patternSize;
     patternCanvas.height = patternSize;
-    const patternCtx = patternCanvas.getContext('2d');
+    const patternCtx = patternCanvas.getContext("2d");
     if (!patternCtx) return;
-    
+
     const patternData = patternCtx.createImageData(patternSize, patternSize);
     const patternPixelDataLength = patternSize * patternSize * 4;
 
@@ -57,7 +57,7 @@ export function Noise({
     const drawGrain = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const pattern = ctx.createPattern(patternCanvas, 'repeat');
+      const pattern = ctx.createPattern(patternCanvas, "repeat");
       if (pattern) {
         ctx.fillStyle = pattern;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -73,17 +73,22 @@ export function Noise({
       animationFrameId = window.requestAnimationFrame(loop);
     };
 
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
     resize();
     loop();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
       if (animationFrameId) {
         window.cancelAnimationFrame(animationFrameId);
       }
     };
   }, [patternSize, patternRefreshInterval, patternAlpha]);
 
-  return <canvas className="absolute inset-0 -z-10 w-full h-full pointer-events-none" ref={grainRef} />;
-};
+  return (
+    <canvas
+      className="absolute inset-0 -z-10 w-full h-full pointer-events-none"
+      ref={grainRef}
+    />
+  );
+}

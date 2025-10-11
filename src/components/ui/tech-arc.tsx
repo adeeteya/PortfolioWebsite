@@ -4,10 +4,20 @@ import { OrbitingCircles } from "@/components/ui/orbiting-circles";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { techStack } from "@/lib/data";
 import {
-  siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
-} from 'simple-icons/icons';
+  siFlutter,
+  siReact,
+  siSpring,
+  siPython,
+  siCplusplus,
+  siGithub,
+  siFirebase,
+  siNodedotjs,
+} from "simple-icons/icons";
 
-const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
+const simpleIconMap: Record<
+  string,
+  { title: string; path: string; hex?: string }
+> = {
   flutter: siFlutter,
   react: siReact,
   spring: siSpring,
@@ -42,7 +52,7 @@ export function TechArc() {
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
               className="h-full w-full text-foreground/80"
-              fill={tech.color??"currentColor"}
+              fill={tech.color ?? "currentColor"}
             >
               <path d={IconData.path} />
             </svg>

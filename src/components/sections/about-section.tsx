@@ -6,7 +6,6 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import MagicBento from "@/components/ui/magic-bento";
 import ProfileCard from "../ui/profile-card";
 import { FallingPattern } from "../ui/falling-pattern";
-import { LogosSlider } from "../ui/logos-slider";
 
 export function AboutSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
@@ -50,9 +49,6 @@ export function AboutSection() {
                     particleCount={12}
                 />
             </div>
-        </div>
-        <div className="mt-16">
-            <LogosSlider />
         </div>
       </div>
     </section>

@@ -1,14 +1,8 @@
 
 "use client";
 
-import AutoScroll from "embla-carousel-auto-scroll";
 import Image from "next/image";
-
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 interface Logo {
   id: string;
@@ -86,33 +80,56 @@ const logos: Logo[] = [
     }
   ];
 
-export function LogosSlider() {
+const Marquee = ({ className, reverse, pauseOnHover = false, children, ...props }: { className?: string; reverse?: boolean; pauseOnHover?: boolean; children?: React.ReactNode; [key: string]: any; }) => {
   return (
-    <div className="relative mx-auto w-full">
-      <Carousel
-        opts={{ loop: true, align: "start" }}
-        plugins={[AutoScroll({ playOnInit: true, speed: 1, stopOnInteraction: false, stopOnHover: true })]}
-        className="w-full"
+    <div
+      {...props}
+      className={cn(
+        "group flex overflow-hidden p-2 [--gap:1rem] [--duration:40s] [--transform:100%]",
+        className
+      )}
+    >
+      <div
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)]", {
+          "[animation-direction:reverse]": reverse,
+          "group-hover:[animation-play-state:paused]": pauseOnHover,
+        })}
       >
-        <CarouselContent className="-ml-4">
-          {logos.map((logo) => (
-            <CarouselItem
-              key={logo.id}
-              className="flex basis-1/4 items-center justify-center pl-4 sm:basis-1/5 md:basis-1/6"
-            >
-              <div className="flex shrink-0 items-center justify-center">
-                  <Image
-                    src={logo.image}
-                    alt={logo.description}
-                    width={120}
-                    height={48}
-                    className={logo.className}
-                  />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+        {children}
+      </div>
+      <div
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)]", {
+          "[animation-direction:reverse]": reverse,
+          "group-hover:[animation-play-state:paused]": pauseOnHover,
+        })}
+        aria-hidden="true"
+      >
+        {children}
+      </div>
     </div>
   );
 };
+
+
+export function LogosSlider() {
+  return (
+    <div className="relative mx-auto w-full">
+      <Marquee pauseOnHover>
+          {logos.map((logo) => (
+            <div
+              key={logo.id}
+              className="flex shrink-0 items-center justify-center"
+            >
+                <Image
+                  src={logo.image}
+                  alt={logo.description}
+                  width={120}
+                  height={48}
+                  className={cn("h-10 w-auto px-4", logo.className)}
+                />
+            </div>
+          ))}
+      </Marquee>
+    </div>
+  );
+}

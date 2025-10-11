@@ -25,7 +25,6 @@ export function AboutSection() {
     >
       <FallingPattern
         className="absolute inset-0 w-full h-full -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent,var(--background))]"
-        color={patternColor}
       />
       <div className="container mx-auto px-1 relative z-10">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">

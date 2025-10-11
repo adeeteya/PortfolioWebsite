@@ -179,9 +179,9 @@ const GlowingOrbitPath = memo(({ radius, glowColor = 'cyan', animationDelay = 0 
       border: 'rgba(6, 182, 212, 0.3)'
     },
     purple: {
-      primary: 'rgba(147, 51, 234, 0.4)',
-      secondary: 'rgba(147, 51, 234, 0.2)',
-      border: 'rgba(147, 51, 234, 0.3)'
+      primary: 'hsl(var(--primary)/0)',
+      secondary: 'hsl(var(--primary)/0)',
+      border: 'hsl(var(--primary)/0)'
     }
   };
 

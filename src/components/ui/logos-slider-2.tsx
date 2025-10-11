@@ -34,7 +34,6 @@ const logos: Logo[] = [
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original-wordmark.svg",
     darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain-wordmark.svg",
     className: "h-10 w-auto",
-    isInvert: true,
   },
   {
     id: "nodejs",
@@ -89,7 +88,6 @@ const logos: Logo[] = [
     description: "Linux",
     image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
     className: "h-10 w-auto",
-    isInvert: true,
   },
   {
     id: "arduino",

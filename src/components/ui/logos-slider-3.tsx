@@ -108,12 +108,12 @@ const Marquee = ({ className, reverse, pauseOnHover = false, children, ...props 
     <div
       {...props}
       className={cn(
-        "group flex overflow-hidden p-2 [--gap:1rem] [--duration:40s] [--transform:100%]",
+        "group flex overflow-hidden p-2 [--gap:1rem] [--duration:40s]",
         className
       )}
     >
       <div
-        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)]", {
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)] [--transform:100%]", {
           "[animation-direction:reverse]": reverse,
           "group-hover:[animation-play-state:paused]": pauseOnHover,
         })}
@@ -121,7 +121,7 @@ const Marquee = ({ className, reverse, pauseOnHover = false, children, ...props 
         {children}
       </div>
       <div
-        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)]", {
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)] [--transform:100%]", {
           "[animation-direction:reverse]": reverse,
           "group-hover:[animation-play-state:paused]": pauseOnHover,
         })}

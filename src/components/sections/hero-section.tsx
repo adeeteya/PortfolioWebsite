@@ -10,7 +10,6 @@ import {
 import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { TechArc } from "@/components/ui/tech-arc";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
@@ -21,6 +20,7 @@ import SplitText from "@/components/ui/split-text";
 import RotatingText from "@/components/ui/rotating-text";
 import { useIsMobile } from "@/hooks/use-mobile";
 import dynamic from 'next/dynamic';
+import OrbitingSkills from "@/components/ui/orbiting-skills";
 
 const SplashCursor = dynamic(() => import('@/components/ui/splash-cursor').then(mod => mod.SplashCursor), {
   ssr: false,
@@ -54,11 +54,11 @@ export function HeroSection() {
   const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 
   return (
-    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       {isMounted && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
-          <div className="text-center md:text-left order-2 md:order-1 md:self-end">
+        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+          <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">
                 <img
@@ -164,19 +164,8 @@ export function HeroSection() {
             </TooltipProvider>
           </div>
 
-          <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[20px]">
-              <Image
-                src="/aditya_meditation.webp"
-                alt="Developer's Photo"
-                width={300}
-                height={300}
-                priority
-                className="relative object-contain z-10 w-full h-full select-none animate-float ml-[20px] mt-[15px]"
-                data-ai-hint="developer portrait"
-              />
-              <TechArc />
-            </div>
+          <div className="relative flex justify-center items-center order-1 md:order-2 h-[450px] w-full">
+            <OrbitingSkills />
           </div>
         </div>
       </div>

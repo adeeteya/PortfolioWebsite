@@ -159,8 +159,6 @@ const SplitText: React.FC<SplitTextProps> = ({
     const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
     const Tag = tag;
 
-    // The component now dynamically creates the correct tag type.
-    // The `aria-label` is removed from here to fix the accessibility issue.
     return (
       <Tag ref={ref} style={style} className={classes}>
         {text}

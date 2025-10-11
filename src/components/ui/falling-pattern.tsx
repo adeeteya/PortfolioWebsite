@@ -18,8 +18,8 @@ type FallingPatternProps = React.ComponentProps<'div'> & {
 };
 
 export function FallingPattern({
-	color = 'hsl(var(--primary))',
-	backgroundColor = 'hsl(var(--background))',
+	color = 'var(--primary)',
+	backgroundColor = 'var(--background)',
 	duration = 150,
 	blurIntensity = '1em',
 	density = 1,

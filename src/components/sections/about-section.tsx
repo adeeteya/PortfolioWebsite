@@ -37,7 +37,7 @@ export function AboutSection() {
       )}
       <div className="container mx-auto px-1 relative z-10">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12">
-          More About <span className="text-primary dark:text-accent">Me</span>
+          About <span className="text-primary dark:text-accent">Me</span>
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-7 gap-8 items-center">
           <div className="lg:col-span-3 flex justify-center items-center">

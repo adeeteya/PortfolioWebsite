@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useEffect, useState } from 'react';
@@ -77,7 +78,7 @@ const SplitText: React.FC<SplitTextProps> = ({
           : marginValue < 0
             ? `-=${Math.abs(marginValue)}${marginUnit}`
             : `+=${marginValue}${marginUnit}`;
-      const start = `top ${startPct}%${sign}`;
+      const start = `top bottom-=100px`;
       let targets: Element[] = [];
       const assignTargets = (self: GSAPSplitText) => {
         if (splitType.includes('chars') && (self as GSAPSplitText).chars?.length)

@@ -91,8 +91,7 @@ const logos: Logo[] = [
     {
         id: "jenkins",
         description: "Jenkins",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-line.svg",
-        darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
         className: "h-10 w-auto",
     }
   ];

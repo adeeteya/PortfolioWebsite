@@ -1,3 +1,4 @@
+
 "use client";
 
 import AutoScroll from "embla-carousel-auto-scroll";
@@ -90,7 +91,7 @@ export function LogosSlider() {
     <div className="relative mx-auto w-full">
       <Carousel
         opts={{ loop: true, align: "start" }}
-        plugins={[AutoScroll({ playOnInit: true, speed: 1 })]}
+        plugins={[AutoScroll({ playOnInit: true, speed: 1, stopOnInteraction: true, stopOnHover: true })]}
         className="w-full"
       >
         <CarouselContent className="-ml-4">

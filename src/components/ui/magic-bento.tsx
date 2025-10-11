@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
 import { motion, PanInfo, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { LogosSlider } from './logos-slider';
+import { LogosSlider2 } from './logos-slider-2';
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
@@ -280,7 +281,7 @@ const AwardsDescription = () => {
 const cardData: BentoCardProps[] = [
   { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
   { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-  { id: 'skills', title: 'Skills', description: <LogosSlider />, className: "md:col-span-2" },
+  { id: 'skills', title: 'Skills', description: <div className="flex flex-col gap-4"><LogosSlider /><LogosSlider2 /></div>, className: "md:col-span-2" },
 ];
 
 const createParticleElement = (x: number, y: number, color: string = DEFAULT_GLOW_COLOR): HTMLDivElement => {

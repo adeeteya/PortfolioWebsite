@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { VolunteeringEvent } from "@/lib/data";
@@ -197,5 +196,4 @@ export const VolunteeringItem: React.FC<VolunteeringItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
-
     

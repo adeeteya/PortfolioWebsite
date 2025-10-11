@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { ExperienceEvent } from "@/lib/data";
@@ -204,5 +203,3 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
     </Dialog>
   );
 };
-
-    

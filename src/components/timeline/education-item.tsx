@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { EducationEvent, Media } from "@/lib/data";
@@ -253,5 +252,3 @@ export const EducationItem: React.FC<EducationItemProps> = ({ item, isLeft }) =>
     </Dialog>
   );
 };
-
-    

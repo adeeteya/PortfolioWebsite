@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef, useEffect, useCallback, useState, JSX } from 'react';
@@ -8,7 +7,7 @@ import {
 } from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
-import { awards, techStack } from "@/lib/data";
+import { awards } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';

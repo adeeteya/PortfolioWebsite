@@ -1,4 +1,3 @@
-
 "use client"; import { useEffect, useRef } from "react";
 
 function SplashCursor({
@@ -1296,5 +1295,3 @@ function SplashCursor({
 }
 
 export { SplashCursor };
-
-    

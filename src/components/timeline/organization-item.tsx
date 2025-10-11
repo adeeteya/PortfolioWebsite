@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { OrganizationEvent } from "@/lib/data";
@@ -185,5 +184,4 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
-
     

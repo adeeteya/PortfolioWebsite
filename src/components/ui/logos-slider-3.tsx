@@ -103,17 +103,29 @@ const logos: Logo[] = [
     }
   ];
 
-const Marquee = ({ className, reverse, pauseOnHover = false, children, ...props }: { className?: string; reverse?: boolean; pauseOnHover?: boolean; children?: React.ReactNode; [key: string]: any; }) => {
+const Marquee = ({
+  className,
+  reverse,
+  pauseOnHover = false,
+  children,
+  ...props
+}: {
+  className?: string;
+  reverse?: boolean;
+  pauseOnHover?: boolean;
+  children?: React.ReactNode;
+  [key: string]: any;
+}) => {
   return (
     <div
       {...props}
       className={cn(
-        "group flex overflow-hidden p-2 [--gap:1rem] [--duration:40s]",
+        "group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] [gap:var(--gap)]",
         className
       )}
     >
       <div
-        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)] [--transform:100%]", {
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around [gap:var(--gap)]", {
           "[animation-direction:reverse]": reverse,
           "group-hover:[animation-play-state:paused]": pauseOnHover,
         })}
@@ -121,7 +133,7 @@ const Marquee = ({ className, reverse, pauseOnHover = false, children, ...props 
         {children}
       </div>
       <div
-        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around gap-[var(--gap)] [--transform:100%]", {
+        className={cn("flex min-w-full shrink-0 animate-marquee items-center justify-around [gap:var(--gap)]", {
           "[animation-direction:reverse]": reverse,
           "group-hover:[animation-play-state:paused]": pauseOnHover,
         })}

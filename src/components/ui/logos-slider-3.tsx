@@ -17,11 +17,14 @@ import {
     siVercel,
     siJenkins
 } from 'simple-icons/icons';
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 interface Logo {
   id: string;
   description: string;
   image: string;
+  darkImage?: string;
   path?: string;
   className?: string;
 }
@@ -90,14 +93,16 @@ const logos: Logo[] = [
     {
         id: "vercel",
         description: "Vercel",
-        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",
+        darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
         className: "h-10 w-auto dark:invert",
     },
     {
         id: "jenkins",
         description: "Jenkins",
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-line.svg",
-        className: "h-10 w-auto dark:invert",
+        darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
+        className: "h-10 w-auto",
     }
   ];
 
@@ -145,30 +150,43 @@ const Marquee = ({
 
 
 export function LogosSlider3() {
+    const { resolvedTheme } = useTheme();
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (!isMounted) {
+        return null;
+    }
   return (
     <div className="relative mx-auto w-full">
       <Marquee pauseOnHover>
-          {logos.map((logo) => (
-            <div
-              key={logo.id}
-              className="flex shrink-0 items-center justify-center"
-            >
-                {logo.path ? (
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("h-10 w-auto px-4 text-foreground/80", logo.className)} fill="currentColor">
-                      <title>{logo.description}</title>
-                      <path d={logo.path} />
-                    </svg>
-                ) : (
-                    <Image
-                    src={logo.image}
-                    alt={logo.description}
-                    width={120}
-                    height={48}
-                    className={cn("h-10 w-auto px-4", logo.className)}
-                    />
-                )}
-            </div>
-          ))}
+          {logos.map((logo) => {
+             const imageUrl = resolvedTheme === 'dark' && logo.darkImage ? logo.darkImage : logo.image;
+            return (
+                <div
+                key={logo.id}
+                className="flex shrink-0 items-center justify-center"
+                >
+                    {logo.path ? (
+                        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={cn("h-10 w-auto px-4 text-foreground/80", logo.className)} fill="currentColor">
+                        <title>{logo.description}</title>
+                        <path d={logo.path} />
+                        </svg>
+                    ) : (
+                        <Image
+                        src={imageUrl}
+                        alt={logo.description}
+                        width={120}
+                        height={48}
+                        className={cn("h-10 w-auto px-4", logo.className)}
+                        />
+                    )}
+                </div>
+            )
+          })}
       </Marquee>
     </div>
   );

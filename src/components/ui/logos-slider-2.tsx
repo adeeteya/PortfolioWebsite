@@ -3,11 +3,14 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 interface Logo {
   id: string;
   description: string;
   image: string;
+  darkImage?: string;
   className?: string;
 }
 
@@ -136,23 +139,36 @@ const Marquee = ({
 
 
 export function LogosSlider2() {
+    const { resolvedTheme } = useTheme();
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (!isMounted) {
+        return null;
+    }
   return (
     <div className="relative mx-auto w-full">
       <Marquee pauseOnHover reverse>
-          {logos.map((logo) => (
-            <div
-              key={logo.id}
-              className="flex shrink-0 items-center justify-center"
-            >
-                <Image
-                  src={logo.image}
-                  alt={logo.description}
-                  width={120}
-                  height={48}
-                  className={cn("h-10 w-auto px-4", logo.className)}
-                />
-            </div>
-          ))}
+          {logos.map((logo) => {
+            const imageUrl = resolvedTheme === 'dark' && logo.darkImage ? logo.darkImage : logo.image;
+            return (
+                <div
+                key={logo.id}
+                className="flex shrink-0 items-center justify-center"
+                >
+                    <Image
+                    src={imageUrl}
+                    alt={logo.description}
+                    width={120}
+                    height={48}
+                    className={cn("h-10 w-auto px-4", logo.className)}
+                    />
+                </div>
+            )
+          })}
       </Marquee>
     </div>
   );

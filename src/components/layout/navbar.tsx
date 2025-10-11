@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
@@ -120,15 +121,6 @@ export function Navbar() {
         duration: duration,
         ease: easeType,
         overwrite: 'auto',
-        onUpdate: function () {
-          // This prevents the weird bounce on contraction
-          if (navRef.current && !isEffectivelyExpanded) {
-            const currentWidth = navRef.current.offsetWidth;
-            if (currentWidth < collapsedWidth) {
-              gsap.set(navRef.current, { width: collapsedWidth });
-            }
-          }
-        }
       });
     }
   }, [isEffectivelyExpanded, isMobile], { scope: navRef });

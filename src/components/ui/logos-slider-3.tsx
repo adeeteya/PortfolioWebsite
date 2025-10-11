@@ -91,9 +91,8 @@ const logos: Logo[] = [
     {
         id: "vercel",
         description: "Vercel",
-        path: siVercel.path,
-        image: "",
-        className: "h-10 w-auto",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
+        className: "h-10 w-auto text-foreground/80 dark:invert",
     },
     {
         id: "jenkins",

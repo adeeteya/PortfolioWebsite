@@ -36,8 +36,7 @@ const logos: Logo[] = [
     {
       id: "visualstudiocode",
       description: "VS Code",
-      path: siVisualstudiocode.path,
-      image: "",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original-wordmark.svg",
       className: "h-10 w-auto",
     },
     {

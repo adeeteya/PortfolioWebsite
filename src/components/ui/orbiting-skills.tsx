@@ -115,14 +115,14 @@ SkillIcon.displayName = 'SkillIcon';
 
 // --- Configuration for the Orbiting Skills ---
 const skillsConfig: SkillConfig[] = [
-  { id: 'flutter', orbitRadius: 180, size: 40, speed: 0.5, iconType: 'flutter', phaseShift: 0, glowColor: 'cyan', label: 'Flutter', color: '#02569B' },
-  { id: 'react', orbitRadius: 180, size: 45, speed: 0.5, iconType: 'react', phaseShift: Math.PI / 4, glowColor: 'cyan', label: 'React', color: '#61DAFB' },
-  { id: 'spring', orbitRadius: 180, size: 40, speed: 0.5, iconType: 'spring', phaseShift: Math.PI / 2, glowColor: 'cyan', label: 'Spring', color: '#6DB33F' },
-  { id: 'python', orbitRadius: 180, size: 40, speed: 0.5, iconType: 'python', phaseShift: (3 * Math.PI) / 4, glowColor: 'cyan', label: 'Python', color: '#3776AB' },
-  { id: 'cplusplus', orbitRadius: 180, size: 50, speed: -0.5, iconType: 'cplusplus', phaseShift: Math.PI, glowColor: 'purple', label: 'C++', color: '#00599C' },
-  { id: 'github', orbitRadius: 180, size: 45, speed: -0.5, iconType: 'github', phaseShift: (5 * Math.PI) / 4, glowColor: 'purple', label: 'GitHub', color: 'currentColor' },
-  { id: 'firebase', orbitRadius: 180, size: 40, speed: -0.5, iconType: 'firebase', phaseShift: (6 * Math.PI) / 4, glowColor: 'purple', label: 'Firebase', color: '#FFCA28' },
-  { id: 'nodedotjs', orbitRadius: 180, size: 45, speed: -0.5, iconType: 'nodedotjs', phaseShift: (7 * Math.PI) / 4, glowColor: 'purple', label: 'Node.js', color: '#339933' },
+  { id: 'flutter', orbitRadius: 180, size: 40, speed: 0.2, iconType: 'flutter', phaseShift: 0, glowColor: 'cyan', label: 'Flutter', color: '#02569B' },
+  { id: 'react', orbitRadius: 180, size: 45, speed: 0.2, iconType: 'react', phaseShift: Math.PI / 4, glowColor: 'cyan', label: 'React', color: '#61DAFB' },
+  { id: 'spring', orbitRadius: 180, size: 40, speed: 0.2, iconType: 'spring', phaseShift: Math.PI / 2, glowColor: 'cyan', label: 'Spring', color: '#6DB33F' },
+  { id: 'python', orbitRadius: 180, size: 40, speed: 0.2, iconType: 'python', phaseShift: (3 * Math.PI) / 4, glowColor: 'cyan', label: 'Python', color: '#3776AB' },
+  { id: 'cplusplus', orbitRadius: 180, size: 50, speed: 0.2, iconType: 'cplusplus', phaseShift: Math.PI, glowColor: 'purple', label: 'C++', color: '#00599C' },
+  { id: 'github', orbitRadius: 180, size: 45, speed: 0.2, iconType: 'github', phaseShift: (5 * Math.PI) / 4, glowColor: 'purple', label: 'GitHub', color: 'currentColor' },
+  { id: 'firebase', orbitRadius: 180, size: 40, speed: 0.2, iconType: 'firebase', phaseShift: (6 * Math.PI) / 4, glowColor: 'purple', label: 'Firebase', color: '#FFCA28' },
+  { id: 'nodedotjs', orbitRadius: 180, size: 45, speed: 0.2, iconType: 'nodedotjs', phaseShift: (7 * Math.PI) / 4, glowColor: 'purple', label: 'Node.js', color: '#339933' },
 ];
 
 // --- Memoized Orbiting Skill Component ---

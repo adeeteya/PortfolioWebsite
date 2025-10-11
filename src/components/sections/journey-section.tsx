@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -19,11 +18,11 @@ export function JourneySection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
 
   return (
-    <section 
-      id="journey" 
-      ref={ref} 
+    <section
+      id="journey"
+      ref={ref}
       className={cn(
-        "relative py-16 md:py-24 bg-background", 
+        "relative py-16 md:py-24 bg-background",
         isVisible ? "section-animate visible" : "section-animate"
       )}
     >

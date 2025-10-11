@@ -8,14 +8,13 @@ import {
 } from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
-import { awards, techStack } from "@/lib/data";
+import { awards } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
 import { motion, PanInfo, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
-import { LogosSlider } from './logos-slider';
-import { LogosSlider2 } from './logos-slider-2';
-import { LogosSlider3 } from './logos-slider-3';
+import { LogoLoop } from './logo-loop';
+
 
 const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
   flutter: siFlutter,
@@ -280,10 +279,250 @@ const AwardsDescription = () => {
 };
 
 
+const logos1 = [
+  {
+    id: "python",
+    alt: "Python",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original-wordmark.svg",
+  },
+  {
+    id: "java",
+    alt: "Java",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original-wordmark.svg",
+  },
+  {
+    id: "c",
+    alt: "C",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+  },
+  {
+    id: "cplusplus",
+    alt: "C++",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+  },
+  {
+    id: "dart",
+    alt: "Dart",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-plain-wordmark.svg",
+  },
+  {
+    id: "html",
+    alt: "HTML",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain-wordmark.svg",
+    isInvert: true,
+  },
+  {
+    id: "css",
+    alt: "CSS",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain-wordmark.svg",
+    isInvert: true,
+  },
+  {
+    id: "javascript",
+    alt: "JavaScript",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  },
+  {
+    id: "typescript",
+    alt: "TypeScript",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+  },
+  {
+    id: "kotlin",
+    alt: "Kotlin",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-plain-wordmark.svg",
+  },
+  {
+    id: "graphql",
+    alt: "GraphQL",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain-wordmark.svg",
+  }
+];
+
+const logos2 = [
+  {
+    id: "flutter",
+    alt: "Flutter",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+  },
+  {
+    id: "react",
+    alt: "React",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg",
+  },
+  {
+    id: "angular",
+    alt: "Angular",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain-wordmark.svg",
+  },
+  {
+    id: "nodejs",
+    alt: "Node.js",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain-wordmark.svg",
+  },
+  {
+    id: "express",
+    alt: "Express.js",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg",
+    isInvert: true,
+  },
+  {
+    id: "mongodb",
+    alt: "MongoDB",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-plain-wordmark.svg",
+  },
+  {
+    id: "flask",
+    alt: "Flask",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original-wordmark.svg",
+    isInvert: true,
+  },
+  {
+    id: "spring",
+    alt: "Spring",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original-wordmark.svg",
+  },
+  {
+    id: "firebase",
+    alt: "Firebase",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original-wordmark.svg",
+  },
+  {
+    id: "supabase",
+    alt: "Supabase",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+  },
+  {
+    id: "linux",
+    alt: "Linux",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+  },
+  {
+    id: "arduino",
+    alt: "Arduino",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original-wordmark.svg",
+  },
+  {
+    id: "docker",
+    alt: "Docker",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original-wordmark.svg",
+  },
+  {
+    id: "kubernetes",
+    alt: "Kubernetes",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain-wordmark.svg",
+  },
+];
+
+const logos3 = [
+  {
+    id: "git",
+    alt: "Git",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain-wordmark.svg",
+  },
+  {
+    id: "visualstudiocode",
+    alt: "VS Code",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original-wordmark.svg",
+  },
+  {
+    id: "googlecloud",
+    alt: "GCP",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-plain-wordmark.svg",
+  },
+  {
+    id: "amazonaws",
+    alt: "AWS",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+  },
+  {
+    id: "microsoftazure",
+    alt: "Azure",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original-wordmark.svg",
+  },
+  {
+    id: "androidstudio",
+    alt: "Android Studio",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original-wordmark.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-plain-wordmark.svg",
+  },
+  {
+    id: "figma",
+    alt: "Figma",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
+  },
+  {
+    id: "jira",
+    alt: "Jira",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original-wordmark.svg",
+  },
+  {
+    id: "bitbucket",
+    alt: "Bitbucket",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original-wordmark.svg",
+  },
+  {
+    id: "postman",
+    alt: "Postman",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original-wordmark.svg",
+  },
+  {
+    id: "vercel",
+    alt: "Vercel",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original-wordmark.svg",
+    isInvert: true,
+  },
+  {
+    id: "jenkins",
+    alt: "Jenkins",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg",
+  }
+];
+
+
+const SkillsDescription: React.FC = () => {
+    const { resolvedTheme } = useTheme();
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (!isMounted) {
+        return null; // or a loading skeleton
+    }
+
+    const mapLogos = (logos: any[]) => logos.map(logo => ({
+        ...logo,
+        src: resolvedTheme === 'dark' && logo.darkImage ? logo.darkImage : logo.src,
+        className: cn(logo.className, logo.isInvert && resolvedTheme === 'dark' ? 'dark:invert' : '')
+    }));
+
+    return (
+        <div className="flex flex-col gap-8">
+            <LogoLoop logos={mapLogos(logos1)} speed={20} logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos2)} speed={20} direction="right" logoHeight={40} />
+            <LogoLoop logos={mapLogos(logos3)} speed={20} logoHeight={40} />
+        </div>
+    );
+};
+
 const cardData: BentoCardProps[] = [
   { id: 'location', title: 'Location', description: <LocationDescription />, className: "md:col-span-1" },
   { id: 'honors', title: 'Honors', description: <AwardsDescription />, className: "md:col-span-1" },
-  { id: 'skills', title: 'Skills', description: <div className="flex flex-col gap-4"><LogosSlider /><LogosSlider2 /><LogosSlider3 /></div>, className: "md:col-span-2" },
+  { id: 'skills', title: 'Skills', description: <SkillsDescription />, className: "md:col-span-2" },
 ];
 
 const createParticleElement = (x: number, y: number, color: string = DEFAULT_GLOW_COLOR): HTMLDivElement => {

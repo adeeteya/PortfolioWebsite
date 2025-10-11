@@ -64,7 +64,7 @@ const SplitText: React.FC<SplitTextProps> = ({
       if (el._rbsplitInstance) {
         try {
           el._rbsplitInstance.revert();
-        } catch (_) {}
+        } catch (_) { }
         el._rbsplitInstance = undefined;
       }
 
@@ -78,7 +78,7 @@ const SplitText: React.FC<SplitTextProps> = ({
           : marginValue < 0
             ? `-=${Math.abs(marginValue)}${marginUnit}`
             : `+=${marginValue}${marginUnit}`;
-      const start = `top ${startPct}%${sign}`;
+      const start = `top bottom-=100px`;
       let targets: Element[] = [];
       const assignTargets = (self: GSAPSplitText) => {
         if (splitType.includes('chars') && (self as GSAPSplitText).chars?.length)
@@ -129,7 +129,7 @@ const SplitText: React.FC<SplitTextProps> = ({
         });
         try {
           splitInstance.revert();
-        } catch (_) {}
+        } catch (_) { }
         el._rbsplitInstance = undefined;
       };
     },
@@ -160,8 +160,6 @@ const SplitText: React.FC<SplitTextProps> = ({
     const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
     const Tag = tag;
 
-    // The component now dynamically creates the correct tag type.
-    // The `aria-label` is removed from here to fix the accessibility issue.
     return (
       <Tag ref={ref} style={style} className={classes}>
         {text}

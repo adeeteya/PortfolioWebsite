@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { OrganizationEvent } from "@/lib/data";
@@ -21,7 +20,7 @@ const MAX_DESCRIPTION_LENGTH = 150;
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
-  
+
   if (isNaN(startDate.valueOf())) {
     return 'Date loading...';
   }
@@ -38,8 +37,8 @@ const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: 
 };
 
 export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft }) => {
-  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({threshold: 0.3, triggerOnce: true});
-  
+  const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
+
   const [clientFormattedDate, setClientFormattedDate] = useState<string>('');
 
   useEffect(() => {
@@ -108,20 +107,20 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
 
         {/* Icon - Absolutely Positioned for both mobile and desktop */}
         <div className={cn(
-            "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
-            "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
-            "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
-            isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
-          )}
+          "z-20 flex items-center justify-center bg-primary shadow-xl w-12 h-12 rounded-full transform transition-all duration-500",
+          "absolute left-0 top-2", // Mobile: Icon on the left, its center aligns with main bar at left-6
+          "md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2", // Desktop: Icon centered on the main bar
+          isItemVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        )}
         >
           <Users className="mx-auto font-semibold text-lg text-primary-foreground w-6 h-6" />
         </div>
-        
+
         {/* Desktop Right Slot (Card or Spacer) */}
         <div
           className={cn(
             "hidden md:block w-[calc(50%-40px)] shrink-0",
-            !isLeft ? "order-3" : "order-1" 
+            !isLeft ? "order-3" : "order-1"
           )}
         >
           {!isLeft && (
@@ -149,31 +148,31 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
             </button>
           </DialogTrigger>
         </div>
-    </div>
+      </div>
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.name}</DialogTitle>
           <div className="text-left mt-1">
             <p className="text-lg font-semibold text-foreground">{item.position}</p>
             <p className="text-sm text-muted-foreground">
-               {clientFormattedDate || 'Loading date...'}
+              {clientFormattedDate || 'Loading date...'}
             </p>
             {item.location && (
-                <div className="flex items-center text-xs text-muted-foreground mt-1">
-                  <MapPin className="mr-1 h-3 w-3" />
-                  {item.location}
-                </div>
-              )}
+              <div className="flex items-center text-xs text-muted-foreground mt-1">
+                <MapPin className="mr-1 h-3 w-3" />
+                {item.location}
+              </div>
+            )}
           </div>
         </DialogHeader>
-        
+
         <div className="flex-grow min-h-0 overflow-y-auto">
           <ScrollArea className="h-full w-full">
             <div className="px-6 pb-6">
               {item.description && (
                 <div>
                   <h4 className="font-semibold text-md mb-2 text-foreground">Description</h4>
-                   <p className="text-sm whitespace-pre-wrap text-foreground/90">
+                  <p className="text-sm whitespace-pre-wrap text-foreground/90">
                     {item.description}
                   </p>
                 </div>
@@ -185,5 +184,3 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
     </Dialog>
   );
 };
-
-    

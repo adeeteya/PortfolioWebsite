@@ -15,7 +15,7 @@ export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isAtTop, setIsAtTop] = useState(true);
-  
+
   const isMobile = useIsMobile();
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const mobileCollapseTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -27,7 +27,7 @@ export function Navbar() {
     { href: "#journey", label: "Journey", Icon: Briefcase, isExternal: false },
   ], []);
 
-  const circumference = 2 * Math.PI * 20; 
+  const circumference = 2 * Math.PI * 20;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,7 +48,7 @@ export function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); 
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -91,7 +91,7 @@ export function Navbar() {
         mobileCollapseTimerRef.current = setTimeout(() => {
           setIsMobileExpanded(false);
           mobileCollapseTimerRef.current = null;
-        }, 3000); 
+        }, 3000);
       }
     }
   };
@@ -104,8 +104,8 @@ export function Navbar() {
       const desktopExpandedWidth = 630;
       const collapsedWidth = 72; // w-[72px]
 
-      const targetWidth = isEffectivelyExpanded 
-        ? (isMobile ? mobileExpandedWidth : desktopExpandedWidth) 
+      const targetWidth = isEffectivelyExpanded
+        ? (isMobile ? mobileExpandedWidth : desktopExpandedWidth)
         : collapsedWidth;
 
       const targetPadding = isEffectivelyExpanded ? (isMobile ? 12 : 16) : 8;
@@ -121,15 +121,6 @@ export function Navbar() {
         duration: duration,
         ease: easeType,
         overwrite: 'auto',
-        onUpdate: function() {
-            // This prevents the weird bounce on contraction
-            if (navRef.current && !isEffectivelyExpanded) {
-                const currentWidth = navRef.current.offsetWidth;
-                if (currentWidth < collapsedWidth) {
-                    gsap.set(navRef.current, { width: collapsedWidth });
-                }
-            }
-        }
       });
     }
   }, [isEffectivelyExpanded, isMobile], { scope: navRef });
@@ -218,7 +209,7 @@ export function Navbar() {
                 "py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap flex items-center justify-center",
                 "px-1 sm:px-2 md:px-3",
                 "text-foreground/80 hover:text-primary dark:hover:text-accent focus:text-primary dark:focus:text-accent focus:outline-none",
-                (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none" 
+                (isMobile && isEffectivelyExpanded) || !isMobile ? "pointer-events-auto" : "pointer-events-none"
               )}
               tabIndex={isEffectivelyExpanded ? 0 : -1}
               aria-label={link.label}

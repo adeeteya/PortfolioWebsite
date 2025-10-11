@@ -1,4 +1,3 @@
-
 "use client"; import { useEffect, useRef } from "react";
 
 function SplashCursor({
@@ -683,7 +682,7 @@ function SplashCursor({
         texType,
         gl.NEAREST
       );
-      
+
       return true; // Return true on success
     }
 
@@ -816,8 +815,8 @@ function SplashCursor({
       const dt = calcDeltaTime();
       if (resizeCanvas()) {
         if (!initFramebuffers()) {
-            if(animationFrameId) cancelAnimationFrame(animationFrameId);
-            return; // Stop animation loop if resize fails
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+          return; // Stop animation loop if resize fails
         }
       }
       updateColors(dt);
@@ -1182,13 +1181,13 @@ function SplashCursor({
       }
       return hash;
     }
-    
+
     let hasStarted = false;
 
     function startAnimation() {
-        if (hasStarted) return;
-        hasStarted = true;
-        animationFrameId = requestAnimationFrame(updateFrame);
+      if (hasStarted) return;
+      hasStarted = true;
+      animationFrameId = requestAnimationFrame(updateFrame);
     }
 
     window.addEventListener("mousedown", (e) => {
@@ -1268,7 +1267,7 @@ function SplashCursor({
     });
 
     return () => {
-      if(animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -1296,5 +1295,3 @@ function SplashCursor({
 }
 
 export { SplashCursor };
-
-    

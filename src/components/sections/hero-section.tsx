@@ -4,14 +4,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FileText } from "lucide-react";
-import { 
-  siGithub, 
+import {
+  siGithub,
   siLinkedin,
 } from 'simple-icons/icons';
 import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { TechArc } from "@/components/ui/tech-arc";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
@@ -22,6 +21,7 @@ import SplitText from "@/components/ui/split-text";
 import RotatingText from "@/components/ui/rotating-text";
 import { useIsMobile } from "@/hooks/use-mobile";
 import dynamic from 'next/dynamic';
+import OrbitingSkills from "@/components/ui/orbiting-skills";
 
 const SplashCursor = dynamic(() => import('@/components/ui/splash-cursor').then(mod => mod.SplashCursor), {
   ssr: false,
@@ -55,22 +55,22 @@ export function HeroSection() {
   const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 
   return (
-    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30", isVisible ? "section-animate visible" : "section-animate")}>
+    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
       {isMounted && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
-          <div className="text-center md:text-left order-2 md:order-1 md:self-end">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-24 items-center">
+          <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">
-                <img 
-                  src="/waving_hand_emoji_animation.png" 
-                  alt="Waving Hand" 
-                  width="48" 
-                  height="48" 
-                  className="mr-2 inline-block" 
+                <img
+                  src="/waving_hand_emoji_animation.png"
+                  alt="Waving Hand"
+                  width="48"
+                  height="48"
+                  className="mr-2 inline-block"
                   data-ai-hint="emoji hand"
                 />
-                 <SplitText text="Howdy, I'm" tag="span" />
+                <SplitText text="Howdy, I'm" tag="span" />
               </span>
               <div className="inline-flex items-center align-bottom ml-2 h-[62px]">
                 {isMounted ? (
@@ -87,8 +87,8 @@ export function HeroSection() {
               </div>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
-              A passionate developer turning complex challenges into real-world solutions with <RotatingText 
-                texts={["Flutter.", "the MERN Stack.", "Arduino.", "Machine Learning."]} 
+              A passionate developer turning complex challenges into real-world solutions with <RotatingText
+                texts={["Flutter.", "the MERN Stack.", "Arduino.", "Machine Learning."]}
                 rotationInterval={5000}
                 staggerFrom={"last"}
                 initial={{ y: "100%" }}
@@ -104,10 +104,10 @@ export function HeroSection() {
               <div className="flex flex-row gap-4 justify-center md:justify-start">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link 
-                      href={socialLinks.linkedin} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
+                    <Link
+                      href={socialLinks.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label="LinkedIn Profile"
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
@@ -122,10 +122,10 @@ export function HeroSection() {
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link 
-                      href={socialLinks.github} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
+                    <Link
+                      href={socialLinks.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label="GitHub Profile"
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
@@ -140,15 +140,15 @@ export function HeroSection() {
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link 
-                      href={resumeUrl || '#'} 
-                      target="_blank" 
+                    <Link
+                      href={resumeUrl || '#'}
+                      target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Download Resume"
                       className={cn(
                         "p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                       )}
-                       onClick={(e) => {
+                      onClick={(e) => {
                         if (!resumeUrl || resumeUrl === '#') {
                           e.preventDefault();
                         }
@@ -165,19 +165,8 @@ export function HeroSection() {
             </TooltipProvider>
           </div>
 
-          <div className="relative flex justify-center items-center order-1 md:order-2 md:self-end">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mt-[20px]">
-              <Image
-                src="/aditya_meditation.webp"
-                alt="Developer's Photo"
-                width={300}
-                height={300}
-                priority
-                className="relative object-contain z-10 w-full h-full select-none animate-float ml-[20px] mt-[15px]" 
-                data-ai-hint="developer portrait"
-              />
-              <TechArc />
-            </div>
+          <div className="relative flex justify-center items-center order-1 md:order-2 h-[450px] w-full">
+            <OrbitingSkills />
           </div>
         </div>
       </div>

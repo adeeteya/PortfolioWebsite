@@ -1,7 +1,5 @@
 # Aditya's Developer Portfolio
 
-![Portfolio Screenshot](https://raw.githubusercontent.com/adeeteya/Portfolio/main/assets/portfolio-screenshot.png)
-
 Welcome to the repository for my personal developer portfolio! This project is a modern, interactive, and fully responsive website designed to showcase my skills, projects, and professional journey as a software engineer.
 
 **Live Demo:** [**adeeteya.me**](https://adeeteya.me/)
@@ -35,8 +33,7 @@ This portfolio is built with a modern, production-ready tech stack:
   - [GSAP (GreenSock Animation Platform)](https://gsap.com/)
   - [Framer Motion](https://www.framer.com/motion/)
 - **Backend & Hosting**:
-  - [Firebase](https://firebase.google.com/) (Storage, Analytics)
-  - Deployed on [Vercel](https://vercel.com/)
+  - [Firebase](https://firebase.google.com/) (Storage, Analytics and Hosting)
 
 ---
 
@@ -47,7 +44,7 @@ To get a local copy up and running, follow these simple steps.
 ### Prerequisites
 
 - Node.js (v18.x or later recommended)
-- npm or yarn
+- npm or yarn or pnpm or bun
 
 ### Installation
 

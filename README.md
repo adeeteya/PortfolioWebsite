@@ -4,7 +4,6 @@ Welcome to the repository for my personal developer portfolio! This project is a
 
 **Live Demo:** [**adeeteya.me**](https://adeeteya.me/)
 
----
 
 ## ✨ Features
 
@@ -18,8 +17,6 @@ Welcome to the repository for my personal developer portfolio! This project is a
   - **Journey Timeline**: A chronological and filterable timeline detailing my professional experience, education, and volunteering activities.
 - **Performance Optimized**: Built with Next.js App Router for server-side rendering and optimized for fast load times, with lazy loading for offscreen images and components.
 - **Firebase Integration**: Utilizes Firebase Storage to host and serve my resume and other project assets, with Firebase Analytics for tracking page views.
-
----
 
 ## 🚀 Tech Stack
 
@@ -35,7 +32,6 @@ This portfolio is built with a modern, production-ready tech stack:
 - **Backend & Hosting**:
   - [Firebase](https://firebase.google.com/) (Storage, Analytics and Hosting)
 
----
 
 ## 🛠️ Getting Started
 
@@ -72,19 +68,16 @@ To get a local copy up and running, follow these simple steps.
 
     Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
----
 
 ## 🤝 Contributing
 
 This is a personal portfolio, but I'm always open to feedback and suggestions! If you have any ideas for improvement, feel free to open an issue.
 
----
 
 ## 📄 License
 
 This project is licensed under the MIT License. See the `LICENSE` file for details.
 
----
 
 ## 🙏 Acknowledgements
 

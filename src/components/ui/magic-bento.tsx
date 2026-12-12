@@ -430,8 +430,8 @@ const logos3 = [
   {
     id: "amazonaws",
     alt: "AWS",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg",
+    darkImage: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-plain.svg",
   },
   {
     id: "microsoftazure",
@@ -972,8 +972,8 @@ const MagicBento: React.FC<BentoProps> = ({
 
   const globeConfig: COBEOptions = {
     markers: [
-      { location: [37.7749, -122.4194], size: 0.1 }, // San Francisco
-      { location: [13.0827, 80.2707], size: 0.1 }, // Chennai
+      { location: [37.7749, -122.4194], size: 0.045 }, // San Francisco
+      { location: [13.0827, 80.2707], size: 0.045 }, // Chennai
     ],
     width: 800,
     height: 800,

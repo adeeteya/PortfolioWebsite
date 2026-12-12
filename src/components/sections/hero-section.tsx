@@ -1,13 +1,12 @@
 
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import {
   siGithub,
-  siLinkedin,
 } from 'simple-icons/icons';
+import { siLinkedin } from '@/lib/linkedin';
 import { socialLinks } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";

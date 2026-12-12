@@ -4,8 +4,6 @@ import { useRef, useEffect } from 'react';
 
 export function Noise({
   patternSize = 250,
-  patternScaleX = 1,
-  patternScaleY = 1,
   patternRefreshInterval = 2,
   patternAlpha = 15,
 }: {

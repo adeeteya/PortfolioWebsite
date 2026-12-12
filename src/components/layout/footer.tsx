@@ -6,12 +6,13 @@ import Image from "next/image";
 import { Mail, Phone, ExternalLink as GenericExternalLink } from "lucide-react";
 import { socialLinks, externalLinks, type ExternalLinkInfo } from "@/lib/data";
 import {
-  siGithub, siLinkedin, siLeetcode, siGoogleplay, siX, siMedium, siInstagram, siWhatsapp, siBluesky,
+  siGithub, siLeetcode, siGoogleplay, siX, siMedium, siInstagram, siWhatsapp, siBluesky,
   siMastodon, siFacebook, siSnapchat, siSpotify, siDiscord, siReddit, siYoutube, siProducthunt,
   siTelegram, siTiktok, siSubstack, siThreads, siDribbble, siBehance, siFigma, siTwitch,
   siClubhouse, siPinterest, siSoundcloud, siPatreon, siBuymeacoffee, siGoodreads, siTumblr,
   siGumroad, siSteam, siCalendly, siDeviantart, siMyanimelist, siWakatime, siDevdotto, siBento
 } from 'simple-icons/icons';
+import { siLinkedin } from '@/lib/linkedin';
 import GradientText from "@/components/ui/gradient-text";
 import CurvedLoop from "@/components/ui/curved-loop";
 import { useIsMobile } from "@/hooks/use-mobile";

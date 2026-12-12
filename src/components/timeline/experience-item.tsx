@@ -20,10 +20,20 @@ const monthYear = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
+const fullDate = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+
+function formatExperienceDate(date: Date) {
+  // Month-only entries use the first day of the month as a placeholder.
+  return (date.getUTCDate() === 1 ? monthYear : fullDate).format(date);
+}
+
 export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
 
-  const dateRange = `${monthYear.format(item.startDate)} - ${item.endDate ? monthYear.format(item.endDate) : 'Present'}`;
+  const dateRange = `${formatExperienceDate(item.startDate)} - ${item.endDate ? formatExperienceDate(item.endDate) : 'Present'}`;
   const preview = item.description?.split('\n\n', 1)[0];
 
   const cardContent = (

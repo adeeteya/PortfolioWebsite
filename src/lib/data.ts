@@ -71,7 +71,7 @@ const experienceEntries: ExperienceEvent[] = [
     company: "GoodLeap",
     title: "Senior Software Engineer",
     employmentType: "Full-time",
-    startDate: new Date(Date.UTC(2025, 11, 1)),
+    startDate: new Date(Date.UTC(2025, 11, 8)),
     endDate: null,
     location: "San Francisco Bay Area · Hybrid",
     skills: ["Artificial Intelligence (AI)", "Flutter", "TypeScript", "AWS", "WebSockets", "Contentful", "LaunchDarkly", "Pendo", "Datadog", "Shorebird", "GitHub Actions", "Fastlane"],
@@ -97,7 +97,7 @@ const experienceEntries: ExperienceEvent[] = [
     title: "Lead Software Engineer",
     employmentType: "Full-time",
     startDate: new Date(Date.UTC(2024, 6, 1)),
-    endDate: new Date(Date.UTC(2025, 11, 1)),
+    endDate: new Date(Date.UTC(2025, 11, 8)),
     location: "New York, United States",
     skills: ["Flutter", "Java", "PostgreSQL", "Firebase", "Figma", "CI/CD", "Google Cloud", "UI/UX", "Agile", "JIRA"],
     description: `Led engineering for Epic Plays, a cross-platform sports social networking platform connecting athletes, teams and communities through short-form video content, real-time communication and location-based discovery.

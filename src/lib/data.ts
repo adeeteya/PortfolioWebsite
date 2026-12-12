@@ -18,6 +18,7 @@ export interface Media {
 
 export interface ExperienceEvent extends TimelineEventBase {
   company: string;
+  employmentType: 'Full-time' | 'Contract' | 'Internship';
   title: string;
   skills?: string[];
   description?: string;
@@ -66,79 +67,132 @@ export function isVolunteeringEvent(event: TimelineEvent): event is Volunteering
 
 const experienceEntries: ExperienceEvent[] = [
   {
+    id: "exp4",
+    company: "GoodLeap",
+    title: "Senior Software Engineer",
+    employmentType: "Full-time",
+    startDate: new Date(Date.UTC(2025, 11, 8)),
+    endDate: null,
+    location: "San Francisco Bay Area · Hybrid",
+    skills: ["Artificial Intelligence (AI)", "Flutter", "TypeScript", "AWS", "WebSockets", "Contentful", "LaunchDarkly", "Pendo", "Datadog", "Shorebird", "GitHub Actions", "Fastlane"],
+    description: `Building and scaling GoodLeap’s direct-to-consumer Homeowner platform across iOS, Android and Web, with end-to-end ownership of fintech products, full-stack development, AI integrations and engineering infrastructure.
+
+🔹 Owned the development of a home improvement Projects platform generating $1M+ in revenue since launch, architecting the Flutter frontend and extending AWS-backed TypeScript microservices to automate Salesforce lead generation and project lifecycle management.
+
+🔹 Engineered the end-to-end Home Equity Line of Credit (HELOC) application experience, including primary and co-applicant journeys, complex application state management, prequalification, credit decisions, HMDA requirements, electronic consent and digital signatures.
+
+🔹 Integrated an in-house conversational AI platform using WebSockets, multi-agent routing, custom AG-UI components, response feedback APIs and conversation-level observability.
+
+🔹 Architected reusable, content-driven experiences using Contentful and implemented LaunchDarkly-powered feature management, targeted rollouts and A/B experimentation, enabling release-independent content updates and data-driven product development.
+
+🔹 Instrumented product analytics, conversion funnels and session replay using Pendo, alongside production monitoring and diagnostics with Datadog.
+
+🔹 Pioneered Shorebird over-the-air updates and automated mobile release and patch workflows using GitHub Actions and Fastlane, enabling rapid delivery of eligible hotfixes.
+
+🔹 Drove engineering modernization through Flutter SDK upgrades, Android Kotlin DSL migration, design system enhancements, reusable component architecture and cross-platform reliability improvements.`,
+  },
+  {
     id: "exp1",
     company: "Epic Plays",
-    title: "Software Engineer",
-    startDate: new Date(Date.UTC(2024, 7, 1)),
-    endDate: null,
+    title: "Lead Software Engineer",
+    employmentType: "Full-time",
+    startDate: new Date(Date.UTC(2024, 6, 1)),
+    endDate: new Date(Date.UTC(2025, 11, 8)),
     location: "New York, United States",
     skills: ["Flutter", "Java", "PostgreSQL", "Firebase", "Figma", "CI/CD", "Google Cloud", "UI/UX", "Agile", "JIRA"],
-    description: `As the Lead Flutter Developer at Epic Plays, I led the frontend engineering team in architecting and delivering a high-performance, cross-platform sports social media app. My role involved steering technical decisions, mentoring team members, and ensuring design fidelity, scalability, and product quality across the development lifecycle.
+    description: `Led engineering for Epic Plays, a cross-platform sports social networking platform connecting athletes, teams and communities through short-form video content, real-time communication and location-based discovery.
 
-🔧 Technical Leadership & Architecture
-🔹Led a team of Flutter developers; performed in-depth code reviews, managed merge conflicts, and enforced architecture principles.
-🔹Migrated the codebase to Flutter 3 and implemented Clean Architecture, improving maintainability and modularity.
-🔹Defined and enforced custom linting rules to drive code quality and cross-team consistency.
-🔹Designed and implemented reusable UI components, themes, and global styles across all app modules.
+🔹 Led a team of Flutter developers, driving software architecture, technical decision-making, developer mentorship, code reviews and engineering best practices.
 
-🧑‍💻 Core Feature Development
-🔹Multi-step onboarding and authentication using Firebase and custom Java Quarkus backend.
-🔹In-app purchases and subscriptions using Stripe, RevenueCat, Apple App Store, and Google Play integration.
-🔹Location-aware discover features using Google Maps API for personalized game and venue exploration.
-🔹User profile and content creation features, including video uploads, highlights, and sports-specific metadata.
+🔹 Modernized the codebase through migration to Flutter 3 and Clean Architecture, establishing modular feature development, reusable components, standardized design patterns and maintainable state management.
 
-📱 UI/UX & Micro-Interactions
-🔹Implemented rich animations, page transitions, and skeleton loaders to enhance visual feedback and usability.
-🔹Refined multiple high-visibility screens such as Home, Discover, Game Listings, and Chat to match Figma specs with pixel-perfect accuracy.
-🔹Setup app translations for multilingual support and environment-based flavoring (dev/staging/prod).
-🔹Integrated Firebase Crashlytics and Analytics to capture runtime issues and user behavior metrics.
+🔹 Engineered a short-form video feed using Flutter and Java Quarkus, optimizing feed algorithms, video processing and content delivery to achieve a 35% improvement in video processing performance.
 
-📊 Project Execution & Agile Development
-🔹Executed over 300 JIRA tasks including stories, design fixes, bugs, and feature requests.
-🔹Regularly refactored legacy code, updated APIs, and enhanced data caching and frontend state handling.
-    `,
+🔹 Developed real-time communication features, including video calling, multimedia messaging and rich chat interactions.
+
+🔹 Architected multi-step onboarding, authentication, user profiles and user-generated content workflows, integrating Firebase and custom backend services.
+
+🔹 Implemented monetization through Stripe, RevenueCat and native Apple App Store and Google Play subscriptions.
+
+🔹 Built location-based discovery experiences for sports teams, leagues, venues and pickup games using Google Maps APIs.
+
+🔹 Enhanced application quality through responsive UI development, custom animations, localization, environment-based configurations, Firebase Crashlytics and product analytics.
+
+🔹 Managed and executed 300+ Jira tasks spanning feature development, architecture improvements, performance optimization and application quality.`,
   },
   {
     id: "exp2",
     company: "Kurero",
     title: "Flutter Developer",
-    startDate: new Date(Date.UTC(2022, 8, 1)),
-    endDate: new Date(Date.UTC(2022, 10, 1)),
-    location: "London, United Kingdom",
-    skills: ["Flutter", "Firebase", "Figma", "Web3", "Bitcoin SV", "QA Testing"],
-    description: `🔹Developed multiple app screens and real-time communication features including video calls, chat, and typing indicators using Flutter and Figma, boosting user interaction.
+    employmentType: "Contract",
+    startDate: new Date(Date.UTC(2022, 7, 1)),
+    endDate: new Date(Date.UTC(2022, 9, 1)),
+    location: "Greater London, England, United Kingdom",
+    skills: ["Flutter", "Web3", "Firebase", "Figma", "Bitcoin SV", "QA Testing"],
+    description: `Contributed to the development of a cross-platform communication and Web3 application, focusing on real-time interactions, blockchain integrations and mobile application reliability.
 
-🔹Integrated Bitcoin SV transactions and third-party Web3 APIs to enable seamless cryptocurrency operations.
+🔹 Developed real-time communication features, including video calling, messaging and typing indicators using Flutter and Firebase.
 
-🔹Conducted rigorous QA testing and resolved 50+ bugs, ensuring a stable and high-quality application experience.
+🔹 Integrated Bitcoin SV transactions and third-party Web3 APIs to support cryptocurrency functionality.
 
-🔹Collaborated in UI/UX implementation and contributed to cross-functional teamwork for rapid prototyping and feature delivery.
-    `,
+🔹 Resolved 50+ application defects through systematic testing, debugging and code improvements.
+
+🔹 Collaborated with cross-functional teams to translate Figma designs into functional mobile experiences and accelerate feature delivery.`,
   },
   {
     id: "exp3",
     company: "Axai",
-    title: "Software Developer Intern",
-    startDate: new Date(Date.UTC(2022, 6, 1)),
-    endDate: new Date(Date.UTC(2022, 8, 1)),
-    location: "Bengaluru, India",
+    title: "Software Developer",
+    employmentType: "Internship",
+    startDate: new Date(Date.UTC(2022, 5, 1)),
+    endDate: new Date(Date.UTC(2022, 7, 1)),
+    location: "Bengaluru, Karnataka, India",
     skills: ["Flutter", "Firebase", "UI/UX", "GitHub", "UPI Integration", "Figma"],
-    description: `🔹Contributed extensively to Gullak, a Flutter-based personal finance app, by developing and refining key product features across transaction management, home UI, and user authentication.
+    description: `Contributed to Gullak, a Flutter-based personal finance application, developing features across digital payments, transaction management, authentication and mobile architecture.
 
-🔹Implemented UPI payment functionality using upi_india and created custom transaction filtering, detail views, and money transfer features, improving financial flow usability.
+🔹 Implemented UPI payment integration, money transfers, transaction filtering and financial activity views.
 
-🔹Redesigned and optimized the home screen based on Figma prototypes, introducing interactive Gullak cards, animated charts using fl_charts, and shimmer loading effects.
+🔹 Developed interactive financial dashboards, animated charts and reusable UI components based on Figma designs.
 
-🔹Built reusable components like snackbars, dialogs, and error screens with lottie, enhancing consistency and user experience across the app.
+🔹 Migrated the application to Flutter 3, modernized dependencies and refactored legacy code to improve maintainability and code quality.
 
-🔹Refactored large sections of legacy code, adopting cleaner architectural practices: reduced widget nesting, applied key modifiers, improved async handling, and enforced Flutter linting rules.
+🔹 Enhanced Firebase-based authentication, OTP verification, onboarding and application state management.
 
-🔹Migrated the app to Flutter 3, updated all dependencies, and resolved critical UI and model bugs stemming from Firebase integration and font rendering issues.
+🔹 Developed modular application screens and resolved critical UI and Firebase integration issues.`,
+  },
+  {
+    id: "exp5",
+    company: "DHOBI G",
+    title: "Business Development Intern",
+    employmentType: "Internship",
+    startDate: new Date(Date.UTC(2021, 2, 1)),
+    endDate: new Date(Date.UTC(2021, 3, 1)),
+    location: "Chennai, Tamil Nadu, India · On-site",
+    description: `🔹 Contributed to expanding the company’s customer base by collecting and analyzing data on prospective users.
 
-🔹Enhanced onboarding and OTP-based authentication flow with better state management, navigation fixes, and timer-based resend features.
+🔹 Gained hands-on experience in sales funnels, lead generation, and outreach strategies within the laundry services sector.
 
-🔹Led the implementation of new screens for Terms, FAQs, Privacy Policy, and Notifications, along with modular UI elements like a custom Read More widget.
-    `,
+🔹 Collaborated with the core team to design and test marketing campaigns tailored for the Chennai urban market.
+
+🔹 Developed key soft skills including communication, time management, and team coordination.
+
+🔹 Successfully met all project deadlines while consistently exceeding performance expectations.`,
+  },
+  {
+    id: "exp6",
+    company: "MyCaptain",
+    title: "Sales And Marketing Intern",
+    employmentType: "Internship",
+    startDate: new Date(Date.UTC(2020, 1, 1)),
+    endDate: new Date(Date.UTC(2020, 4, 1)),
+    location: "Chennai, Tamil Nadu, India · On-site",
+    description: `🔹 Acted as Campus Ambassador, promoting MyCaptain courses and representing the brand within the student community.
+
+🔹 Achieved and surpassed referral targets by effectively converting leads into paid users through persuasive communication and strategic outreach.
+
+🔹 Gained practical experience in sales, marketing, and community building within a fast-paced edtech environment.
+
+🔹 Developed interpersonal and promotional skills by engaging with students, hosting discussions, and running targeted campaigns.`,
   },
 ];
 

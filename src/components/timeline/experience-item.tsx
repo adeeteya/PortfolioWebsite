@@ -8,54 +8,33 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Briefcase, MapPin } from "lucide-react";
-import { useState, useEffect } from 'react';
-import { format } from 'date-fns';
-import { enUS } from 'date-fns/locale';
 
 interface ExperienceItemProps {
   item: ExperienceEvent;
   isLeft: boolean;
 }
 
-const MAX_DESCRIPTION_LENGTH = 500;
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
-const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
-  const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
+const fullDate = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
 
-  if (isNaN(startDate.valueOf())) {
-    return 'Date loading...';
-  }
-  const startFormatted = format(startDate, 'MMM yyyy', { locale: enUS });
-
-  if (endDateInput) {
-    const endDate = typeof endDateInput === 'string' ? new Date(endDateInput) : endDateInput;
-    if (endDate instanceof Date && !isNaN(endDate.valueOf())) {
-      const endFormatted = format(endDate, 'MMM yyyy', { locale: enUS });
-      return `${startFormatted} - ${endFormatted}`;
-    }
-  }
-  return `${startFormatted} - Present`;
-};
+function formatExperienceDate(date: Date) {
+  // Month-only entries use the first day of the month as a placeholder.
+  return (date.getUTCDate() === 1 ? monthYear : fullDate).format(date);
+}
 
 export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
 
-  const [clientFormattedDate, setClientFormattedDate] = useState<string>('');
-
-  useEffect(() => {
-    setClientFormattedDate(
-      formatDateRangeForClient(item.startDate as unknown as string, item.endDate as unknown as (string | null | undefined))
-    );
-  }, [item.startDate, item.endDate]);
-
-  const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
-  const displayDescriptionOnCard = item.description
-    ? isDescriptionLong
-      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}...`
-      : item.description
-    : undefined;
-
-  const datePlaceholder = <span className="opacity-0">Placeholder</span>;
+  const dateRange = `${formatExperienceDate(item.startDate)} - ${item.endDate ? formatExperienceDate(item.endDate) : 'Present'}`;
+  const preview = item.description?.split('\n\n', 1)[0];
 
   const cardContent = (
     <>
@@ -65,7 +44,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
       <CardContent className="p-0">
         <h3 className="font-semibold text-md mb-1">{item.title}</h3>
         <p className="text-sm text-muted-foreground mb-1">
-          {clientFormattedDate || datePlaceholder}
+          {dateRange} · {item.employmentType}
         </p>
         {item.location && (
           <div className="flex items-center text-xs text-muted-foreground mb-2">
@@ -80,7 +59,10 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
             ))}
           </div>
         )}
-        {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
+        {preview && <CardDescription className="text-sm">{preview}</CardDescription>}
+        {preview !== item.description && (
+          <span className="mt-2 block text-sm font-medium text-primary dark:text-accent">View details</span>
+        )}
       </CardContent>
     </>
   );
@@ -164,7 +146,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
           <div className="text-left">
             <p className="text-lg font-semibold text-foreground">{item.title}</p>
             <p className="text-sm text-muted-foreground">
-              {clientFormattedDate || 'Loading date...'}
+              {dateRange} · {item.employmentType}
             </p>
             {item.location && (
               <div className="flex items-center text-xs text-muted-foreground mt-1">

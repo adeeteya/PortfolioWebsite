@@ -123,7 +123,7 @@ export function Navbar() {
         overwrite: 'auto',
       });
     }
-  }, [isEffectivelyExpanded, isMobile], { scope: navRef });
+  }, { dependencies: [isEffectivelyExpanded, isMobile], scope: navRef });
 
   return (
     <div

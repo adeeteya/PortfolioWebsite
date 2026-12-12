@@ -9,7 +9,7 @@ interface UseScrollAnimationOptions {
 
 export function useScrollAnimation<T extends HTMLElement>(
   options?: UseScrollAnimationOptions
-): [React.RefObject<T>, boolean] {
+): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [isVisible, setIsVisible] = useState(false);
 

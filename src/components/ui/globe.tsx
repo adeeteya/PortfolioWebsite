@@ -8,13 +8,11 @@ import { cn } from "@/lib/utils"
 export function Globe({
   className,
   config,
-  theme,
 }: {
   className?: string
   config: COBEOptions,
   theme?: string
 }) {
-  let phi = 0
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointerInteracting = useRef<number | null>(null)
   const pointerInteractionMovement = useRef(0)
@@ -47,16 +45,6 @@ export function Globe({
     }
   }
 
-  const onRender = useCallback(
-    (state: Record<string, any>) => {
-      if (!pointerInteracting.current) phi += 0.005
-      state.phi = phi + r.get()
-      state.width = size * 2
-      state.height = size * 2
-    },
-    [r, size],
-  )
-
   const onResize = useCallback(() => {
     if (canvasRef.current) {
       const newSize = canvasRef.current.offsetWidth;
@@ -71,27 +59,33 @@ export function Globe({
     onResize();
     window.addEventListener("resize", onResize)
 
-    let globe: ReturnType<typeof createGlobe> | undefined;
-    if (canvasRef.current) {
-      canvasRef.current.classList.add("cursor-grab");
-      globe = createGlobe(canvasRef.current, {
-        ...config,
-        width: size * 2,
-        height: size * 2,
-        onRender,
-      })
-      setTimeout(() => {
-        if (canvasRef.current) {
-          canvasRef.current.style.opacity = "1"
-        }
-      })
+    const canvas = canvasRef.current
+    if (!canvas || !size) {
+      return () => window.removeEventListener("resize", onResize)
     }
 
-    return () => {
-      if (globe) globe.destroy();
-      window.removeEventListener("resize", onResize);
+    canvas.classList.add("cursor-grab")
+    const globe = createGlobe(canvas, {
+      ...config,
+      width: size * config.devicePixelRatio,
+      height: size * config.devicePixelRatio,
+    })
+    let phi = config.phi
+    let frame: number
+    const render = () => {
+      if (pointerInteracting.current === null) phi += 0.005
+      globe.update({ phi: phi + r.get() })
+      frame = requestAnimationFrame(render)
     }
-  }, [size, config, onRender, onResize])
+    render()
+    canvas.style.opacity = "1"
+
+    return () => {
+      cancelAnimationFrame(frame)
+      globe.destroy()
+      window.removeEventListener("resize", onResize)
+    }
+  }, [size, config, r, onResize])
 
   return (
     <div

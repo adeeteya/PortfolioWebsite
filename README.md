@@ -39,7 +39,7 @@ To get a local copy up and running, follow these simple steps.
 
 ### Prerequisites
 
-- Node.js (v18.x or later recommended)
+- Node.js (22.13+ or newer LTS)
 - npm or yarn or pnpm or bun
 
 ### Installation
@@ -47,7 +47,7 @@ To get a local copy up and running, follow these simple steps.
 1.  **Clone the repository:**
     ```sh
     git clone https://github.com/adeeteya/PortfolioWebsite.git
-    cd Portfolio
+    cd PortfolioWebsite
     ```
 
 2.  **Install dependencies:**
@@ -66,7 +66,7 @@ To get a local copy up and running, follow these simple steps.
     npm run dev
     ```
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Open [http://localhost:9002](http://localhost:9002) with your browser to see the result.
 
 
 ## 🤝 Contributing

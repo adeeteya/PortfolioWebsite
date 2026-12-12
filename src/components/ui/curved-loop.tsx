@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const CurvedLoop = ({
   marqueeText = "",
   speed = 1,
-  className,
+  className = "",
   curveAmount = 50,
   direction = "left",
   interactive = true,

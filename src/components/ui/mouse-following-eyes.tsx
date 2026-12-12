@@ -43,8 +43,8 @@ export const MouseFollowingEyes: React.FC = () => {
 interface EyeProps {
   mouseX: number;
   mouseY: number;
-  selfRef: React.RefObject<HTMLDivElement>;
-  otherRef: React.RefObject<HTMLDivElement>;
+  selfRef: React.RefObject<HTMLDivElement | null>;
+  otherRef: React.RefObject<HTMLDivElement | null>;
 }
 
 const Eye: React.FC<EyeProps> = ({ mouseX, mouseY, selfRef, otherRef }) => {
@@ -73,7 +73,7 @@ const Eye: React.FC<EyeProps> = ({ mouseX, mouseY, selfRef, otherRef }) => {
   useEffect(() => {
     if (!pupilRef.current || center.x === 0) return;
 
-    const isInside = (ref: React.RefObject<HTMLDivElement>) => {
+    const isInside = (ref: React.RefObject<HTMLDivElement | null>) => {
       const rect = ref.current?.getBoundingClientRect();
       if (!rect) return false;
       return (

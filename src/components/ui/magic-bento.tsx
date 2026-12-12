@@ -1,31 +1,17 @@
 
 "use client";
 
-import React, { useRef, useEffect, useCallback, useState, JSX } from 'react';
+import React, { useRef, useEffect, useCallback, useState } from 'react';
 import { gsap } from 'gsap';
-import {
-  siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
-} from 'simple-icons/icons';
 import { Globe as CobeGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
 import { awards } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { COBEOptions } from 'cobe';
-import { motion, PanInfo, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
 import { LogoLoop } from './logo-loop';
 
-
-const simpleIconMap: Record<string, { title: string; path: string; hex?: string }> = {
-  flutter: siFlutter,
-  react: siReact,
-  spring: siSpring,
-  python: siPython,
-  cplusplus: siCplusplus,
-  github: siGithub,
-  firebase: siFirebase,
-  nodedotjs: siNodedotjs,
-};
 
 export interface BentoCardProps {
   id: string;
@@ -88,7 +74,7 @@ const LocationDescription = () => {
 const DRAG_BUFFER = 0;
 const VELOCITY_THRESHOLD = 500;
 const GAP = 16;
-const SPRING_OPTIONS = { type: 'spring', stiffness: 300, damping: 30 };
+const SPRING_OPTIONS = { type: 'spring' as const, stiffness: 300, damping: 30 };
 
 const AwardsDescription = () => {
   const baseWidth = 240;
@@ -991,7 +977,6 @@ const MagicBento: React.FC<BentoProps> = ({
     ],
     width: 800,
     height: 800,
-    onRender: () => { },
     devicePixelRatio: 2,
     phi: 0,
     theta: 0.3,
@@ -1127,7 +1112,7 @@ const MagicBento: React.FC<BentoProps> = ({
       )}
 
       <div className="card-grid" ref={gridRef}>
-        {cardData.map((card, index) => {
+        {cardData.map((card) => {
           const cardBgClass = 'bg-card';
 
           const cardProps = {

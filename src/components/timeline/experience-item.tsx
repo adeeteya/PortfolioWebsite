@@ -1,11 +1,13 @@
 "use client";
 
 import type { ExperienceEvent } from "@/lib/data";
-import { CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { JourneyPreview } from "./journey-preview";
+import { useJourneyDialog } from "./use-journey-dialog";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Briefcase, MapPin } from "lucide-react";
 
@@ -32,9 +34,9 @@ function formatExperienceDate(date: Date) {
 
 export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
+  const { dialogProps, contentProps } = useJourneyDialog(itemRef);
 
   const dateRange = `${formatExperienceDate(item.startDate)} - ${item.endDate ? formatExperienceDate(item.endDate) : 'Present'}`;
-  const preview = item.description?.split('\n\n', 1)[0];
 
   const cardContent = (
     <>
@@ -59,16 +61,13 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
             ))}
           </div>
         )}
-        {preview && <CardDescription className="text-sm">{preview}</CardDescription>}
-        {preview !== item.description && (
-          <span className="mt-2 block text-sm font-medium text-primary dark:text-accent">View details</span>
-        )}
+        <JourneyPreview description={item.description} />
       </CardContent>
     </>
   );
 
   return (
-    <Dialog>
+    <Dialog {...dialogProps}>
       <div
         ref={itemRef}
         className={cn(
@@ -140,7 +139,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ item, isLeft }) 
         </div>
       </div>
 
-      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
+      <DialogContent {...contentProps}>
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.company}</DialogTitle>
           <div className="text-left">

@@ -3,6 +3,36 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@media (prefers-reduced-motion: no-preference) {
+  #journey button[aria-haspopup="dialog"][data-state="open"] {
+    opacity: 0;
+    transition: none;
+  }
+}
+
+#journey [data-morphing] button[aria-haspopup="dialog"][data-state="closed"],
+.journey-dialog {
+  transition: none;
+  view-transition-name: journey-card;
+}
+
+::view-transition-group(journey-card) {
+  animation-duration: 440ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.26, 1);
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+/* Reveal more of the content as the frame grows without stretching the text. */
+::view-transition-old(journey-card),
+::view-transition-new(journey-card) {
+  animation-duration: 170ms;
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+}
+
 @theme {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));

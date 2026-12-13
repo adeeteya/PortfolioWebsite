@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pause } from "lucide-react";
 import { projects as initialProjects, type Project } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
@@ -11,10 +11,110 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { storage } from "@/lib/firebase";
 import { ref as storageRef, getDownloadURL } from "firebase/storage";
 
+const captionsKey = "projectDemoCaptions";
+
+type ProjectDemoProps = {
+  title: string;
+  src: string;
+  fileName: string;
+  captions: boolean;
+  toggleCaptions: () => void;
+};
+
+function ProjectDemo({ title, src, fileName, captions, toggleCaptions }: ProjectDemoProps) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [playback, setPlayback] = useState<"loading" | "playing" | "paused">("loading");
+
+  useEffect(() => {
+    const track = videoRef.current?.textTracks[0];
+    if (track) track.mode = captions ? "showing" : "disabled";
+  }, [captions]);
+
+  return (
+    <div
+      className="relative flex h-full max-w-full items-center justify-center"
+      onKeyDown={(event) => {
+        if (event.key.toLowerCase() !== "c" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+        toggleCaptions();
+      }}
+    >
+      <video
+        ref={videoRef}
+        aria-label={`${title} demo`}
+        src={src}
+        className="max-w-full max-h-full object-contain"
+        autoPlay
+        muted
+        loop
+        playsInline
+        onPlay={() => setPlayback("playing")}
+        onPause={() => setPlayback("paused")}
+      >
+        <track kind="captions" src={`/captions/${fileName.replace(/\.mp4$/i, ".vtt")}`} srcLang="en" label="English" />
+      </video>
+      <button
+        type="button"
+        className="absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-2 focus-visible:-outline-offset-2"
+        aria-label={`${playback === "playing" ? "Pause" : "Play"} ${title} demo`}
+        aria-keyshortcuts="c"
+        title="Click to play or pause. Press C for captions."
+        onClick={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          if (video.paused) void video.play();
+          else video.pause();
+        }}
+      >
+        {playback === "paused" && (
+          <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-black/65 text-white shadow-lg backdrop-blur-sm md:size-16">
+            <Pause className="size-6 md:size-8" fill="currentColor" />
+          </span>
+        )}
+      </button>
+      {playback === "paused" && (
+        <button
+          type="button"
+          aria-label="Closed captions"
+          aria-pressed={captions}
+          aria-keyshortcuts="c"
+          onClick={toggleCaptions}
+          className="group absolute top-[calc(50%+1.5rem)] grid size-11 cursor-pointer place-items-center rounded-xl text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:top-[calc(50%+2rem)]"
+        >
+          <span className="grid h-7 w-8 place-items-center rounded-lg bg-black/75 shadow-lg backdrop-blur-sm group-hover:bg-black/90">
+            <svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none">
+              <rect x="0.75" y="0.75" width="16.5" height="12.5" rx="2" stroke="white" strokeWidth="1.5" fill={captions ? "white" : "none"} />
+              <path d="M7.5 4.8a2.5 2.5 0 1 0 0 4.4m6-4.4a2.5 2.5 0 1 0 0 4.4" stroke={captions ? "black" : "white"} strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
-  const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
+  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const [captions, setCaptions] = useState(false);
+  const selectedProject = projects.find(project => project.id === selectedId) ?? projects[0];
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
+
+  useEffect(() => {
+    try {
+      setCaptions(localStorage.getItem(captionsKey) === "true");
+    } catch {
+      // Storage may be blocked by browser privacy settings.
+    }
+  }, []);
+
+  function toggleCaptions() {
+    setCaptions(!captions);
+    try {
+      localStorage.setItem(captionsKey, String(!captions));
+    } catch {
+      // Keep the preference in memory for this visit.
+    }
+  }
 
   useEffect(() => {
     const fetchMediaUrls = async () => {
@@ -48,20 +148,10 @@ export function ProjectsSection() {
       );
 
       setProjects(updatedProjects);
-      const initialSelectedProject = updatedProjects.find(p => p.id === initialProjects[0].id);
-      if (initialSelectedProject) {
-        setSelectedProject(initialSelectedProject);
-      }
     };
 
     fetchMediaUrls();
   }, []);
-
-
-  const handleProjectSelect = (project: Project) => {
-    const projectWithLatestUrl = projects.find(p => p.id === project.id);
-    setSelectedProject(projectWithLatestUrl || project);
-  };
 
   return (
     <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
@@ -81,15 +171,14 @@ export function ProjectsSection() {
                   className="w-full h-full border-0"
                   title={selectedProject.title}
                 />
-              ) : selectedProject && selectedProject.videoUrl ? (
-                <video
+              ) : selectedProject.videoUrl && selectedProject.videoFileName ? (
+                <ProjectDemo
+                  key={selectedProject.id}
+                  title={selectedProject.title}
                   src={selectedProject.videoUrl}
-                  className="max-w-full max-h-full object-contain"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  key={selectedProject.id} // Re-renders the video element when the project changes
+                  fileName={selectedProject.videoFileName}
+                  captions={captions}
+                  toggleCaptions={toggleCaptions}
                 />
               ) : (
                 <div className="w-full h-full bg-muted/30 flex items-center justify-center">
@@ -105,7 +194,7 @@ export function ProjectsSection() {
               {projects.map((project) => (
                 <div
                   key={project.id}
-                  onMouseEnter={() => handleProjectSelect(project)}
+                  onMouseEnter={() => setSelectedId(project.id)}
                   className={cn(
                     "transition-all duration-300 ease-in-out",
                     selectedProject.id !== project.id && "filter blur-[1.5px] opacity-40 hover:opacity-100 hover:filter-none"
@@ -116,8 +205,7 @@ export function ProjectsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn("block group", selectedProject.id !== project.id && "pointer-events-none")}
-                    aria-disabled={selectedProject.id !== project.id}
-                    tabIndex={selectedProject.id !== project.id ? -1 : 0}
+                    onFocus={() => setSelectedId(project.id)}
                     aria-label={`View details for ${project.title}`}
                   >
                     <div

@@ -63,7 +63,7 @@ export function HeroSection() {
               <span className="flex items-center justify-center md:justify-start">
                 <img
                   src="/waving_hand_emoji_animation.png"
-                  alt="Waving Hand"
+                  alt=""
                   width="48"
                   height="48"
                   className="mr-2 inline-block"
@@ -71,7 +71,8 @@ export function HeroSection() {
                 />
                 <SplitText text="Howdy, I'm" tag="span" />
               </span>
-              <div className="inline-flex items-center align-bottom ml-2 h-[62px]">
+              <span className="sr-only"> Aditya</span>
+              <span aria-hidden="true" className="inline-flex items-center align-bottom ml-2 h-[62px]">
                 {isMounted ? (
                   <DrawLineText
                     text="Aditya"
@@ -83,7 +84,7 @@ export function HeroSection() {
                 ) : (
                   <span className="text-primary dark:text-accent">Aditya</span>
                 )}
-              </div>
+              </span>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate developer turning complex challenges into real-world solutions with <RotatingText
@@ -110,7 +111,7 @@ export function HeroSection() {
                       aria-label="LinkedIn Profile"
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
-                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
                         <path d={siLinkedin.path} />
                       </svg>
                     </Link>
@@ -128,7 +129,7 @@ export function HeroSection() {
                       aria-label="GitHub Profile"
                       className="p-2 rounded-full text-foreground/70 hover:text-primary dark:hover:text-accent active:text-primary dark:active:text-accent transition-colors"
                     >
-                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor">
                         <path d={siGithub.path} />
                       </svg>
                     </Link>

@@ -1,10 +1,12 @@
 "use client";
 
 import type { OrganizationEvent } from "@/lib/data";
-import { CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
+import { JourneyPreview } from "./journey-preview";
+import { useJourneyDialog } from "./use-journey-dialog";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Users, MapPin } from "lucide-react";
 import { useState, useEffect } from 'react';
@@ -15,8 +17,6 @@ interface OrganizationItemProps {
   item: OrganizationEvent;
   isLeft: boolean;
 }
-
-const MAX_DESCRIPTION_LENGTH = 150;
 
 const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: Date | string | null): string => {
   const startDate = typeof startDateInput === 'string' ? new Date(startDateInput) : startDateInput;
@@ -38,6 +38,7 @@ const formatDateRangeForClient = (startDateInput: Date | string, endDateInput?: 
 
 export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft }) => {
   const [itemRef, isItemVisible] = useScrollAnimation<HTMLDivElement>({ threshold: 0.3, triggerOnce: true });
+  const { dialogProps, contentProps } = useJourneyDialog(itemRef);
 
   const [clientFormattedDate, setClientFormattedDate] = useState<string>('');
 
@@ -46,13 +47,6 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
       formatDateRangeForClient(item.startDate as unknown as string, item.endDate as unknown as (string | null | undefined))
     );
   }, [item.startDate, item.endDate]);
-
-  const isDescriptionLong = item.description && item.description.length > MAX_DESCRIPTION_LENGTH;
-  const displayDescriptionOnCard = item.description
-    ? isDescriptionLong
-      ? `${item.description.substring(0, MAX_DESCRIPTION_LENGTH)}...`
-      : item.description
-    : undefined;
 
   const datePlaceholder = <span className="opacity-0">Placeholder</span>;
 
@@ -72,13 +66,13 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
             {item.location}
           </div>
         )}
-        {displayDescriptionOnCard && <CardDescription className="text-sm whitespace-pre-wrap">{displayDescriptionOnCard}</CardDescription>}
+        <JourneyPreview description={item.description} />
       </CardContent>
     </>
   );
 
   return (
-    <Dialog>
+    <Dialog {...dialogProps}>
       <div
         ref={itemRef}
         className={cn(
@@ -149,7 +143,7 @@ export const OrganizationItem: React.FC<OrganizationItemProps> = ({ item, isLeft
           </DialogTrigger>
         </div>
       </div>
-      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0">
+      <DialogContent {...contentProps}>
         <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b">
           <DialogTitle className="font-headline text-2xl text-primary dark:text-accent">{item.name}</DialogTitle>
           <div className="text-left mt-1">

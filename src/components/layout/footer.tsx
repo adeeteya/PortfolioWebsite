@@ -91,7 +91,6 @@ export function Footer() {
               <Link
                 href={socialLinks.email}
                 className="flex items-center text-lg text-foreground/80 hover:text-primary transition-colors group"
-                aria-label="Email Aditya"
               >
                 <Mail className="mr-2 h-5 w-5 flex-shrink-0 text-foreground/60 group-hover:text-primary transition-colors" />
                 <span>adeeteya@gmail.com</span>
@@ -101,7 +100,6 @@ export function Footer() {
               <Link
                 href={socialLinks.phone}
                 className="flex items-center text-lg text-foreground/80 hover:text-primary transition-colors group"
-                aria-label="Call Aditya"
               >
                 <Phone className="mr-2 h-5 w-5 flex-shrink-0 text-foreground/60 group-hover:text-primary transition-colors" />
                 <span>+1 (260) 387-2299</span>
@@ -145,7 +143,7 @@ export function Footer() {
       <div className="w-full mb-16 md:mb-24 lg:mb-32">
         <CurvedLoop
           marqueeText={loopText}
-          className="text-foreground/50"
+          className="text-muted-foreground dark:text-foreground/50"
           curveAmount={300}
           speed={0.5}
         />

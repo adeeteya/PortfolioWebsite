@@ -40,7 +40,7 @@ const SplitText: React.FC<SplitTextProps> = ({
   textAlign = 'center',
   onLetterAnimationComplete
 }) => {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const animationCompletedRef = useRef(false);
   const [fontsLoaded, setFontsLoaded] = useState<boolean>(false);
 
@@ -78,6 +78,8 @@ const SplitText: React.FC<SplitTextProps> = ({
         if (!targets.length) targets = self.chars || self.words || self.lines;
       };
       const splitInstance = new GSAPSplitText(el, {
+        aria: 'none',
+        tag: 'span',
         type: splitType,
         smartWrap: true,
         autoSplit: splitType === 'lines',
@@ -151,8 +153,9 @@ const SplitText: React.FC<SplitTextProps> = ({
     const Tag = tag;
 
     return (
-      <Tag ref={ref} style={style} className={classes}>
-        {text}
+      <Tag style={style} className={classes}>
+        <span className="sr-only">{text}</span>
+        <span ref={ref} aria-hidden="true" className="inline-block">{text}</span>
       </Tag>
     );
   };

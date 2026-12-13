@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:adeeteya.me:projects",
+      "displayName": "Aditya Ramesh's software projects",
+      "type": "application/json",
+      "url": "https://adeeteya.me/projects.json",
+      "representativeQueries": [
+        "Which Flutter apps has Aditya Ramesh built?",
+        "What technologies did Aditya use to build ClassiPod?",
+        "Where can I find the source code for Aditya Ramesh's projects?"
+      ]
+    },
+    {
+      "identifier": "urn:air:adeeteya.me:journey",
+      "displayName": "Aditya Ramesh's professional and academic journey",
+      "type": "application/json",
+      "url": "https://adeeteya.me/journey.json",
+      "representativeQueries": [
+        "Where has Aditya Ramesh worked and what did he build?",
+        "What degrees has Aditya Ramesh earned?",
+        "Which organizations has Aditya Ramesh been involved with?",
+        "What volunteer work has Aditya Ramesh done?"
+      ]
+    }
+  ]
+}

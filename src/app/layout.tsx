@@ -18,9 +18,9 @@ const fontSpaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Aditya's Portfolio",
-  description: "A modern developer portfolio website built with Next.js, Tailwind CSS, and ShadCN UI.",
-  keywords: ['developer', 'portfolio', 'nextjs', 'tailwindcss', 'react', 'software engineer'],
+  title: 'Aditya Ramesh | Senior Software Engineer',
+  description: 'Explore Aditya Ramesh’s Flutter apps, open-source projects, and experience building mobile products and backend services with TypeScript and AWS.',
+  alternates: { canonical: 'https://adeeteya.me/' },
   icons: {
     icon: '/aditya_logo.webp',
   },

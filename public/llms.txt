@@ -1,0 +1,16 @@
+# Aditya Ramesh
+
+> Aditya Ramesh is a senior software engineer who builds Flutter apps and backend services with TypeScript and AWS.
+
+## Portfolio
+
+- [About Aditya](https://adeeteya.me/#about): Background and technical skills.
+- [Projects](https://adeeteya.me/#projects): Software projects, including ClassiPod, a local music player built with Flutter.
+- [Journey](https://adeeteya.me/#journey): Work experience, education, organizational roles, and volunteering.
+- [Journey catalog](https://adeeteya.me/journey.json): Timeline entries in JSON, newest first. A null end date means the role is ongoing.
+- [Project catalog](https://adeeteya.me/projects.json): Project descriptions, technologies, years, and links in JSON.
+
+## Profiles
+
+- [GitHub](https://github.com/adeeteya): Source code and open-source contributions.
+- [LinkedIn](https://www.linkedin.com/in/adeeteya): Professional profile.

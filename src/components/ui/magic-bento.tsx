@@ -3,12 +3,11 @@
 
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import { gsap } from 'gsap';
-import { Globe as CobeGlobe } from "@/components/ui/globe";
+import { Globe as LocationGlobe } from "@/components/ui/globe";
 import { Globe, GraduationCap, Trophy, Code } from 'lucide-react';
 import { awards } from "@/lib/data";
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
-import { COBEOptions } from 'cobe';
 import { motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
 import { LogoLoop } from './logo-loop';
 
@@ -534,8 +533,7 @@ const calculateSpotlightValues = (radius: number) => ({
   fadeDistance: radius * 0.75
 });
 
-const updateCardGlowProperties = (card: HTMLElement, mouseX: number, mouseY: number, glow: number, radius: number) => {
-  const rect = card.getBoundingClientRect();
+const updateCardGlowProperties = (card: HTMLElement, rect: DOMRect, mouseX: number, mouseY: number, glow: number, radius: number) => {
   const relativeX = ((mouseX - rect.left) / rect.width) * 100;
   const relativeY = ((mouseY - rect.top) / rect.height) * 100;
 
@@ -590,6 +588,7 @@ const ParticleCard: React.FC<{
       magnetismAnimationRef.current?.kill();
 
       particlesRef.current.forEach(particle => {
+        gsap.killTweensOf(particle);
         gsap.to(particle, {
           scale: 0,
           opacity: 0,
@@ -700,6 +699,7 @@ const ParticleCard: React.FC<{
           const rotateY = ((x - centerX) / centerX) * 10;
 
           gsap.to(element, {
+            overwrite: "auto",
             rotateX,
             rotateY,
             duration: 0.1,
@@ -713,6 +713,7 @@ const ParticleCard: React.FC<{
           const magnetY = (y - centerY) * 0.05;
 
           magnetismAnimationRef.current = gsap.to(element, {
+            overwrite: "auto",
             x: magnetX,
             y: magnetY,
             duration: 0.3,
@@ -778,6 +779,7 @@ const ParticleCard: React.FC<{
         element.removeEventListener('mousemove', handleMouseMove);
         element.removeEventListener('click', handleClick);
         clearAllParticles();
+        gsap.killTweensOf(element);
       };
     }, [animateParticles, clearAllParticles, disableAnimations, enableTilt, enableMagnetism, clickEffect, glowColor]);
 
@@ -815,6 +817,8 @@ const GlobalSpotlight: React.FC<{
       spotlight.className = 'global-spotlight';
       spotlight.style.cssText = `
       position: fixed;
+      top: 0;
+      left: 0;
       width: 800px;
       height: 800px;
       border-radius: 50%;
@@ -838,13 +842,13 @@ const GlobalSpotlight: React.FC<{
       const handleMouseMove = (e: MouseEvent) => {
         if (!spotlightRef.current || !gridRef?.current) return;
 
-        const section = gridRef.current.closest('.bento-section');
-        const rect = section?.getBoundingClientRect();
+        const rect = gridRef.current.getBoundingClientRect();
         const mouseInside =
-          rect && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+          e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
 
-        isInsideSection.current = mouseInside || false;
-        const cards = gridRef.current.querySelectorAll('.card');
+        if (!mouseInside && !isInsideSection.current) return;
+        isInsideSection.current = mouseInside;
+        const cards = gridRef.current.querySelectorAll<HTMLElement>('.card-border-glow');
 
         if (!mouseInside) {
           gsap.to(spotlightRef.current, {
@@ -853,7 +857,7 @@ const GlobalSpotlight: React.FC<{
             ease: 'power2.out'
           });
           cards.forEach(card => {
-            (card as HTMLElement).style.setProperty('--glow-intensity', '0');
+            card.style.setProperty('--glow-intensity', '0');
           });
           return;
         }
@@ -861,9 +865,9 @@ const GlobalSpotlight: React.FC<{
         const { proximity, fadeDistance } = calculateSpotlightValues(spotlightRadius);
         let minDistance = Infinity;
 
-        cards.forEach(card => {
-          const cardElement = card as HTMLElement;
-          const cardRect = cardElement.getBoundingClientRect();
+        const bounds = Array.from(cards, card => card.getBoundingClientRect());
+        cards.forEach((cardElement, index) => {
+          const cardRect = bounds[index];
           const centerX = cardRect.left + cardRect.width / 2;
           const centerY = cardRect.top + cardRect.height / 2;
           const distance =
@@ -879,12 +883,13 @@ const GlobalSpotlight: React.FC<{
             glowIntensity = (fadeDistance - effectiveDistance) / (fadeDistance - proximity);
           }
 
-          updateCardGlowProperties(cardElement, e.clientX, e.clientY, glowIntensity, spotlightRadius);
+          updateCardGlowProperties(cardElement, cardRect, e.clientX, e.clientY, glowIntensity, spotlightRadius);
         });
 
         gsap.to(spotlightRef.current, {
-          left: e.clientX,
-          top: e.clientY,
+          x: e.clientX,
+          y: e.clientY,
+          overwrite: "auto",
           duration: 0.1,
           ease: 'power2.out'
         });
@@ -898,6 +903,7 @@ const GlobalSpotlight: React.FC<{
 
         gsap.to(spotlightRef.current, {
           opacity: targetOpacity,
+          overwrite: "auto",
           duration: targetOpacity > 0 ? 0.2 : 0.5,
           ease: 'power2.out'
         });
@@ -905,8 +911,8 @@ const GlobalSpotlight: React.FC<{
 
       const handleMouseLeave = () => {
         isInsideSection.current = false;
-        gridRef.current?.querySelectorAll('.card').forEach(card => {
-          (card as HTMLElement).style.setProperty('--glow-intensity', '0');
+        gridRef.current?.querySelectorAll<HTMLElement>('.card-border-glow').forEach(card => {
+          card.style.setProperty('--glow-intensity', '0');
         });
         if (spotlightRef.current) {
           gsap.to(spotlightRef.current, {
@@ -923,6 +929,7 @@ const GlobalSpotlight: React.FC<{
       return () => {
         document.removeEventListener('mousemove', handleMouseMove);
         document.removeEventListener('mouseleave', handleMouseLeave);
+        gsap.killTweensOf(spotlight);
         spotlightRef.current?.parentNode?.removeChild(spotlightRef.current);
       };
     }, [gridRef, disableAnimations, enabled, spotlightRadius, glowColor]);
@@ -969,25 +976,6 @@ const MagicBento: React.FC<BentoProps> = ({
   useEffect(() => {
     setIsMounted(true);
   }, []);
-
-  const globeConfig: COBEOptions = {
-    markers: [
-      { location: [37.7749, -122.4194], size: 0.045 }, // San Francisco
-      { location: [13.0827, 80.2707], size: 0.045 }, // Chennai
-    ],
-    width: 800,
-    height: 800,
-    devicePixelRatio: 2,
-    phi: 0,
-    theta: 0.3,
-    dark: isDark ? 1 : 0,
-    diffuse: 0.4,
-    mapSamples: 16000,
-    mapBrightness: 1.2,
-    baseColor: isDark ? [0.3, 0.3, 0.3] : [0.9, 0.9, 0.9],
-    markerColor: [251 / 255, 100 / 255, 21 / 255],
-    glowColor: isDark ? [1, 1, 1] : [0.5, 0.5, 0.5],
-  };
 
   if (!isMounted) {
     return null;
@@ -1044,7 +1032,7 @@ const MagicBento: React.FC<BentoProps> = ({
                         }
                     }
 
-          .card--border-glow::after {
+          .card-border-glow {
             content: '';
             position: absolute;
             inset: 0;
@@ -1062,7 +1050,7 @@ const MagicBento: React.FC<BentoProps> = ({
             transition: opacity 0.3s ease;
             z-index: 1;
           }
-          .card--border-glow:hover::after {
+          .card--border-glow:hover > .card-border-glow {
             opacity: 1;
           }
           .card--border-glow:hover {
@@ -1152,12 +1140,13 @@ const MagicBento: React.FC<BentoProps> = ({
 
           return (
             <CardComponent key={card.id} {...cardComponentProps}>
+              {enableBorderGlow && <span aria-hidden="true" className="card-border-glow" />}
               {card.id === 'location' ? (
                 <>
                   <div className="absolute inset-0 z-0">
-                    <CobeGlobe config={globeConfig} theme={resolvedTheme} />
+                    <LocationGlobe dark={isDark} />
                   </div>
-                  <div className="relative z-10">
+                  <div className="relative z-10 pointer-events-none">
                     <div className="card__header"></div>
                     <div className="card__content">
                       <h2 className="card__title">{card.title}</h2>

@@ -13,7 +13,7 @@ import gsap from "gsap";
 
 export function Navbar() {
   const [isHovered, setIsHovered] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressRing = useRef<SVGCircleElement>(null);
   const [isAtTop, setIsAtTop] = useState(true);
 
   const isMobile = useIsMobile();
@@ -39,11 +39,11 @@ export function Navbar() {
       const clientHeight = document.documentElement.clientHeight;
       const scrollableHeight = docHeight - clientHeight;
 
-      if (scrollableHeight > 0) {
-        const progress = (scrollTop / scrollableHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, progress)));
-      } else {
-        setScrollProgress(scrollTop > 0 ? 100 : 0);
+      const progress = scrollableHeight > 0 ? scrollTop / scrollableHeight : 0;
+      if (progressRing.current) {
+        progressRing.current.style.strokeDashoffset = String(
+          circumference * (1 - Math.min(1, Math.max(0, progress)))
+        );
       }
     };
 
@@ -53,9 +53,7 @@ export function Navbar() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
-
-  const dashOffset = circumference - (scrollProgress / 100) * circumference;
+  }, [circumference]);
 
   useEffect(() => {
     return () => {
@@ -166,11 +164,12 @@ export function Navbar() {
             strokeWidth="2.5"
             fill="transparent"
             className="stroke-primary dark:stroke-white"
+            ref={progressRing}
             strokeLinecap="round"
             transform="rotate(-90 22 22)"
             style={{
               strokeDasharray: circumference,
-              strokeDashoffset: dashOffset,
+              strokeDashoffset: circumference,
               transitionProperty: 'stroke-dashoffset, stroke',
               transitionDuration: '0.1s',
               transitionTimingFunction: 'linear',
@@ -178,7 +177,7 @@ export function Navbar() {
           />
         </svg>
         <Image
-          src="/aditya_logo.webp"
+          src="/icon-96.webp"
           alt="Aditya Logo"
           width={40}
           height={40}

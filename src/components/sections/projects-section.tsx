@@ -1,9 +1,11 @@
 "use client";
 
+import { useSettledInView } from "@/hooks/use-settled-in-view";
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Pause } from "lucide-react";
-import { projects as initialProjects, type Project } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { Noise } from "@/components/ui/noise";
@@ -17,13 +19,26 @@ type ProjectDemoProps = {
   title: string;
   src: string;
   fileName: string;
+  inView: boolean;
   captions: boolean;
   toggleCaptions: () => void;
 };
 
-function ProjectDemo({ title, src, fileName, captions, toggleCaptions }: ProjectDemoProps) {
+function ProjectDemo({ title, src, fileName, inView, captions, toggleCaptions }: ProjectDemoProps) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [playback, setPlayback] = useState<"loading" | "playing" | "paused">("loading");
+  const resume = React.useRef(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView && resume.current) {
+      void video.play().catch(() => setPlayback("paused"));
+    } else if (!inView && !video.paused) {
+      resume.current = true;
+      video.pause();
+    }
+  }, [inView]);
 
   useEffect(() => {
     const track = videoRef.current?.textTracks[0];
@@ -43,7 +58,6 @@ function ProjectDemo({ title, src, fileName, captions, toggleCaptions }: Project
         aria-label={`${title} demo`}
         src={src}
         className="max-w-full max-h-full object-contain"
-        autoPlay
         muted
         loop
         playsInline
@@ -61,7 +75,8 @@ function ProjectDemo({ title, src, fileName, captions, toggleCaptions }: Project
         onClick={() => {
           const video = videoRef.current;
           if (!video) return;
-          if (video.paused) void video.play();
+          resume.current = video.paused;
+          if (video.paused) void video.play().catch(() => setPlayback("paused"));
           else video.pause();
         }}
       >
@@ -93,7 +108,7 @@ function ProjectDemo({ title, src, fileName, captions, toggleCaptions }: Project
 }
 
 export function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [media, setMedia] = useState<Record<string, string | null>>({});
   const [selectedId, setSelectedId] = useState(projects[0].id);
   const [captions, setCaptions] = useState(false);
   const selectedProject = projects.find(project => project.id === selectedId) ?? projects[0];
@@ -116,46 +131,23 @@ export function ProjectsSection() {
     }
   }
 
+  const inView = useSettledInView(ref);
+  const file = selectedProject.pdfFileName ?? selectedProject.videoFileName;
+  const url = file && media[file];
+
   useEffect(() => {
-    const fetchMediaUrls = async () => {
-      if (!storage) return;
-
-      const updatedProjects = await Promise.all(
-        initialProjects.map(async (project) => {
-          let videoUrl: string | undefined;
-          let pdfUrl: string | undefined;
-
-          if (project.videoFileName) {
-            try {
-              const fileRef = storageRef(storage, project.videoFileName);
-              videoUrl = await getDownloadURL(fileRef);
-            } catch (error) {
-              console.error(`Error fetching video URL for ${project.videoFileName}:`, error);
-            }
-          }
-
-          if (project.pdfFileName) {
-            try {
-              const fileRef = storageRef(storage, project.pdfFileName);
-              pdfUrl = await getDownloadURL(fileRef);
-            } catch (error) {
-              console.error(`Error fetching PDF URL for ${project.pdfFileName}:`, error);
-            }
-          }
-
-          return { ...project, videoUrl, pdfUrl };
-        })
-      );
-
-      setProjects(updatedProjects);
-    };
-
-    fetchMediaUrls();
-  }, []);
+    if (!inView || !file || url !== undefined) return;
+    getDownloadURL(storageRef(storage, file))
+      .then(result => setMedia(prev => ({ ...prev, [file]: result })))
+      .catch(error => {
+        console.error("Could not load project media", error);
+        setMedia(prev => ({ ...prev, [file]: null }));
+      });
+  }, [file, inView, url]);
 
   return (
     <section id="projects" ref={ref} className={cn("relative flex items-center min-h-screen py-16 md:py-24 bg-muted/20 dark:bg-background overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
-      <Noise patternAlpha={20} />
+      {inView && <Noise patternAlpha={20} />}
       <div className="container mx-auto px-0">
         <h2 className="font-headline text-3xl sm:text-4xl font-bold text-center mb-12 lg:mb-16">
           My <span className="text-primary dark:text-accent">Projects</span>
@@ -165,24 +157,25 @@ export function ProjectsSection() {
           {/* Left Side: Media Display - Sticky on all screens */}
           <div className="sticky top-24 flex justify-center items-center h-[360px] md:h-[560px] lg:h-[640px]">
             <div className="overflow-hidden w-full h-full flex items-center justify-center">
-              {selectedProject && selectedProject.pdfUrl ? (
+              {url && selectedProject.pdfFileName ? (
                 <iframe
-                  src={selectedProject.pdfUrl}
+                  src={url}
                   className="w-full h-full border-0"
                   title={selectedProject.title}
                 />
-              ) : selectedProject.videoUrl && selectedProject.videoFileName ? (
+              ) : url && selectedProject.videoFileName ? (
                 <ProjectDemo
                   key={selectedProject.id}
                   title={selectedProject.title}
-                  src={selectedProject.videoUrl}
+                  src={url}
                   fileName={selectedProject.videoFileName}
+                  inView={inView}
                   captions={captions}
                   toggleCaptions={toggleCaptions}
                 />
               ) : (
                 <div className="w-full h-full bg-muted/30 flex items-center justify-center">
-                  <p className="text-muted-foreground">Media loading...</p>
+                  <p className="text-muted-foreground">{url === null ? "Media unavailable" : "Media loading..."}</p>
                 </div>
               )}
             </div>

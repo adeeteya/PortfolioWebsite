@@ -8,15 +8,11 @@ import {
 } from 'simple-icons/icons';
 import { siLinkedin } from '@/lib/linkedin';
 import { socialLinks } from "@/lib/data";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
-import { DrawLineText } from "@/components/ui/draw-line-text";
 import { storage } from "@/lib/firebase";
 import { ref as storageRef, getDownloadURL } from "firebase/storage";
-import SplitText from "@/components/ui/split-text";
 import RotatingText from "@/components/ui/rotating-text";
 import { useIsMobile } from "@/hooks/use-mobile";
 import dynamic from 'next/dynamic';
@@ -27,14 +23,12 @@ const SplashCursor = dynamic(() => import('@/components/ui/splash-cursor').then(
 });
 
 export function HeroSection() {
-  const [ref, isVisible] = useScrollAnimation<HTMLElement>();
-  const [isMounted, setIsMounted] = useState(false);
-  const { resolvedTheme } = useTheme();
+  const [cursorEnabled, setCursorEnabled] = useState(false);
   const [resumeUrl, setResumeUrl] = useState<string | null>(null);
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    setIsMounted(true);
+    setCursorEnabled(window.matchMedia("(prefers-reduced-motion: no-preference)").matches);
 
     if (storage) {
       const fileRef = storageRef(storage, 'Aditya_Ramesh_Resume.pdf');
@@ -51,40 +45,30 @@ export function HeroSection() {
     }
   }, []);
 
-  const drawColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
-
   return (
-    <section id="hero" ref={ref} className={cn("relative isolate min-h-screen flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden", isVisible ? "section-animate visible" : "section-animate")}>
-      {isMounted && !isMobile && <SplashCursor />}
+    <section id="hero" className="relative isolate min-h-screen flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-background to-muted/30 overflow-hidden">
+      {cursorEnabled && !isMobile && <SplashCursor />}
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 md:gap-24 items-center">
           <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 select-none">
               <span className="flex items-center justify-center md:justify-start">
                 <img
-                  src="/waving_hand_emoji_animation.png"
+                  src="/waving_hand_emoji_animation.webp"
                   alt=""
                   width="48"
                   height="48"
                   className="mr-2 inline-block"
                   data-ai-hint="emoji hand"
                 />
-                <SplitText text="Howdy, I'm" tag="span" />
+                <span className="hero-greeting">Howdy, I&apos;m</span>
               </span>
               <span className="sr-only"> Aditya</span>
-              <span aria-hidden="true" className="inline-flex items-center align-bottom ml-2 h-[62px]">
-                {isMounted ? (
-                  <DrawLineText
-                    text="Aditya"
-                    color={drawColor}
-                    fontSize={60}
-                    strokeWidth={1.5}
-                    className="font-headline font-bold"
-                  />
-                ) : (
-                  <span className="text-primary dark:text-accent">Aditya</span>
-                )}
-              </span>
+              <svg aria-hidden="true" width="200" height="76" className="inline-block align-middle text-primary dark:text-accent">
+                <text className="hero-name" x="50%" y="59" textAnchor="middle" fontSize="60" stroke="currentColor" strokeWidth="1.5" fill="currentColor">
+                  Aditya
+                </text>
+              </svg>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 select-none">
               A passionate developer turning complex challenges into real-world solutions with <RotatingText

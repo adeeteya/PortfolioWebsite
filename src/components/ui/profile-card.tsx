@@ -30,9 +30,6 @@ const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg,#60496e8c 0%,#71C4FF44 10
 
 const ANIMATION_CONFIG = {
   SMOOTH_DURATION: 600,
-  INITIAL_DURATION: 1500,
-  INITIAL_X_OFFSET: 70,
-  INITIAL_Y_OFFSET: 60,
   DEVICE_BETA_OFFSET: 20
 } as const;
 
@@ -47,7 +44,7 @@ const easeInOutCubic = (x: number): number => (x < 0.5 ? 4 * x * x * x : 1 - Mat
 
 const ProfileCardComponent: React.FC<ProfileCardProps> = ({
   avatarUrl = '<Placeholder for avatar URL>',
-  iconUrl = '<Placeholder for icon URL>',
+  iconUrl,
   grainUrl = '<Placeholder for grain URL>',
   behindGradient,
   innerGradient,
@@ -140,50 +137,6 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
     };
   }, [enableTilt]);
 
-  const handlePointerMove = useCallback(
-    (event: PointerEvent) => {
-      const card = cardRef.current;
-      const wrap = wrapRef.current;
-
-      if (!card || !wrap || !animationHandlers) return;
-
-      const rect = card.getBoundingClientRect();
-      animationHandlers.updateCardTransform(event.clientX - rect.left, event.clientY - rect.top, card, wrap);
-    },
-    [animationHandlers]
-  );
-
-  const handlePointerEnter = useCallback(() => {
-    const card = cardRef.current;
-    const wrap = wrapRef.current;
-
-    if (!card || !wrap || !animationHandlers) return;
-
-    animationHandlers.cancelAnimation();
-    wrap.classList.add('active');
-    card.classList.add('active');
-  }, [animationHandlers]);
-
-  const handlePointerLeave = useCallback(
-    (event: PointerEvent) => {
-      const card = cardRef.current;
-      const wrap = wrapRef.current;
-
-      if (!card || !wrap || !animationHandlers) return;
-
-      animationHandlers.createSmoothAnimation(
-        ANIMATION_CONFIG.SMOOTH_DURATION,
-        event.offsetX,
-        event.offsetY,
-        card,
-        wrap
-      );
-      wrap.classList.remove('active');
-      card.classList.remove('active');
-    },
-    [animationHandlers]
-  );
-
   const handleDeviceOrientation = useCallback(
     (event: DeviceOrientationEvent) => {
       const card = cardRef.current;
@@ -205,16 +158,48 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
   );
 
   useEffect(() => {
-    if (!enableTilt || !animationHandlers) return;
+    if (!enableTilt || !animationHandlers || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const card = cardRef.current;
     const wrap = wrapRef.current;
 
     if (!card || !wrap) return;
 
-    const pointerMoveHandler = handlePointerMove as EventListener;
-    const pointerEnterHandler = handlePointerEnter as EventListener;
-    const pointerLeaveHandler = handlePointerLeave as EventListener;
+    let activePointer: number | null = null;
+    let x = 0;
+    let y = 0;
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerId !== activePointer) return;
+      // Measure the stationary wrapper so the tilt doesn't change the input coordinates.
+      const rect = wrap.getBoundingClientRect();
+      x = clamp(event.clientX - rect.left, 0, rect.width);
+      y = clamp(event.clientY - rect.top, 0, rect.height);
+      animationHandlers.updateCardTransform(x, y, card, wrap);
+    };
+
+    const start = (event: PointerEvent) => {
+      if (!event.isPrimary || activePointer !== null) return;
+      activePointer = event.pointerId;
+      animationHandlers.cancelAnimation();
+      wrap.classList.add('active');
+      card.classList.add('active');
+      move(event);
+    };
+
+    const finish = (event: PointerEvent) => {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      wrap.classList.remove('active');
+      card.classList.remove('active');
+      // A browser-initiated scroll can cancel the pointer with zero coordinates.
+      animationHandlers.createSmoothAnimation(ANIMATION_CONFIG.SMOOTH_DURATION, x, y, card, wrap);
+    };
+
+    const release = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') finish(event);
+    };
+
     const deviceOrientationHandler = handleDeviceOrientation as EventListener;
 
     const handleClick = () => {
@@ -233,21 +218,23 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
       }
     };
 
-    card.addEventListener('pointerenter', pointerEnterHandler);
-    card.addEventListener('pointermove', pointerMoveHandler);
-    card.addEventListener('pointerleave', pointerLeaveHandler);
+    card.addEventListener('pointerenter', start);
+    card.addEventListener('pointerdown', start);
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', finish);
+    card.addEventListener('pointerleave', finish);
     card.addEventListener('click', handleClick);
 
-    const initialX = wrap.clientWidth - ANIMATION_CONFIG.INITIAL_X_OFFSET;
-    const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
-
-    animationHandlers.updateCardTransform(initialX, initialY, card, wrap);
-    animationHandlers.createSmoothAnimation(ANIMATION_CONFIG.INITIAL_DURATION, initialX, initialY, card, wrap);
-
     return () => {
-      card.removeEventListener('pointerenter', pointerEnterHandler);
-      card.removeEventListener('pointermove', pointerMoveHandler);
-      card.removeEventListener('pointerleave', pointerLeaveHandler);
+      card.removeEventListener('pointerenter', start);
+      card.removeEventListener('pointerdown', start);
+      card.removeEventListener('pointermove', move);
+      card.removeEventListener('pointerup', release);
+      card.removeEventListener('pointercancel', finish);
+      card.removeEventListener('pointerleave', finish);
+      card.classList.remove('active');
+      wrap.classList.remove('active');
       card.removeEventListener('click', handleClick);
       window.removeEventListener('deviceorientation', deviceOrientationHandler);
       animationHandlers.cancelAnimation();
@@ -256,9 +243,6 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
     enableTilt,
     enableMobileTilt,
     animationHandlers,
-    handlePointerMove,
-    handlePointerEnter,
-    handlePointerLeave,
     handleDeviceOrientation
   ]);
 

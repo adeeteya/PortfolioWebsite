@@ -4,7 +4,7 @@ import { useRef, useEffect } from 'react';
 
 export function Noise({
   patternSize = 250,
-  patternRefreshInterval = 2,
+  patternRefreshInterval = 5,
   patternAlpha = 15,
 }: {
   patternSize?: number;
@@ -36,8 +36,8 @@ export function Noise({
 
     const resize = () => {
       if (grainRef.current) {
-        canvas.width = grainRef.current.offsetWidth * window.devicePixelRatio;
-        canvas.height = grainRef.current.offsetHeight * window.devicePixelRatio;
+        canvas.width = grainRef.current.offsetWidth;
+        canvas.height = grainRef.current.offsetHeight;
       }
     };
 

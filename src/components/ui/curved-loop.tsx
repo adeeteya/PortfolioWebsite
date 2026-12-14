@@ -1,5 +1,7 @@
 "use client";
 
+import { useInView } from "framer-motion";
+
 import {
   useRef,
   useEffect,
@@ -24,6 +26,8 @@ const CurvedLoop = ({
     );
   }, [marqueeText]);
 
+  const container = useRef<HTMLDivElement>(null);
+  const inView = useInView(container);
   const measureRef = useRef<SVGTextElement | null>(null);
   const tspansRef = useRef<(SVGTSpanElement | null)[]>([]);
   const pathRef = useRef<SVGPathElement | null>(null);
@@ -48,7 +52,7 @@ const CurvedLoop = ({
   }, [curveAmount]);
 
   useEffect(() => {
-    if (!spacing) return;
+    if (!spacing || !inView) return;
     let frame: number;
     const step = () => {
       tspansRef.current.forEach((t) => {
@@ -68,7 +72,7 @@ const CurvedLoop = ({
     };
     step();
     return () => cancelAnimationFrame(frame);
-  }, [spacing, speed, isDragging]);
+  }, [spacing, speed, isDragging, inView]);
 
   const repeats =
     pathLength && spacing ? Math.ceil(pathLength / spacing) + 2 : 0;
@@ -108,6 +112,7 @@ const CurvedLoop = ({
 
   return (
     <div
+      ref={container}
       className={cn("w-full relative", cursorClass)}
       style={{ visibility: ready ? "visible" : "hidden" }}
       onPointerDown={onPointerDown}

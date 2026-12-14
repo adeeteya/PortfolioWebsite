@@ -1,22 +1,22 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useSettledInView } from "@/hooks/use-settled-in-view";
+
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import MagicBento from "@/components/ui/magic-bento";
-import ProfileCard from "../ui/profile-card";
+import dynamic from "next/dynamic";
 import { FallingPattern } from "../ui/falling-pattern";
 import { useTheme } from "next-themes";
+
+const MagicBento = dynamic(() => import("@/components/ui/magic-bento"));
+const ProfilePlaceholder = () => <div aria-hidden="true" className="pc-card invisible" />;
+const ProfileCard = dynamic(() => import("@/components/ui/profile-card"), { loading: ProfilePlaceholder });
 
 export function AboutSection() {
   const [ref, isVisible] = useScrollAnimation<HTMLElement>();
   const { resolvedTheme } = useTheme();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const inView = useSettledInView(ref);
 
   const patternColor = resolvedTheme === 'dark' ? 'hsl(var(--accent))' : 'hsl(var(--primary))';
 
@@ -29,9 +29,9 @@ export function AboutSection() {
         isVisible ? "section-animate visible" : "section-animate"
       )}
     >
-      {isMounted && (
+      {inView && (
         <FallingPattern
-          className="absolute inset-0 w-full h-full -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent,var(--background))]"
+          className="absolute inset-0 w-full h-full -z-10"
           color={patternColor}
         />
       )}
@@ -41,28 +41,32 @@ export function AboutSection() {
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-7 gap-8 items-center">
           <div className="lg:col-span-3 flex justify-center items-center">
-            <ProfileCard
-              avatarUrl="/aditya_professional.webp"
-              grainUrl="/grain.webp"
-              name="Aditya Ramesh"
-              title="Software Engineer"
-              handle="adeeteya"
-              status="Making the world a better place, one app a time"
-              showUserInfo={false}
-            />
+            {isVisible ? (
+              <ProfileCard
+                avatarUrl="/aditya_professional.webp"
+                grainUrl="/grain.webp"
+                name="Aditya Ramesh"
+                title="Software Engineer"
+                handle="adeeteya"
+                status="Making the world a better place, one app a time"
+                showUserInfo={false}
+              />
+            ) : <ProfilePlaceholder />}
           </div>
-          <div className="lg:col-span-4">
-            <MagicBento
-              textAutoHide={false}
-              enableTilt={true}
-              enableStars={true}
-              enableSpotlight={true}
-              enableBorderGlow={true}
-              enableMagnetism={true}
-              clickEffect={true}
-              spotlightRadius={400}
-              particleCount={12}
-            />
+          <div className="lg:col-span-4 min-h-[746px] min-[628px]:min-h-[526px] md:min-h-[544px]">
+            {isVisible && (
+              <MagicBento
+                textAutoHide={false}
+                enableTilt={true}
+                enableStars={true}
+                enableSpotlight={true}
+                enableBorderGlow={true}
+                enableMagnetism={true}
+                clickEffect={true}
+                spotlightRadius={400}
+                particleCount={12}
+              />
+            )}
           </div>
         </div>
       </div>

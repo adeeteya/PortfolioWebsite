@@ -1,5 +1,7 @@
 
 "use client";
+
+import { useInView } from "framer-motion";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type LogoItem =
@@ -123,6 +125,7 @@ const useAnimationLoop = (
   isHovered: boolean,
   pauseOnHover: boolean
 ) => {
+  const inView = useInView(trackRef);
   const rafRef = useRef<number | null>(null);
   const lastTimestampRef = useRef<number | null>(null);
   const offsetRef = useRef(0);
@@ -130,7 +133,7 @@ const useAnimationLoop = (
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !inView) return;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -183,7 +186,7 @@ const useAnimationLoop = (
       }
       lastTimestampRef.current = null;
     };
-  }, [targetVelocity, seqWidth, isHovered, pauseOnHover]);
+  }, [targetVelocity, seqWidth, isHovered, pauseOnHover, inView]);
 };
 
 export const LogoLoop = React.memo<LogoLoopProps>(
@@ -296,8 +299,8 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             src={(item as any).src}
             srcSet={(item as any).srcSet}
             sizes={(item as any).sizes}
-            width={(item as any).width}
-            height={(item as any).height}
+            width={item.width ?? logoHeight}
+            height={item.height ?? logoHeight}
             alt={(item as any).alt ?? ''}
             title={(item as any).title}
             loading="lazy"
@@ -342,7 +345,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
           </li>
         );
       },
-      [scaleOnHover]
+      [scaleOnHover, logoHeight]
     );
 
     const logoLists = useMemo(

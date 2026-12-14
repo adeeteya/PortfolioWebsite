@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useState, memo } from 'react';
+import React, { useState, memo } from 'react';
 import Image from 'next/image';
 import {
   siFlutter, siReact, siSpring, siPython, siCplusplus, siGithub, siFirebase, siNodedotjs
@@ -29,7 +29,6 @@ interface SkillConfig {
 
 interface OrbitingSkillProps {
   config: SkillConfig;
-  angle: number;
 }
 
 interface GlowingOrbitPathProps {
@@ -126,28 +125,27 @@ const skillsConfig: SkillConfig[] = [
 ];
 
 // --- Memoized Orbiting Skill Component ---
-const OrbitingSkill = memo(({ config, angle }: OrbitingSkillProps) => {
+const OrbitingSkill = memo(({ config }: OrbitingSkillProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const { orbitRadius, size, iconType, label, color } = config;
 
-  const x = Math.cos(angle) * orbitRadius;
-  const y = Math.sin(angle) * orbitRadius;
-
   return (
     <div
-      className="absolute top-1/2 left-1/2 transition-all duration-300 ease-out"
+      className="skill-orbit absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        transform: `translate(calc(${x}px - 50%), calc(${y}px - 50%))`,
+        '--radius': "min(" + orbitRadius + "px, 50vw - 28px)",
+        animationDuration: 2 * Math.PI / config.speed + 's',
+        animationDelay: -config.phaseShift / config.speed + 's',
         zIndex: isHovered ? 20 : 10,
-      }}
+      } as React.CSSProperties}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
         className={`
-          relative w-full h-full p-2 bg-card/90 backdrop-blur-sm
+          relative w-full h-full p-2 bg-card/90
           rounded-full flex items-center justify-center
           transition-all duration-300 cursor-pointer
           ${isHovered ? 'scale-125 shadow-2xl' : 'shadow-lg hover:shadow-xl'}
@@ -222,44 +220,20 @@ GlowingOrbitPath.displayName = 'GlowingOrbitPath';
 
 // --- Main App Component ---
 export default function OrbitingSkills() {
-  const [time, setTime] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (isPaused) return;
-
-    let animationFrameId: number;
-    let lastTime = performance.now();
-
-    const animate = (currentTime: number) => {
-      const deltaTime = (currentTime - lastTime) / 1000;
-      lastTime = currentTime;
-
-      setTime(prevTime => prevTime + deltaTime);
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animationFrameId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isPaused]);
-
   const orbitConfigs: Array<{ radius: number; glowColor: GlowColor; delay: number }> = [
     { radius: 180, glowColor: 'purple', delay: 1.5 }
   ];
 
   return (
-    <div
-      className="relative w-full h-full flex items-center justify-center"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="skills relative w-full h-full flex items-center justify-center">
       <div className="absolute w-full h-full animate-float">
         <Image
           src="/aditya_meditation.webp"
           alt="Developer's Photo"
           width={300}
           height={300}
-          priority
+          loading="eager"
+          fetchPriority="high"
           className="relative object-contain z-10 w-full h-full select-none"
           data-ai-hint="developer portrait"
         />
@@ -277,16 +251,9 @@ export default function OrbitingSkills() {
       ))}
 
       {/* Render orbiting skill icons */}
-      {skillsConfig.map((config) => {
-        const angle = time * config.speed + (config.phaseShift || 0);
-        return (
-          <OrbitingSkill
-            key={config.id}
-            config={config}
-            angle={angle}
-          />
-        );
-      })}
+      {skillsConfig.map(config => (
+        <OrbitingSkill key={config.id} config={config} />
+      ))}
     </div>
   );
 }

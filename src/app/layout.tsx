@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: 'Explore Aditya Ramesh’s Flutter apps, open-source projects, and experience building mobile products and backend services with TypeScript and AWS.',
   alternates: { canonical: 'https://adeeteya.me/' },
   icons: {
-    icon: '/icon-96.webp',
+    icon: '/aditya_logo.webp',
   },
 };
 

@@ -177,7 +177,7 @@ export function Navbar() {
           />
         </svg>
         <Image
-          src="/icon-96.webp"
+          src="/aditya_logo.webp"
           alt="Aditya Logo"
           width={40}
           height={40}
